@@ -42,7 +42,7 @@ Below is the page where the customer can manage his settings.
 
 Below is the page where the customer can change his password.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-9.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/frontend-10.png?raw=true)
 
 That's it. That's the main pages of the frontend.
 
