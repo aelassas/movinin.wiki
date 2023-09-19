@@ -1,0 +1,436 @@
+Movin' In can run in a Docker container on Linux and Docker Desktop for Windows or Mac.
+
+# Docker Image
+
+This section describes how to build Movin' In's Docker image and run it in a Docker container.
+
+1. Clone Movin' In repo:
+```bash
+git clone https://github.com/aelassas/movinin.git
+```
+2. Create `./api/.env.docker` file with the following content:
+```
+NODE_ENV=production
+MI_PORT=4004
+MI_HTTPS=false
+MI_PRIVATE_KEY=/etc/ssl/movinin.key
+MI_CERTIFICATE=/etc/ssl/movinin.crt
+MI_DB_URI=mongodb://admin:PASSWORD@mongo:27017/movinin?authSource=admin&appName=movinin
+MI_DB_SSL=false
+MI_DB_SSL_CERT=/etc/ssl/movinin.crt
+MI_DB_SSL_CA=/etc/ssl/movinin.ca.pem
+MI_DB_DEBUG=false
+MI_JWT_SECRET=JWT_SECRET
+MI_JWT_EXPIRE_AT=86400
+MI_TOKEN_EXPIRE_AT=86400
+MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_PORT=587
+MI_SMTP_USER=USER
+MI_SMTP_PASS=PASSWORD
+MI_SMTP_FROM=admin@movinin.ma
+MI_ADMIN_EMAIL=admin@movinin.ma
+MI_CDN_USERS=/var/www/cdn/movinin/users
+MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
+MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
+MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
+MI_DEFAULT_LANGUAGE=en
+MI_BACKEND_HOST=http://localhost:3003/
+MI_FRONTEND_HOST=http://localhost/
+MI_MINIMUM_AGE=21
+MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+```
+
+Set the following options:
+```
+MI_DB_URI=mongodb://admin:PASSWORD@mongo:27017/movinin?authSource=admin&appName=movinin
+MI_JWT_SECRET=JWT_SECRET
+MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_PORT=587
+MI_SMTP_USER=USER
+MI_SMTP_PASS=PASSWORD
+MI_SMTP_FROM=admin@movinin.io
+MI_ADMIN_EMAIL=admin@movinin.io
+MI_BACKEND_HOST=http://localhost:3003/
+MI_FRONTEND_HOST=http://localhost/
+```
+
+Replace `PASSWORD` in `MI_DB_URI` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
+
+`JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
+
+Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
+
+If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
+```
+MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+```
+
+3. Create `./backend/.env.docker` file with the following content:
+```
+REACT_APP_NODE_ENV=production
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_DEFAULT_LANGUAGE=en
+REACT_APP_MI_PAGE_SIZE=30
+REACT_APP_MI_PROPERTIES_PAGE_SIZE=15
+REACT_APP_MI_BOOKINGS_PAGE_SIZE=20
+REACT_APP_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+REACT_APP_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+REACT_APP_MI_AGENCY_IMAGE_WIDTH=60
+REACT_APP_MI_AGENCY_IMAGE_HEIGHT=30
+REACT_APP_MI_PROPERTY_IMAGE_WIDTH=300
+REACT_APP_MI_PROPERTY_IMAGE_HEIGHT=200
+REACT_APP_MI_APP_TYPE=backend
+REACT_APP_MI_MINIMUM_AGE=21
+REACT_APP_MI_PAGINATION_MODE=classic
+```
+
+Set the following options:
+```
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+REACT_APP_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+```
+
+Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
+
+If you want to change pagination mode, change `REACT_APP_MI_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
+
+4. Create `./frontend/.env.docker` file with the following content:
+```
+REACT_APP_NODE_ENV=production
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_RECAPTCHA_ENABLED=false
+REACT_APP_MI_DEFAULT_LANGUAGE=en
+REACT_APP_MI_PAGE_SIZE=30
+REACT_APP_MI_PROPERTIES_PAGE_SIZE=15
+REACT_APP_MI_BOOKINGS_PAGE_SIZE=20
+REACT_APP_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+REACT_APP_MI_AGENCY_IMAGE_WIDTH=60
+REACT_APP_MI_AGENCY_IMAGE_HEIGHT=30
+REACT_APP_MI_PROPERTY_IMAGE_WIDTH=300
+REACT_APP_MI_PROPERTY_IMAGE_HEIGHT=200
+REACT_APP_MI_APP_TYPE=frontend
+REACT_APP_MI_MINIMUM_AGE=21
+REACT_APP_MI_PAGINATION_MODE=classic
+```
+
+Set the following options:
+```
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+```
+
+Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
+
+If you want to change pagination mode, change `REACT_APP_MI_PAGINATION_MODE` option.
+
+reCAPTCHA is by default disabled on the frontend. If you want to enable it, you have to set `REACT_APP_MI_RECAPTCHA_ENABLED` to `true` and `REACT_APP_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+
+5. Open `./docker-compose.yml` and set MongoDB password:
+```yaml
+version: "3.8"
+services:
+  api:
+    build: 
+      context: .
+      dockerfile: ./api/Dockerfile
+    env_file: ./api/.env.docker
+    restart: always
+    ports:
+      - 4004:4004
+    depends_on:
+      - mongo
+    volumes:
+      - cdn:/var/www/cdn/movinin
+
+  mongo:
+    image: mongo:latest
+    command: mongod --quiet --logpath /dev/null
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
+    ports:
+      - 27017:27017
+
+  backend:
+    build: 
+      context: .
+      dockerfile: ./backend/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - 3003:3003
+
+  frontend:
+    build: 
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - 80:80
+    volumes:
+      - cdn:/var/www/cdn/movinin
+
+volumes:
+  cdn:
+```
+
+Replace `PASSWORD` with the password that you have set in `MI_DB_URI` in `./api/.env.docker`.
+
+6. Build and run docker image:
+```bash
+docker compose up
+```
+
+To run the compose in background, add the `-d` option with the command:
+```bash
+docker compose up -d
+```
+
+If you want to rebuild, use the following commands:
+```bash
+docker compose build --no-cache
+docker compose up
+```
+
+If you want to check the logs of the containers for troubleshooting, use the following command:
+```
+docker compose logs
+```
+
+If you want to stop and remove containers, volumes, networks, and images created by `docker-compose up`, and start from a clean image, use the following commands:
+```bash
+docker compose down --volumes
+docker compose build --no-cache
+docker compose up
+```
+
+Be careful when using the commands above. MongoDB database and cdn content will be deleted. So make sure you backup the database and cdn content before to run these commands.
+
+That's it! Movin' In backend is accessible from http://\<hostname\>:3003 and Movin' In frontend is accessible from http://\<hostname\>.
+
+If you run Movin' In for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3003/sign-up. SMTP settings must configured to process sign up. Then, secure the backend by opening `backend/src/App.tsx` and commenting the following lines:
+```
+const SignUp = lazy(() => import('./pages/SignUp'))
+<Route exact path='/sign-up' element={<Signup />} />
+```
+
+You'll need to rebuild and run Docker image:
+```bash
+docker compose build --no-cache
+docker compose up
+```
+
+Once you create the admin user, do the following:
+* Go to the suppliers page and create one or multiple suppliers
+* Go to the locations page and create one or multiple locations
+* Go to the properties page and create one or multiple properties
+* Go to the frontend, sign up, choose a property and checkout. 
+
+Finally, you will see bookings listed in the backend dashboard.
+
+You can use the [demo database](https://github.com/aelassas/movinin/wiki/Demo-Database) if you want to.
+
+Below are Docker configuration files:
+* API: [Dockerfile](https://github.com/aelassas/movinin/blob/main/api/Dockerfile)
+* Backend: [Dockerfile](https://github.com/aelassas/movinin/blob/main/backend/Dockerfile)
+* Frontend: [Dockerfile](https://github.com/aelassas/movinin/blob/main/frontend/Dockerfile)
+* Movin' In: [docker-compose.yml](https://github.com/aelassas/movinin/blob/main/docker-compose.yml)
+
+That's it. You can explore the other pages in the backend and the frontend.
+
+# SSL
+
+This section will walk you through how to enable SSL in the API, the backend and the frontend in a docker container.
+
+Copy your private key `movinin.key` and your certificate `movinin.crt` in `./`.
+
+`movinin.key` will be loaded as `/etc/ssl/movinin.key` and `movinin.crt` will be loaded as `/etc/ssl/movinin.crt` in `./docker-compose.yml`.
+
+### API
+For the API, update `./api/.env.docker` as follows to enable SSL:
+```
+MI_HTTPS=true
+MI_PRIVATE_KEY=/etc/ssl/movinin.key
+MI_CERTIFICATE=/etc/ssl/movinin.crt
+MI_BACKEND_HOST=http://localhost:3003/
+MI_FRONTEND_HOST=http://localhost/
+```
+
+Replace `http://localhost` with `https://<fqdn>`.
+
+### Backend
+For the backend, update the following options in `./backend/.env.docker`:
+```
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+REACT_APP_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+```
+
+Replace `http://localhost` with `https://<fqdn>`.
+
+Then, update `./backend/nginx.conf` as follows to enable SSL:
+```
+server {
+    listen 3003 ssl;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    ssl_certificate_key /etc/ssl/movinin.key;
+    ssl_certificate /etc/ssl/movinin.crt;
+
+    error_page 497 301 =307 https://$host:$server_port$request_uri;
+
+    access_log /var/log/nginx/backend.access.log;
+    error_log /var/log/nginx/backend.error.log;
+
+    location / {
+        # First attempt to serve request as file, then as directory,
+        # then as index.html, then fall back to displaying a 404.
+        try_files $uri $uri/ /index.html =404;
+    }
+}
+```
+
+### Frontend
+For the frontend, update the following options in `./frontend/.env.docker`:
+```
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+```
+
+Replace `http://localhost` with `https://<fqdn>`.
+
+Add the port 443 to `./frontend/Dokerfile` as follows:
+```
+# syntax=docker/dockerfile:1
+
+FROM node:18-alpine as build
+WORKDIR /movinin/frontend
+COPY ./frontend ./
+COPY ./frontend/.env.docker .env
+COPY ./packages /movinin/packages
+RUN npm install
+RUN npm run build
+
+FROM nginx:stable-alpine
+WORKDIR /usr/share/nginx/html
+RUN rm -rf *
+COPY --from=build /movinin/frontend/build .
+COPY ./frontend/nginx.conf /etc/nginx/conf.d/default.conf
+CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 80
+EXPOSE 443
+```
+
+Then, update `./frontend/nginx.conf` as follows to enable SSL:
+```
+server {
+    listen 80;
+    return 301 https://$host$request_uri;
+}
+server {
+    listen 443 ssl;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    ssl_certificate_key /etc/ssl/movinin.key;
+    ssl_certificate /etc/ssl/movinin.crt;
+
+    access_log /var/log/nginx/frontend.access.log;
+    error_log /var/log/nginx/frontend.error.log;
+
+    location / {
+      # First attempt to serve request as file, then as directory,
+      # then as index.html, then fall back to displaying a 404.
+      try_files $uri $uri/ /index.html =404;
+    }
+
+    location /cdn {
+      alias /var/www/cdn;
+    }
+}
+```
+
+### docker-compose.yml
+Update `./docker-compose.yml` to load your private key `movinin.key` and your certificate `movinin.crt`, and add the port 443 to the frontend as follows:
+```yaml
+version: "3.8"
+services:
+  api:
+    build: 
+      context: .
+      dockerfile: ./api/Dockerfile
+    env_file: ./api/.env.docker
+    restart: always
+    ports:
+      - 4004:4004
+    depends_on:
+      - mongo
+    volumes:
+      - cdn:/var/www/cdn/movinin
+      - ./packages:/movinin/packages
+      - ./movinin.key:/etc/ssl/movinin.key
+      - ./movinin.crt:/etc/ssl/movinin.crt
+
+  mongo:
+    image: mongo:latest
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
+    ports:
+      - 27017:27017
+
+  backend:
+    build: 
+      context: .
+      dockerfile: ./backend/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - 3003:3003
+    volumes:
+      - ./packages:/movinin/packages
+      - ./movinin.key:/etc/ssl/movinin.key
+      - ./movinin.crt:/etc/ssl/movinin.crt
+
+  frontend:
+    build: 
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - cdn:/var/www/cdn/movinin
+      - ./packages:/movinin/packages
+      - ./movinin.key:/etc/ssl/movinin.key
+      - ./movinin.crt:/etc/ssl/movinin.crt
+
+volumes:
+  cdn:
+```
+
+Rebuild and run Docker image:
+```bash
+docker compose build --no-cache
+docker compose up
+```
