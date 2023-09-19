@@ -1,0 +1,82 @@
+# Prerequisites
+
+* If you don't have an Expo [account](https://expo.dev), you'll need to create one.
+
+* Go to ./mobile folder and run the following command to login to expo:
+```
+npx expo login
+```
+
+* Go to [expo.dev](https://expo.dev), Click on *Pojects* then *Create a Project*. Set *Movin' In* as project name and click on *Create*.
+
+* Go to *Movin' In* project and copy the **project ID**. Open *./mobile/app.json* and paste the **project ID** in **extra.eas.projectId**.
+
+# Instructions
+
+To run the mobile app, create `./mobile/.env` file with the following content:
+```
+MI_API_HOST=https://movinin.io:4004
+MI_DEFAULT_LANGUAGE=en
+MI_PAGE_SIZE=20
+MI_PROPERTIES_PAGE_SIZE=8
+MI_BOOKINGS_PAGE_SIZE=8
+MI_CDN_USERS=https://movinin.io/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+MI_AGENCY_IMAGE_WIDTH=60
+MI_AGENCY_IMAGE_HEIGHT=30
+MI_PROPERTY_IMAGE_WIDTH=300
+MI_PROPERTY_IMAGE_HEIGHT=200
+MI_MINIMUM_AGE=21
+```
+
+Set the following options:
+```
+MI_API_HOST=https://movinin.io:4004
+MI_CDN_USERS=https://movinin.io/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+```
+
+Replace `https://movinin.io` with an IP, hostname or FQDN.
+
+Install the demo database by following these [instructions](https://github.com/aelassas/movinin/wiki/Demo-Database).
+
+Configure http://localhost/cdn
+
+On Windows, install IIS and add full access permissions to the user who is running Movin' In API on `C:\inetpub\wwwroot\cdn\movinin`.
+
+On Linux, install NGINX and update `/etc/nginx/sites-enabled/default` as follows:
+```
+server {
+    listen 80 default_server;
+    server_name _;
+    
+    ...
+
+    location /cdn {
+      alias /var/www/cdn;
+    }
+}
+```
+
+Create `/var/www/cdn/movinin` folder add full access permissions to the user who is running Movin' In API on `/var/www/cdn/movinin`.
+
+Configure `./api` by following these [instructions](https://github.com/aelassas/movinin/wiki/Run-from-Code).
+
+Run `./api` with the following command:
+```
+cd ./api
+npm run dev
+```
+
+Run the mobile app by simply installing Expo app on your device from App Store/Play Store and running the following commands from `./mobile` folder:
+```
+cd ./mobile
+npm install
+npm start
+```
+
+Open Expo app on your device and scan the QR code to run Movin' In mobile app.
+
+# Push Notifications
+
+If you want to enable Movin' In push notifications, Download [google-services.json](https://docs.expo.dev/push-notifications/push-notifications-setup/#android) file and place it in `./mobile` root directory for push notifications. Its path can be configured from `./mobile/app.json` configuration file through `googleServicesFile` setting option.
