@@ -1,0 +1,229 @@
+Below are the instructions to run Movin' In from source code.
+
+# Prerequisites
+
+1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [NGINX](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview) or [IIS](https://www.iis.net/), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/).
+
+2. Configure MongoDB:
+```
+mongosh
+```
+Create admin user:
+```
+db = db.getSiblingDB('admin')
+db.createUser({ user: "admin" , pwd: "PASSWORD", roles: ["userAdminAnyDatabase", "dbAdminAnyDatabase", "readWriteAnyDatabase"]})
+```
+
+Replace PASSWORD with a strong password.
+
+Secure MongoDB by changing mongod.conf as follows:
+```
+net:
+  port: 27017
+  bindIp: 0.0.0.0
+
+security:
+  authorization: enabled
+```
+
+Restart MongoDB service.
+
+# Instructions
+
+1. Clone Movin' In repo:
+```
+git clone https://github.com/aelassas/movinin.git
+```
+
+2. Create `api/.env` file with the following content:
+
+```
+NODE_ENV=development
+MI_PORT=4004
+MI_HTTPS=false
+MI_PRIVATE_KEY=/etc/ssl/movinin.key
+MI_CERTIFICATE=/etc/ssl/movinin.crt
+MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
+MI_DB_SSL=false
+MI_DB_SSL_CERT=/etc/ssl/movinin.crt
+MI_DB_SSL_CA=/etc/ssl/movinin.ca.pem
+MI_DB_DEBUG=false
+MI_JWT_SECRET=JWT_SECRET
+MI_JWT_EXPIRE_AT=86400
+MI_TOKEN_EXPIRE_AT=86400
+MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_PORT=587
+MI_SMTP_USER=USER
+MI_SMTP_PASS=PASSWORD
+MI_SMTP_FROM=admin@movinin.io
+MI_ADMIN_EMAIL=admin@movinin.io
+MI_CDN_USERS=/var/www/cdn/movinin/users
+MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
+MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
+MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
+MI_DEFAULT_LANGUAGE=en
+MI_BACKEND_HOST=http://localhost:3003/
+MI_FRONTEND_HOST=http://localhost:3004/
+MI_MINIMUM_AGE=21
+MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+```
+
+On Windows, install IIS and update the following settings with these values:
+```
+MI_CDN_USERS=C:\inetpub\wwwroot\cdn\movinin\users
+MI_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\movinin\temp\users
+MI_CDN_PROPERTIES=C:\inetpub\wwwroot\cdn\movinin\properties
+MI_CDN_TEMP_PROPERTIES=C:\inetpub\wwwroot\cdn\movinin\temp\properties
+```
+
+Add full access permissions to the user who is running Movin' In API on `C:\inetpub\wwwroot\cdn\movinin`.
+
+Then, set the following options:
+```
+MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
+MI_JWT_SECRET=JWT_SECRET
+MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_PORT=587
+MI_SMTP_USER=USER
+MI_SMTP_PASS=PASSWORD
+MI_SMTP_FROM=admin@movinin.io
+MI_ADMIN_EMAIL=admin@movinin.io
+```
+
+Replace `PASSWORD` in `MI_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
+
+`JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
+
+If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
+```
+MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+```
+
+Run the api:
+```
+cd ./api
+npm install
+npm run dev
+```
+
+3. Create `backend/.env` file with the following content:
+```
+PORT=3003
+REACT_APP_NODE_ENV=development
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_DEFAULT_LANGUAGE=en
+REACT_APP_MI_PAGE_SIZE=30
+REACT_APP_MI_PROPERTIES_PAGE_SIZE=15
+REACT_APP_MI_BOOKINGS_PAGE_SIZE=20
+REACT_APP_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+REACT_APP_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+REACT_APP_MI_AGENCY_IMAGE_WIDTH=60
+REACT_APP_MI_AGENCY_IMAGE_HEIGHT=30
+REACT_APP_MI_PROPERTY_IMAGE_WIDTH=300
+REACT_APP_MI_PROPERTY_IMAGE_HEIGHT=200
+REACT_APP_MI_APP_TYPE=backend
+REACT_APP_MI_MINIMUM_AGE=21
+REACT_APP_MI_PAGINATION_MODE=classic
+```
+
+`REACT_APP_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
+
+Run the backend:
+```
+cd ./backend
+npm install
+npm start
+```
+
+4. Create `frontend/.env` file with the following content:
+```
+PORT=3004
+REACT_APP_NODE_ENV=development
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_RECAPTCHA_ENABLED=false
+REACT_APP_MI_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
+REACT_APP_MI_DEFAULT_LANGUAGE=en
+REACT_APP_MI_PAGE_SIZE=30
+REACT_APP_MI_PROPERTIES_PAGE_SIZE=15
+REACT_APP_MI_BOOKINGS_PAGE_SIZE=20
+REACT_APP_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+REACT_APP_MI_AGENCY_IMAGE_WIDTH=60
+REACT_APP_MI_AGENCY_IMAGE_HEIGHT=30
+REACT_APP_MI_PROPERTY_IMAGE_WIDTH=300
+REACT_APP_MI_PROPERTY_IMAGE_HEIGHT=200
+REACT_APP_MI_APP_TYPE=frontend
+REACT_APP_MI_MINIMUM_AGE=21
+REACT_APP_MI_PAGINATION_MODE=classic
+```
+
+reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_MI_RECAPTCHA_ENABLED` to `true` and `REACT_APP_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+
+Run the frontend:
+```
+cd ./frontend
+npm install
+npm start
+```
+
+5. If you want to run the mobile app, create `mobile/.env` file with the following content:
+```
+MI_API_HOST=https://movinin.io:4004
+MI_DEFAULT_LANGUAGE=en
+MI_PAGE_SIZE=20
+MI_PROPERTIES_PAGE_SIZE=8
+MI_BOOKINGS_PAGE_SIZE=8
+MI_CDN_USERS=https://movinin.io/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+MI_AGENCY_IMAGE_WIDTH=60
+MI_AGENCY_IMAGE_HEIGHT=30
+MI_PROPERTY_IMAGE_WIDTH=300
+MI_PROPERTY_IMAGE_HEIGHT=200
+MI_MINIMUM_AGE=21
+```
+
+Set the following options:
+```
+MI_API_HOST=https://movinin.io:4004
+MI_CDN_USERS=https://movinin.io/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+```
+
+You need to replace `https://movinin.io` with an IP or hostname.
+
+6. Configure http://localhost/cdn
+
+* On Windows, install IIS and create`C:\inetpub\wwwroot\cdn\movinin`folder. Finally, add full access permissions to the user who is running Movin' In API on `C:\inetpub\wwwroot\cdn\movinin`.
+* On Linux, install NGINX and add cdn folder by changing /etc/nginx/sites-available/default as follows:
+```
+server {
+    listen 80 default_server;
+    server_name _;
+    
+    ...
+
+    location /cdn {
+      alias /var/www/cdn;
+    }
+}
+```
+Create `/var/www/cdn/movinin` folder and add full access permissions to the user who is running Movin' In API on `/var/www/cdn/movinin`.
+
+7. Create an admin user from http://localhost:3003/sign-up
+
+8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
+
+```
+npm install
+npm start
+```
+
+You need to download the [google-services.json](https://docs.expo.dev/push-notifications/push-notifications-setup/#android) file and place it in ./mobile root directory for push notifications.
+
+You can find detailed instructions about running the mobile app [here](https://github.com/aelassas/movinin/wiki/Run-mobile-app).
+
+To change the currency, follow these [instructions](https://github.com/aelassas/movinin/wiki/Change-Currency).
