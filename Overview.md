@@ -118,7 +118,7 @@ Below is the dashboard page of the backend where admins and agencies can see and
 
 If the status of a booking changes, the related customer will recieve a notification and an email.
 
-Below is the page where property fleet is displayed and can be managed.
+Below is the page where properties are displayed and can be managed.
 
 ![Backend](https://movin-in.github.io/content/screenshots/backend-3.png?raw=true)
 
