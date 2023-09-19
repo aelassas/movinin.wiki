@@ -2,7 +2,7 @@ Movin' In can run in a Docker container on Linux and Docker Desktop for Windows 
 
 # Docker Image
 
-This section describes how to build Movin' In's Docker image and run it in a Docker container.
+This section describes how to build Movin' In Docker image and run it in a Docker container.
 
 1. Clone Movin' In repo:
 ```bash
