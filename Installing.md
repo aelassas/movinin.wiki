@@ -1,0 +1,363 @@
+Movin' In is cross-platform and can run and be installed on Winows, Linux and macOS.
+
+Below are the installation instructions on Linux.
+
+## Prerequisites
+
+1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [NGINX](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/).
+
+2. Configure MongoDB:
+
+```
+mongosh
+```
+
+Create admin user:
+
+```
+db = db.getSiblingDB('admin')
+db.createUser({ user: "admin" , pwd: "PASSWORD", roles: ["userAdminAnyDatabase", "dbAdminAnyDatabase", "readWriteAnyDatabase"]})
+```
+
+Replace PASSWORD with a strong password.
+
+Secure MongoDB:
+
+```
+sudo nano /etc/mongod.conf
+```
+
+Change configuration as follows:
+
+```
+net:
+  port: 27017
+  bindIp: 0.0.0.0
+
+security:
+  authorization: enabled
+```
+
+Restart MongoDB service:
+
+```
+sudo systemctl restart mongod.service
+sudo systemctl status mongod.service
+```
+
+## Instructions
+
+1. Clone Movin' In repo:
+```
+cd /opt
+sudo git clone https://github.com/aelassas/movinin.git
+```
+
+2. Add permissions:
+```
+sudo chown -R $USER:$USER /opt/movinin
+sudo chmod -R +x /opt/movinin/__scripts
+```
+
+3. Create deployment shortcut:
+```
+sudo ln -s /opt/movinin/__scripts/bc-deploy.sh /usr/local/bin/bc-deploy
+```
+
+4. Create Movin' In service:
+```
+sudo cp /opt/movinin/__services/movinin.service /etc/systemd/system
+sudo systemctl enable movinin.service
+```
+
+5. Create `/opt/movinin/api/.env` file with the following content:
+
+```
+NODE_ENV=production
+MI_PORT=4004
+MI_HTTPS=false
+MI_PRIVATE_KEY=/etc/ssl/movinin.key
+MI_CERTIFICATE=/etc/ssl/movinin.pem
+MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
+MI_DB_SSL=false
+MI_DB_SSL_CERT=/etc/ssl/movinin.pem
+MI_DB_SSL_CA=/etc/ssl/movinin.pem
+MI_DB_DEBUG=true
+MI_DEFAULT_LANGUAGE=en
+MI_JWT_SECRET=JWT_SECRET
+MI_JWT_EXPIRE_AT=86400
+MI_TOKEN_EXPIRE_AT=86400
+MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_PORT=587
+MI_SMTP_USER=USER
+MI_SMTP_PASS=PASS
+MI_SMTP_FROM=no-reply@movinin.io
+MI_ADMIN_EMAIL=admin@movinin.io
+MI_CDN_USERS=/var/www/cdn/movinin/users
+MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
+MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
+MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
+MI_BACKEND_HOST=http://localhost:3003/
+MI_FRONTEND_HOST=http://localhost:3004/
+MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+MI_MINIMUM_AGE=21
+```
+
+Set the following options:
+```
+MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
+MI_JWT_SECRET=JWT_SECRET
+MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_PORT=587
+MI_SMTP_USER=USER
+MI_SMTP_PASS=PASSWORD
+MI_SMTP_FROM=admin@movinin.io
+MI_ADMIN_EMAIL=admin@movinin.io
+MI_BACKEND_HOST=http://localhost:3003/
+MI_FRONTEND_HOST=http://localhost/
+```
+
+Replace `PASSWORD` in `MI_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up.
+
+`JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
+
+Replace `localhost` with an IP, hostname or FQDN.
+
+If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
+```
+MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+```
+
+If you want to enable HTTPS, you have to set the following options:
+```
+MI_HTTPS=true
+MI_PRIVATE_KEY=/etc/ssl/movinin.io.key
+MI_CERTIFICATE=/etc/ssl/movinin.io.crt
+```
+
+6. Create `/opt/movinin/backend/.env` file with the following content:
+```
+PORT=3003
+REACT_APP_MI_API_HOST = http://localhost:4004
+REACT_APP_MI_DEFAULT_LANGUAGE = en
+REACT_APP_MI_PAGE_SIZE = 30
+REACT_APP_MI_PROPERTIES_PAGE_SIZE = 15
+REACT_APP_MI_BOOKINGS_PAGE_SIZE = 20
+REACT_APP_MI_BOOKINGS_MOBILE_PAGE_SIZE = 10
+REACT_APP_MI_CDN_USERS = http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_TEMP_USERS = http://localhost/cdn/movinin/temp/users
+REACT_APP_MI_CDN_PROPERTIES = http://localhost/cdn/movinin/properties
+REACT_APP_MI_CDN_TEMP_PROPERTIES = http://localhost/cdn/movinin/temp/properties
+REACT_APP_MI_AGENCY_IMAGE_WIDTH = 60
+REACT_APP_MI_AGENCY_IMAGE_HEIGHT = 30
+REACT_APP_MI_PROPERTY_IMAGE_WIDTH = 300
+REACT_APP_MI_PROPERTY_IMAGE_HEIGHT = 200
+REACT_APP_MI_MINIMUM_AGE = 21
+REACT_APP_MI_PAGINATION_MODE = classic
+```
+
+Set the following options:
+```
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+REACT_APP_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+```
+
+Replace `localhost` with an IP, hostname or FQDN.
+
+`REACT_APP_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
+
+7. Create `/opt/movinin/frontend/.env` file with the following content:
+```
+REACT_APP_MI_API_HOST = http://localhost:4004
+REACT_APP_MI_DEFAULT_LANGUAGE = en
+REACT_APP_MI_PAGE_SIZE = 30
+REACT_APP_MI_PROPERTIES_PAGE_SIZE = 15
+REACT_APP_MI_BOOKINGS_PAGE_SIZE = 20
+REACT_APP_MI_BOOKINGS_MOBILE_PAGE_SIZE = 10
+REACT_APP_MI_CDN_USERS = http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_PROPERTIES = http://localhost/cdn/movinin/properties
+REACT_APP_MI_AGENCY_IMAGE_WIDTH = 60
+REACT_APP_MI_AGENCY_IMAGE_HEIGHT = 30
+REACT_APP_MI_PROPERTY_IMAGE_WIDTH = 300
+REACT_APP_MI_PROPERTY_IMAGE_HEIGHT = 200
+REACT_APP_MI_MINIMUM_AGE = 21
+REACT_APP_MI_PAGINATION_MODE = classic
+```
+
+Set the following options:
+```
+REACT_APP_MI_API_HOST=http://localhost:4004
+REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
+REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+```
+
+Replace `localhost` with an IP, hostname or FQDN.
+
+reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_MI_RECAPTCHA_ENABLED` to `true` and `REACT_APP_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+
+8. If you want to use the mobile app, create `mobile/.env` file with the following content:
+```
+MI_API_HOST=https://movinin.io:4004
+MI_DEFAULT_LANGUAGE=en
+MI_PAGE_SIZE=20
+MI_PROPERTIES_PAGE_SIZE=8
+MI_BOOKINGS_PAGE_SIZE=8
+MI_CDN_USERS=https://movinin.io/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+MI_AGENCY_IMAGE_WIDTH=60
+MI_AGENCY_IMAGE_HEIGHT=30
+MI_PROPERTY_IMAGE_WIDTH=300
+MI_PROPERTY_IMAGE_HEIGHT=200
+MI_MINIMUM_AGE=21
+```
+
+Set the following options:
+```
+MI_API_HOST=https://movinin.io:4004
+MI_CDN_USERS=https://movinin.io/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+```
+
+Replace `https://movinin.io` with an IP, hostname or FQDN.
+
+9. Configure NGINX:
+```
+sudo nano /etc/nginx/sites-available/default
+```
+
+Change the configuration as follows for the frontend:
+```
+server {
+    root /var/www/movinin/frontend;
+    #listen 443 http2 ssl default_server;
+    listen 80 default_server;
+    server_name _;
+    
+    #ssl_certificate_key /etc/ssl/movinin.io.key;
+    #ssl_certificate /etc/ssl/movinin.io.pem;
+
+    access_log /var/log/nginx/movinin.frontend.access.log;
+    error_log /var/log/nginx/movinin.frontend.error.log;
+
+    index index.html;
+
+    location / {
+        # First attempt to serve request as file, then as directory,
+        # then as index.html, then fall back to displaying a 404.
+        try_files $uri $uri/ /index.html =404;
+    }
+
+    location /cdn {
+      alias /var/www/cdn;
+    }
+}
+```
+
+If you want to enable SSL, uncomment and set these lines:
+```
+#listen 443 http2 ssl default_server;
+#ssl_certificate_key /etc/ssl/movinin.io.key;
+#ssl_certificate /etc/ssl/movinin.io.pem;
+```
+
+Add the following configuration for the backend:
+```
+server {
+    root /var/www/movinin/backend;
+    #listen 3003 http2 ssl default_server;
+    listen 3003 default_server;
+    server_name _;
+
+    #ssl_certificate_key /etc/ssl/movinin.io.key;
+    #ssl_certificate /etc/ssl/movinin.io.pem;
+
+    #error_page 497 301 =307 https://$host:$server_port$request_uri;
+
+    access_log /var/log/nginx/movinin.backend.access.log;
+    error_log /var/log/nginx/movinin.backend.error.log;
+
+    index index.html;
+
+    location / {
+        # First attempt to serve request as file, then as directory,
+        # then as index.html, then fall back to displaying a 404.
+        try_files $uri $uri/ /index.html =404;
+    }
+}
+```
+
+Create `/var/www/cdn/movinin` folder and add full access permissions to the user who is running Movin' In API on `/var/www/cdn/movinin`.
+
+If you want to enable SSL, uncomment and set these lines:
+```
+#listen 3003 http2 ssl default_server;
+#ssl_certificate_key /etc/ssl/movinin.io.key;
+#ssl_certificate /etc/ssl/movinin.io.pem;
+#error_page 497 301 =307 https://$host:$server_port$request_uri;
+```
+
+Then, check NGINX configuration and restart NGINX service:
+```
+sudo nginx -t
+sudo systemctl restart nginx.service
+sudo systemctl status nginx.service
+```
+
+10. enable firewall and open Movin' In ports:
+```
+sudo ufw enable
+sudo ufw allow 4004/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw allow 3003/tcp
+sudo ufw allow 27017/tcp
+```
+
+11. Start movinin service:
+```
+cd /opt/movinin/api
+npm install --omit=dev
+sudo systemctl start movinin.service
+```
+
+Make sure that movinin service is running with the following command:
+
+```
+sudo systemctl status movinin.service
+```
+
+Make sure that the database connection is established by checking the logs with the following command:
+
+```
+tail -f /var/log/movinin.log
+```
+
+Or this one:
+```
+sudo journalctl -xfu movinin.service
+```
+
+12. Deploy Movin' In:
+```
+bc-deploy all
+```
+
+Movin' In backend is accessible on port 3003 and the frontend is accessible on port 80.
+
+13. If you don't want to use the demo database, create an admin user by navigating to hostname:3003/sign-up
+
+14. Open backend/src/App.tsx and comment these lines to secure the backend:
+```
+const SignUp = lazy(() => import('./pages/SignUp'))
+<Route exact path='/sign-up' element={<Signup />} />
+```
+
+And run backend deployment again:
+```
+bc-deploy all
+```
+
+To change the currency, follow these [instructions](https://github.com/aelassas/movinin/wiki/Change-Currency).
