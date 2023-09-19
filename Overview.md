@@ -126,15 +126,15 @@ Below is the page where admins and agencies can create new properties by providi
 
 ![Backend](https://movin-in.github.io/content/screenshots/backend-4.png?raw=true)
 
-Below is the page where admins and suppliers can edit properties.
+Below is the page where admins and agencies can edit properties.
 
 ![Backend](https://movin-in.github.io/content/screenshots/backend-5.png?raw=true)
 
-Below is the page where admins can manage platform customers.
+Below is the page where admins can manage customers.
 
 ![Backend](https://movin-in.github.io/content/screenshots/backend-6.png?raw=true)
 
-Below is the page where to create bookings if the agency wants to creat a booking from the backend. Otherwise, bookings are created automatically when the checkout process is completed from the frontend or the mobile app.
+Below is the page where to create bookings if the agency wants to create a booking from the backend. Otherwise, bookings are created automatically when the checkout process is completed from the frontend or the mobile app.
 
 ![Backend](https://movin-in.github.io/content/screenshots/backend-7.png?raw=true)
 
