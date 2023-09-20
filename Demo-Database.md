@@ -16,7 +16,7 @@ Copy the content of `cdn` folder on your web server so that the files will be ac
 
 * `users`: This folder contains users’ avatars and suppliers’ images.
 * `properties`: This folder contains properties’ images.
-* `temp`: This folder contains temporay files.
+* `temp`: This folder contains temporary files.
 
 If you want to run Movin' In from the source code or install it on Windows or Linux without using Docker, proceed as follow:
 
