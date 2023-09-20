@@ -94,7 +94,7 @@ You need to install Android SDK, JDK 11, and set `ANDROID_HOME` and `JAVA_HOME` 
 npm run build:android:local
 ```
 
-On macOS, if you face some issues regrading local build, try to set ANDROID_HOME and JAVA_HOME environment variables in ./mobile/eas.json:
+On macOS, if you face some issues regrading local build, try to set `ANDROID_HOME` and `JAVA_HOME` environment variables in ./mobile/eas.json as follow:
 
 ```js
 {
