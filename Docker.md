@@ -240,7 +240,7 @@ Once you create the admin user, do the following:
 
 Finally, you will see bookings listed in the backend dashboard.
 
-You can use the [demo database](https://github.com/aelassas/movinin/wiki/Demo-Database) if you want to.
+You can use the [demo database](https://github.com/aelassas/movinin/wiki/Demo-Database#docker) if you want to.
 
 Below are Docker configuration files:
 * API: [Dockerfile](https://github.com/aelassas/movinin/blob/main/api/Dockerfile)
