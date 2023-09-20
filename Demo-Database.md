@@ -48,7 +48,7 @@ Frontend and mobile app credentials:
 
 ## Docker
 
-To restore Movin' In demo database in Docker containers, proceed as follow:
+To restore Movin' In demo database in Docker container, proceed as follow:
 
 1. Make sure that the ports 80, 3001, 4002 and 27017 are not used by any application.
 2. Download and install <a href="https://www.mongodb.com/try/download/database-tools">MongoDB Command Line Database Tools</a> on your local machine.
