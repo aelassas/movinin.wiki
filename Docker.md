@@ -254,7 +254,7 @@ That's it. You can explore the other pages in the backend and the frontend.
 
 This section will walk you through how to enable SSL in the API, the backend and the frontend in a docker container.
 
-Copy your private key `movinin.key` and your certificate `movinin.crt` in `./`.
+Copy your private key `movinin.key` and your certificate `movinin.crt` in `./` next to `docker-compose.yml`.
 
 `movinin.key` will be loaded as `/etc/ssl/movinin.key` and `movinin.crt` will be loaded as `/etc/ssl/movinin.crt` in `./docker-compose.yml`.
 
