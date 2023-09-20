@@ -99,7 +99,7 @@ That's it for the main pages of the mobile app.
 Movin' In is agency-oriented. This means that there are three types of users:
 
 * Admin: He has full access on the backend. He can do everything.
-* Agency: It has restricted access on the backend. it can only manage its properties and bookings.
+* Agency: They have limited access on the backend. They can only manage their properties, bookings and customers.
 * User: He has only access to the frontend and the mobile app. He cannot access the backend.
 
 Movin' In is designed to work with multiple agencies. Each agency can manage its properties, customers and bookings from the backend. Movin' In can also work with only one agency as well.
