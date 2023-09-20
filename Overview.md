@@ -12,7 +12,7 @@ Below is the search result of the main page where the customer can choose a prop
 
 ![Frontend](https://movin-in.github.io/content/screenshots/frontend-2.png?raw=true)
 
-Below is the page where the customer can view the details and images of the property:
+Below is the page where the customer can view the details of the property:
 
 ![Frontend](https://movin-in.github.io/content/screenshots/frontend-2-1.png?raw=true)
 
