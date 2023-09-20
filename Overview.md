@@ -12,6 +12,14 @@ Below is the search result of the main page where the customer can choose a prop
 
 ![Frontend](https://movin-in.github.io/content/screenshots/frontend-2.png?raw=true)
 
+Below is the page where the customer can view the details and images of the property:
+
+![Frontend](https://movin-in.github.io/content/screenshots/frontend-2-1.png?raw=true)
+
+Below is a view of the images of the property:
+
+![Frontend](https://movin-in.github.io/content/screenshots/frontend-2-2.png?raw=true)
+
 Below is the checkout page where the customer can set rental options and checkout. If the customer is not registered, he can checkout and register at the same time. He will receive a confirmation and activation email to set his password if he is not registered yet.
 
 ![Frontend](https://movin-in.github.io/content/screenshots/frontend-3.png?raw=true)
