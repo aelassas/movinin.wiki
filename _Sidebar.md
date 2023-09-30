@@ -1,4 +1,4 @@
-1. [Overview](https://github.com/aelassas/movinin/wiki/Overview)
+1. [Screenshots](https://github.com/aelassas/movinin/wiki/Screenshots)
 2. [Architecture](https://github.com/aelassas/movinin/wiki/Architecture)
 3. [Installing](https://github.com/aelassas/movinin/wiki/Installing)
 4. [Docker](https://github.com/aelassas/movinin/wiki/Docker)
