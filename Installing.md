@@ -137,6 +137,7 @@ MI_CERTIFICATE=/etc/ssl/movinin.io.crt
 
 6. Create `/opt/movinin/backend/.env` file with the following content:
 ```
+REACT_APP_NODE_ENV=production
 REACT_APP_MI_API_HOST = http://localhost:4004
 REACT_APP_MI_DEFAULT_LANGUAGE = en
 REACT_APP_MI_PAGE_SIZE = 30
@@ -170,6 +171,7 @@ Replace `localhost` with an IP, hostname or FQDN.
 
 7. Create `/opt/movinin/frontend/.env` file with the following content:
 ```
+REACT_APP_NODE_ENV=production
 REACT_APP_MI_API_HOST = http://localhost:4004
 REACT_APP_MI_DEFAULT_LANGUAGE = en
 REACT_APP_MI_PAGE_SIZE = 30
