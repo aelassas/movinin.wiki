@@ -98,7 +98,7 @@ MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
 MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
 MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
 MI_BACKEND_HOST=http://localhost:3003/
-MI_FRONTEND_HOST=http://localhost:3004/
+MI_FRONTEND_HOST=http://localhost/
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 MI_MINIMUM_AGE=21
 ```
