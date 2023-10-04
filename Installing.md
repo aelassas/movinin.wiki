@@ -61,7 +61,7 @@ sudo chmod -R +x /opt/movinin/__scripts
 
 3. Create deployment shortcut:
 ```
-sudo ln -s /opt/movinin/__scripts/bc-deploy.sh /usr/local/bin/bc-deploy
+sudo ln -s /opt/movinin/__scripts/mi-deploy.sh /usr/local/bin/mi-deploy
 ```
 
 4. Create Movin' In service:
@@ -342,7 +342,7 @@ sudo journalctl -xfu movinin.service
 
 12. Deploy Movin' In:
 ```
-bc-deploy all
+mi-deploy all
 ```
 
 Movin' In backend is accessible on port 3003 and the frontend is accessible on port 80.
@@ -357,7 +357,7 @@ const SignUp = lazy(() => import('./pages/SignUp'))
 
 And run backend deployment again:
 ```
-bc-deploy all
+mi-deploy all
 ```
 
 To change the currency, follow these [instructions](https://github.com/aelassas/movinin/wiki/Change-Currency).
