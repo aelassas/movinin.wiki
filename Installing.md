@@ -356,7 +356,22 @@ const SignUp = lazy(() => import('./pages/SignUp'))
 <Route exact path='/sign-up' element={<Signup />} />
 ```
 
-And run backend deployment again:
+And run backend deployment again with the following command:
+```
+mi-deploy backend
+```
+
+If you want to deploy the frontend only, run the following command:
+```
+mi-deploy frontend
+```
+
+If you want to deploy the api only, run the following command:
+```
+mi-deploy api
+```
+
+If you want to deploy the api, the backend and the frontend, run the following command:
 ```
 mi-deploy all
 ```
