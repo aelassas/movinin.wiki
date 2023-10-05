@@ -11,3 +11,4 @@
 7. [Run from Source](https://github.com/aelassas/movinin/wiki/Run-from-Source)
 8. [Run Mobile App](https://github.com/aelassas/movinin/wiki/Run-Mobile-App)
 9. [Change Currency](https://github.com/aelassas/movinin/wiki/Change-Currency)
+10. [Add a New Language](https://github.com/aelassas/movinin/wiki/Add-a-New-Language)
