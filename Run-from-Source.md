@@ -48,6 +48,7 @@ MI_DB_SSL=false
 MI_DB_SSL_CERT=/etc/ssl/movinin.crt
 MI_DB_SSL_CA=/etc/ssl/movinin.ca.pem
 MI_DB_DEBUG=false
+MI_COOKIE_SECRET=COOKIE_SECRET
 MI_JWT_SECRET=JWT_SECRET
 MI_JWT_EXPIRE_AT=86400
 MI_TOKEN_EXPIRE_AT=86400
@@ -81,6 +82,7 @@ Add full access permissions to the user who is running Movin' In API on `C:\inet
 Then, set the following options:
 ```
 MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
+MI_COOKIE_SECRET=COOKIE_SECRET
 MI_JWT_SECRET=JWT_SECRET
 MI_SMTP_HOST=in-v3.mailjet.com
 MI_SMTP_PORT=587
@@ -92,7 +94,7 @@ MI_ADMIN_EMAIL=admin@movinin.io
 
 Replace `PASSWORD` in `MI_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
 
-`JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
+`COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
