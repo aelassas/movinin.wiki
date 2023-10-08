@@ -20,6 +20,7 @@ MI_DB_SSL=false
 MI_DB_SSL_CERT=/etc/ssl/movinin.crt
 MI_DB_SSL_CA=/etc/ssl/movinin.ca.pem
 MI_DB_DEBUG=false
+MI_COOKIE_SECRET=COOKIE_SECRET
 MI_JWT_SECRET=JWT_SECRET
 MI_JWT_EXPIRE_AT=86400
 MI_TOKEN_EXPIRE_AT=86400
@@ -43,6 +44,7 @@ MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 Set the following options:
 ```
 MI_DB_URI=mongodb://admin:PASSWORD@mongo:27017/movinin?authSource=admin&appName=movinin
+MI_COOKIE_SECRET=COOKIE_SECRET
 MI_JWT_SECRET=JWT_SECRET
 MI_SMTP_HOST=in-v3.mailjet.com
 MI_SMTP_PORT=587
@@ -56,7 +58,7 @@ MI_FRONTEND_HOST=http://localhost/
 
 Replace `PASSWORD` in `MI_DB_URI` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
 
-`JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
+`COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
 Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
 
