@@ -385,7 +385,6 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/movinin
-      - ./packages:/movinin/packages
       - ./movinin.key:/etc/ssl/movinin.key
       - ./movinin.crt:/etc/ssl/movinin.crt
 
@@ -408,7 +407,6 @@ services:
     ports:
       - 3003:3003
     volumes:
-      - ./packages:/movinin/packages
       - ./movinin.key:/etc/ssl/movinin.key
       - ./movinin.crt:/etc/ssl/movinin.crt
 
@@ -423,7 +421,6 @@ services:
       - 443:443
     volumes:
       - cdn:/var/www/cdn/movinin
-      - ./packages:/movinin/packages
       - ./movinin.key:/etc/ssl/movinin.key
       - ./movinin.crt:/etc/ssl/movinin.crt
 
