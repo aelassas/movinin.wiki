@@ -21,6 +21,7 @@ MI_DB_SSL_CERT=/etc/ssl/movinin.crt
 MI_DB_SSL_CA=/etc/ssl/movinin.ca.pem
 MI_DB_DEBUG=false
 MI_COOKIE_SECRET=COOKIE_SECRET
+MI_AUTH_COOKIE_DOMAIN=localhost
 MI_JWT_SECRET=JWT_SECRET
 MI_JWT_EXPIRE_AT=86400
 MI_TOKEN_EXPIRE_AT=86400
@@ -45,6 +46,7 @@ Set the following options:
 ```
 MI_DB_URI=mongodb://admin:PASSWORD@mongo:27017/movinin?authSource=admin&appName=movinin
 MI_COOKIE_SECRET=COOKIE_SECRET
+MI_AUTH_COOKIE_DOMAIN=localhost
 MI_JWT_SECRET=JWT_SECRET
 MI_SMTP_HOST=in-v3.mailjet.com
 MI_SMTP_PORT=587
