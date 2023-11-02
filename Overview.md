@@ -24,7 +24,7 @@ Below is the checkout page where the customer can set rental options and checkou
 
 ![Frontend](https://movin-in.github.io/content/screenshots/frontend-3.png?raw=true)
 
-Below is the sign in page.
+Below is the sign in page. On production, authentication cookies are httpOnly, signed, secure and strict sameSite. These options prevent XSS, CSRF and MITM attacks. Authentication cookies are protected against XST attacks as well via a custom middleware.
 
 ![Frontend](https://movin-in.github.io/content/screenshots/frontend-4.png?raw=true)
 
