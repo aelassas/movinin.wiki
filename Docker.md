@@ -30,7 +30,6 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=USER
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.ma
-MI_ADMIN_EMAIL=admin@movinin.ma
 MI_CDN_USERS=/var/www/cdn/movinin/users
 MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
 MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
@@ -53,7 +52,6 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=USER
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
-MI_ADMIN_EMAIL=admin@movinin.io
 MI_BACKEND_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost/
 ```
