@@ -58,7 +58,6 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=USER
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
-MI_ADMIN_EMAIL=admin@movinin.io
 MI_CDN_USERS=/var/www/cdn/movinin/users
 MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
 MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
@@ -90,7 +89,6 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=USER
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
-MI_ADMIN_EMAIL=admin@movinin.io
 ```
 
 Replace `PASSWORD` in `MI_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
