@@ -21,8 +21,9 @@ Movin' In API exposes all Movin' In functions needed for the backend, the fronte
 * *./api/src/controllers/* folder contains controllers.
 * *./api/src/middlewares/* folder contains middlewares.
 * *./api/src/config/env.config.ts* contains the configuration and TypeScript type definitions.
-* *./api/src/server.ts* is the main server where database connection is established and routes are loaded.
+* *./api/src/app.ts* is the main server where routes are loaded.
 * *./api/src/index.ts* is the main entry point of Movin' In API.
+* *./api/tests/* folder contains unit tests of Movin' In API.
 
 ### Frontend
 
