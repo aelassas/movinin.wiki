@@ -12,4 +12,4 @@
 8. [Run Mobile App](https://github.com/aelassas/movinin/wiki/Run-Mobile-App)
 9. [Change Currency](https://github.com/aelassas/movinin/wiki/Change-Currency)
 10. [Add New Language](https://github.com/aelassas/movinin/wiki/Add-New-Language)
-11. [Unit Tests and Coverage](https://github.com/aelassas/bookcars/wiki/Unit-Tests-and-Coverage)
+11. [Unit Tests and Coverage](https://github.com/aelassas/movinin/wiki/Unit-Tests-and-Coverage)
