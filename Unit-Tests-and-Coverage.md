@@ -1,4 +1,4 @@
-Below are the instructions to run unit tests.
+Below are the instructions to run unit tests and build coverage report.
 
 # Prerequisites
 
@@ -105,4 +105,10 @@ Run Movin' In API unit tests:
 cd ./api
 npm install
 npm test
+```
+# Coverage
+
+Once you run unit tests, a coverage report is automatically built in:
+```
+./api/coverage
 ```
