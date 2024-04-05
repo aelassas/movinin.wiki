@@ -2,7 +2,8 @@ Below are the instructions to run Movin' In from source code.
 
 # Prerequisites
 
-1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [NGINX](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview) or [IIS](https://www.iis.net/), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/).
+1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [NGINX](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview) or [IIS](https://www.iis.net/), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/). If you want to use [MongoDB Atlas](https://www.mongodb.com/atlas/database), you can skip installing and configuring MongoDB.
+
 
 2. Configure MongoDB:
 ```
@@ -53,9 +54,9 @@ MI_AUTH_COOKIE_DOMAIN=localhost
 MI_JWT_SECRET=JWT_SECRET
 MI_JWT_EXPIRE_AT=86400
 MI_TOKEN_EXPIRE_AT=86400
-MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_HOST=smtp.sendgrid.net
 MI_SMTP_PORT=587
-MI_SMTP_USER=USER
+MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
 MI_CDN_USERS=/var/www/cdn/movinin/users
@@ -84,14 +85,16 @@ Then, set the following options:
 MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
 MI_COOKIE_SECRET=COOKIE_SECRET
 MI_JWT_SECRET=JWT_SECRET
-MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_HOST=smtp.sendgrid.net
 MI_SMTP_PORT=587
-MI_SMTP_USER=USER
+MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
 ```
 
-Replace `PASSWORD` in `MI_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
+If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `MI_DB_URI` otherwise replace `PASSWORD` in `MI_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider.
+
+If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `MI_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 
 `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
