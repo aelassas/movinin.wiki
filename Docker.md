@@ -25,9 +25,9 @@ MI_AUTH_COOKIE_DOMAIN=localhost
 MI_JWT_SECRET=JWT_SECRET
 MI_JWT_EXPIRE_AT=86400
 MI_TOKEN_EXPIRE_AT=86400
-MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_HOST=smtp.sendgrid.net
 MI_SMTP_PORT=587
-MI_SMTP_USER=USER
+MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.ma
 MI_CDN_USERS=/var/www/cdn/movinin/users
@@ -47,16 +47,16 @@ MI_DB_URI=mongodb://admin:PASSWORD@mongo:27017/movinin?authSource=admin&appName=
 MI_COOKIE_SECRET=COOKIE_SECRET
 MI_AUTH_COOKIE_DOMAIN=localhost
 MI_JWT_SECRET=JWT_SECRET
-MI_SMTP_HOST=in-v3.mailjet.com
+MI_SMTP_HOST=smtp.sendgrid.net
 MI_SMTP_PORT=587
-MI_SMTP_USER=USER
+MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
 MI_BACKEND_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `PASSWORD` in `MI_DB_URI` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, brevo, sendgrid or any other transactional email provider.
+Replace `PASSWORD` in `MI_DB_URI` with a strong password of your choice and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider.
 
 `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
