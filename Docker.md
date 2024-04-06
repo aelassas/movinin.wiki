@@ -190,7 +190,7 @@ volumes:
   cdn:
 ```
 
-Replace `PASSWORD` with the password that you have set in `MI_DB_URI` in `./api/.env.docker`.
+If you want to use MongoDB Atlas, remove `mongo` container. Otherwise, replace `PASSWORD` with the password that you have set in `MI_DB_URI` in `./api/.env.docker`.
 
 6. Build and run docker image:
 ```bash
