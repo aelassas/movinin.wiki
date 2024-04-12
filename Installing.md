@@ -346,6 +346,16 @@ Or this one:
 sudo journalctl -xfu movinin.service
 ```
 
+Or by opening this file:
+```
+tail -f /opt/movinin/api/logs/all.log
+```
+
+Error logs are written in:
+```
+tail -f /opt/movinin/api/logs/error.log
+```
+
 12. Deploy Movin' In:
 ```
 mi-deploy all
