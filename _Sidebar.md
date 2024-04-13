@@ -16,3 +16,4 @@
 9. [Change Currency](https://github.com/aelassas/movinin/wiki/Change-Currency)
 10. [Add New Language](https://github.com/aelassas/movinin/wiki/Add-New-Language)
 11. [Unit Tests and Coverage](https://github.com/aelassas/movinin/wiki/Unit-Tests-and-Coverage)
+12. [Logs](https://github.com/aelassas/movinin/wiki/Logs)
