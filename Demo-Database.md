@@ -10,6 +10,8 @@ mongorestore --verbose --drop --gzip --uri=mongodb://admin:$PASSWORD@127.0.0.1:2
 
 Replace **$PASSWORD** with your MongoDB password.
 
+If you are using MongoDB Atlas, put your MongoDB Atlas URI in `--uri=` command line argument.
+
 Copy the content of `cdn` folder on your web server so that the files will be accessible through http://localhost/cdn/movinin/
 
 `cdn` folder contains the following folders:
