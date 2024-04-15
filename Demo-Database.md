@@ -2,10 +2,10 @@
 
 * Download and install [MongoDB Command Line Database Tools](https://www.mongodb.com/try/download/database-tools).
 * On Windows, add MongoDB Command Line Database Tools folder to `Path` environment variable.
-* Download [movinin-db.zip](https://github.com/aelassas/movinin/releases/latest) down to your machine.
+* Download [movinin-db.zip](https://github.com/aelassas/movinin/releases/latest) down to your machine, unzip it and go to the unzipped folder from a terminal.
 * Restore Movin' In demo db by using the following command:
 ```
-mongorestore --verbose --drop --gzip --host=127.0.0.1 --port=27017 --username=admin --password=$PASSWORD --authenticationDatabase=admin --nsInclude="movinin.*" --archive=movinin.gz
+mongorestore --verbose --drop --gzip --uri=mongodb://admin:$PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin --nsInclude="movinin.*" --nsFrom="movinin.*" --nsTo="movinin.*" --archive=movinin.gz
 ```
 
 Replace **$PASSWORD** with your MongoDB password.
@@ -55,7 +55,7 @@ To restore Movin' In demo database in Docker container, proceed as follow:
 3. Add MongoDB Command Line Database Tools folder to <code>Path</code> environment variable in your local machine.
 4. Download <a href="https://github.com/aelassas/movinin/releases/latest">movinin-db.zip</a> down to your local machine and unzip it.
 5. Run the compose:<pre lang="Shell">docker compose up</pre>
-6. Go to <i>movinin-db</i> folder and restore the demo database with the following command: <pre lang="Shell">mongorestore --verbose --drop --gzip --host=127.0.0.1 --port=27017 --username=admin --password=$PASSWORD --authenticationDatabase=admin --nsInclude="movinin.*" --archive=movinin.gz</pre>
+6. Go to <i>movinin-db</i> folder and restore the demo database with the following command: <pre lang="Shell">mongorestore --verbose --drop --gzip --uri=mongodb://admin:$PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin --nsInclude="movinin.*" --nsFrom="movinin.*" --nsTo="movinin.*" --archive=movinin.gz</pre>
 Replace <code>$PASSWORD</code> with your MongoDB password set in your docker-compose.yml
 7. Get API Docker container name with the following command:<pre lang="Shell">docker container ls</pre>
 The name should be something like this: <code>src-api-1</code>
