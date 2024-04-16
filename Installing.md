@@ -363,6 +363,28 @@ mi-deploy all
 
 Movin' In backend is accessible on port 3003 and the frontend is accessible on port 80.
 
+If you want to install BookCars on a VPS with small amount of RAM, you may encounter memory issues while running `bc-deploy all`. In that case, you need to proceed as follow:
+
+* Run `bc-deploy api` to install and run the API.
+* On your desktop PC, set up `frontend/.env` as described previously, then run the following commands from `frontend` folder:
+```shell
+npm install
+npm run build
+```
+* Copy the content of `frontend/build` from your desktop PC to `/var/www/movinin/frontend` on your VPS.
+* On your desktop PC, set up `backend/.env` as described previously, then run the following commands from `backend` folder:
+```shell
+npm install
+npm run build
+```
+* Copy the content of `backend/build` from your desktop PC to `/var/www/movinin/backend` on your VPS.
+* Restart NGINX:
+```shell
+sudo rm -rf /var/cache/nginx
+sudo systemctl restart nginx
+sudo systemctl status nginx
+```
+
 13. If you don't want to use the demo database, create an admin user by navigating to hostname:3003/sign-up
 
 14. Open backend/src/App.tsx and comment these lines to secure the backend:
