@@ -89,7 +89,7 @@ npm run build:android
 
 macOS or Linux are required for local build. For Windows, you should use EAS Build.
 
-You need to install Android SDK, openjdk-17, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
+You need to install the LTS release of Node.js, Android Studio, openjdk-17, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
 ```
 npm run build:android:local
 ```
