@@ -54,7 +54,7 @@ We are going to use Apache as a web server and MongoDB Atlas free tier as databa
 ## Installation Instructions
 
 ### API
-1. Clone BookCars repo:
+1. Clone movinin repo:
     ```shell
     cd /opt
     sudo git clone https://github.com/aelassas/movinin.git
@@ -65,7 +65,7 @@ We are going to use Apache as a web server and MongoDB Atlas free tier as databa
     sudo chown -R $USER:$USER /opt/movinin
     ```
 
-3. Create BookCars service:
+3. Create movinin service:
     ```shell
     sudo cp /opt/movinin/__services/movinin.service /etc/systemd/system
     sudo systemctl enable movinin.service
@@ -188,7 +188,7 @@ We are going to use Apache as a web server and MongoDB Atlas free tier as databa
     1. On your desktop PC, Download and install [MongoDB Command Line Database Tools](https://www.mongodb.com/try/download/database-tools).
     2. On Windows, add MongoDB Command Line Database Tools folder to `Path` environment variable.
     3. Download [movinin-db.zip](https://github.com/aelassas/movinin/releases/latest) down to your machine, unzip it and go to the unzipped folder from a terminal.
-    4. Restore BookCars demo db by using the following command:
+    4. Restore movinin demo db by using the following command:
     ```shell
     mongorestore --verbose --drop --gzip --uri="$URI" --nsInclude="movinin.*" --nsFrom="movinin.*" --nsTo="movinin.*" --archive=movinin.gz
     ```
