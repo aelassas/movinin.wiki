@@ -256,7 +256,8 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      2. Since Apache came with a default VirtualHost file, let’s use that as a base.
         ```shell
         sudo cp 000-default.conf movinin-frontend.conf
-        sudo mv 000-default.conf 000-default.conf.original
+        sudo cp 000-default.conf 000-default.conf.original
+        sudo a2dissite 000-default.conf
         ```
      3. Now edit the configuration file:
         ```shell
