@@ -323,7 +323,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
         SSLCACertificateFile /path/to/ssl.ca
         SSLProtocol all -SSLv2 -SSLv3 -TLSv1 -TLSv1.1
         ```
-     5. Activate Apache RewriteEngine:
+     5. Activate Apache `RewriteEngine`:
         ```shell
         sudo a2enmod rewrite
         sudo systemctl restart apache2
