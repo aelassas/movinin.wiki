@@ -102,6 +102,7 @@ We are going to use Apache as a web server and MongoDB Atlas free tier as databa
     MI_FRONTEND_HOST=http://localhost/
     MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
     MI_MINIMUM_AGE=21
+    MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
     ```
 
     Set the following options:
@@ -138,6 +139,25 @@ We are going to use Apache as a web server and MongoDB Atlas free tier as databa
     ```
     MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
     ```
+
+    If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and 
+    the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+    ```
+    MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+    ```
+
+    Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side.
+
+    In stripe, all accounts have a total of four API keys by default-two for test mode and two for live mode:
+
+    * **Test mode secret key**: Use this key to authenticate requests on your server when in test mode. By default, you can use this key to perform any 
+    API request without restriction.
+    * **Test mode publishable key**: Use this key for testing purposes in your web or mobile app’s client-side code.
+    * **Live mode secret key**: Use this key to authenticate requests on your server when in live mode. By default, you can use this key to perform any 
+    API request without restriction.
+    * **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
+
+    Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
 
     If you want to enable HTTPS, you have to set the following options:
     ```
@@ -225,15 +245,20 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      REACT_APP_MI_PROPERTY_IMAGE_HEIGHT=200
      REACT_APP_MI_MINIMUM_AGE=21
      REACT_APP_MI_PAGINATION_MODE=classic
+     REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
      ```
      Set the following options:
      ```
      REACT_APP_MI_API_HOST=http://localhost:4004
      REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
      REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+     REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
      ```
 
      Replace `localhost` with the VPS IP or FQDN.
+
+     If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe 
+     dashboard.
 
      `REACT_APP_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, 
      you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will 
