@@ -67,6 +67,7 @@ MI_BACKEND_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost:3004/
 MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
 On Windows, install IIS and update the following settings with these values:
@@ -89,9 +90,12 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=USER
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
+MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
 Replace `PASSWORD` in `MI_DB_URI` with MongoDB password and `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use mailjet, sendgrid, brevo or any other transactional email provider.
+
+Replace `STRIPE_SECRET_KEY` with your Stripe secret key in test mode. You can find it in Stripe Developers Dashboard.
 
 `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
