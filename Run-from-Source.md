@@ -68,6 +68,7 @@ MI_BACKEND_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost:3004/
 MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
 On Windows, install IIS and update the following settings with these values:
@@ -102,6 +103,13 @@ If you want to enable push notifications in the mobile app, follow these [instru
 ```
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
+
+If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+```
+BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+```
+
+Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side. Use stripe in test mode.
 
 Run the api:
 ```
@@ -161,7 +169,10 @@ REACT_APP_MI_PROPERTY_IMAGE_WIDTH=300
 REACT_APP_MI_PROPERTY_IMAGE_HEIGHT=200
 REACT_APP_MI_MINIMUM_AGE=21
 REACT_APP_MI_PAGINATION_MODE=classic
+REACT_APP_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
+
+If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_MI_RECAPTCHA_ENABLED` to `true` and `REACT_APP_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
@@ -186,6 +197,7 @@ MI_AGENCY_IMAGE_HEIGHT=30
 MI_PROPERTY_IMAGE_WIDTH=300
 MI_PROPERTY_IMAGE_HEIGHT=200
 MI_MINIMUM_AGE=21
+MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 Set the following options:
@@ -193,9 +205,12 @@ Set the following options:
 MI_API_HOST=https://movinin.io:4004
 MI_CDN_USERS=https://movinin.io/cdn/movinin/users
 MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 You need to replace `https://movinin.io` with an IP or hostname.
+
+If you want to enable stripe payment gateway, set stripe publishable key in `MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard. Use stripe in test mode.
 
 6. Configure http://localhost/cdn
 
