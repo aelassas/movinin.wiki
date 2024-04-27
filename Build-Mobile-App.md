@@ -45,6 +45,7 @@ MI_AGENCY_IMAGE_HEIGHT=30
 MI_PROPERTY_IMAGE_WIDTH=300
 MI_PROPERTY_IMAGE_HEIGHT=200
 MI_MINIMUM_AGE=21
+MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 Set the following options:
@@ -52,9 +53,12 @@ Set the following options:
 MI_API_HOST=https://movinin.io:4004
 MI_CDN_USERS=https://movinin.io/cdn/movinin/users
 MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 ```
 
 Replace `https://movinin.io` with an IP, hostname or FQDN.
+
+If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
 # Production Build
 
