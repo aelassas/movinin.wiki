@@ -9,6 +9,8 @@ In stripe, all accounts have a total of four API keys by default-two for test mo
 * **Live mode secret key**: Use this key to authenticate requests on your server when in live mode. By default, you can use this key to perform any API request without restriction.
 * **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
 
+You can find your secret and publishable keys on the API keys page in Stripe Developers Dashboard.
+
 Use only your test API keys for testing and development. This ensures that you don't accidentally modify your live customers or charges.
 
 On production, use HTTPS in the API, the backend, the frontend and the mobile app to be able to use stripe payment gateway.
