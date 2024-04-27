@@ -134,8 +134,7 @@ We will use Apache as a web server and MongoDB Atlas free tier as database serve
 
     Replace `localhost` with the VPS IP or FQDN.
 
-    If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile- 
-    App#configuration) and set the following option:
+    If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
     ```
     MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
     ```
