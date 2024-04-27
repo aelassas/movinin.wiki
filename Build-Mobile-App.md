@@ -58,7 +58,7 @@ MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 
 Replace `https://movinin.io` with an IP, hostname or FQDN.
 
-If you want to enable stripe payment gateway, set stripe publishable key in `BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+If you want to enable stripe payment gateway, set stripe publishable key in `MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
 # Production Build
 
