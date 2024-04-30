@@ -1,6 +1,6 @@
 If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from Stripe Developers Dashboard.
 
-Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side.
+Don't expose the secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side.
 
 In stripe, all accounts have a total of four API keys by default-two for test mode and two for live mode:
 
