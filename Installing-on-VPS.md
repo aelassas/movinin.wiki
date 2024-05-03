@@ -132,7 +132,14 @@ We will use Apache as a web server and MongoDB Atlas free tier as database serve
     create the API Key and verify the smtp relay, copy the API key in `MI_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 
     emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 
-    Replace `localhost` with the VPS IP or FQDN.
+    The following settings are very important and if they are not set properly, authentication won't work:
+    ```
+    MI_AUTH_COOKIE_DOMAIN=localhost
+    MI_BACKEND_HOST=http://localhost:3001/
+    MI_FRONTEND_HOST=http://localhost/
+    ```
+
+    Replace `localhost` with an IP or FQDN. That is if you access the backend from http://<FQDN>:3001/. `MI_BACKEND_HOST` should be http://<FQDN>:3001/. The same goes for `MI_FRONTEND_HOST`. And `MI_AUTH_COOKIE_DOMAIN` should be FQDN.
 
     If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
     ```
