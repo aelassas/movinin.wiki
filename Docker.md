@@ -63,7 +63,16 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 
 `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
 
-Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
+The following settings are very important and if they are not set properly, authentication won't work:
+```
+MI_AUTH_COOKIE_DOMAIN=localhost
+MI_BACKEND_HOST=http://localhost:3001/
+MI_FRONTEND_HOST=http://localhost/
+```
+
+Replace `localhost` with an IP or FQDN. That is if you access the backend from http://<FQDN>:3001/. `MI_BACKEND_HOST` should be http://<FQDN>:3001/. The same goes for `MI_FRONTEND_HOST`. And `MI_AUTH_COOKIE_DOMAIN` should be FQDN.
+
+Leave `localhost` if you want to test locally.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
