@@ -133,7 +133,7 @@ MI_BACKEND_HOST=http://localhost:3001/
 MI_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `localhost` with an IP or FQDN. That is if you access the backend from http://<FQDN>:3001/. `MI_BACKEND_HOST` should be http://<FQDN>:3001/. The same goes for `MI_FRONTEND_HOST`. And `MI_AUTH_COOKIE_DOMAIN` should be FQDN.
+Replace `localhost` with an IP or FQDN. That is if you access the backend from http://\<FQDN\>:3001/. `MI_BACKEND_HOST` should be http://\<FQDN\>:3001/. The same goes for `MI_FRONTEND_HOST`. And `MI_AUTH_COOKIE_DOMAIN` should be FQDN.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
