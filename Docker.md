@@ -150,6 +150,7 @@ REACT_APP_MI_APP_TYPE=frontend
 REACT_APP_MI_MINIMUM_AGE=21
 REACT_APP_MI_PAGINATION_MODE=classic
 REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+REACT_APP_MI_STRIPE_CURRENCY_CODE=USD
 ```
 
 Set the following options:
@@ -158,11 +159,14 @@ REACT_APP_MI_API_HOST=http://localhost:4004
 REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
 REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
 REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+REACT_APP_MI_STRIPE_CURRENCY_CODE=USD
 ```
 
 Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+
+`REACT_APP_MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 If you want to change pagination mode, change `REACT_APP_MI_PAGINATION_MODE` option.
 
