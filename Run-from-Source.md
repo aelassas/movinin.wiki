@@ -170,9 +170,12 @@ REACT_APP_MI_PROPERTY_IMAGE_HEIGHT=200
 REACT_APP_MI_MINIMUM_AGE=21
 REACT_APP_MI_PAGINATION_MODE=classic
 REACT_APP_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+REACT_APP_MI_STRIPE_CURRENCY_CODE=USD
 ```
 
 If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+
+`REACT_APP_MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_MI_RECAPTCHA_ENABLED` to `true` and `REACT_APP_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
