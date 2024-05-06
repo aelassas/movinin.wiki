@@ -28,6 +28,9 @@ MI_PROPERTY_IMAGE_WIDTH=300
 MI_PROPERTY_IMAGE_HEIGHT=200
 MI_MINIMUM_AGE=21
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
+MI_STRIPE_COUNTRY_CODE=US
+MI_STRIPE_CURRENCY_CODE=USD
 ```
 
 Set the following options:
@@ -36,11 +39,20 @@ MI_API_HOST=https://movinin.io:4004
 MI_CDN_USERS=https://movinin.io/cdn/movinin/users
 MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
+MI_STRIPE_COUNTRY_CODE=US
+MI_STRIPE_CURRENCY_CODE=USD
 ```
 
 Replace `https://movinin.io` with an IP, hostname or FQDN.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard. Use stripe in test mode.
+
+`MI_STRIPE_MERCHANT_IDENTIFIER` is the merchant identifier you registered with Apple for use with Apple Pay.
+
+`MI_STRIPE_COUNTRY_CODE` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
+
+`MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 Install the demo database by following these [instructions](https://github.com/aelassas/movinin/wiki/Demo-Database).
 
