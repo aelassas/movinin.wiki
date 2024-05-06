@@ -31,7 +31,16 @@ REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 
 ## Mobile App
 
-Set Stripe publishable key in the following option in *mobile/.env*:
+Set Stripe publishable key and other Stripe settings in *mobile/.env*:
 ```
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
+MI_STRIPE_COUNTRY_CODE=US
+MI_STRIPE_CURRENCY_CODE=USD
 ```
+
+`MI_STRIPE_MERCHANT_IDENTIFIER` is the merchant identifier you registered with Apple for use with Apple Pay.
+
+`MI_STRIPE_COUNTRY_CODE` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
+
+`MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
