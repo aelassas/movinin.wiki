@@ -252,6 +252,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      REACT_APP_MI_MINIMUM_AGE=21
      REACT_APP_MI_PAGINATION_MODE=classic
      REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+     REACT_APP_MI_STRIPE_CURRENCY_CODE=USD
      ```
      Set the following options:
      ```
@@ -259,12 +260,15 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
      REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
      REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+     REACT_APP_MI_STRIPE_CURRENCY_CODE=USD
      ```
 
      Replace `localhost` with the VPS IP or FQDN.
 
      If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe 
      dashboard.
+
+     `REACT_APP_MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
      `REACT_APP_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, 
      you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will 
