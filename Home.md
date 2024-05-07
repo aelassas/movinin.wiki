@@ -18,7 +18,7 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Booking management
 * Payment management
 * Customer management
-* Multiple payment methods (Credit Card, Pay Later)
+* Multiple payment methods (Credit Card, PayPal, Google Pay, Apple Pay, Link, Pay Later)
 * Operational Stripe Payment Gateway
 * Multiple language support (English, French)
 * Multiple pagination options (Classic pagination with next and previous buttons, infinite scroll)
