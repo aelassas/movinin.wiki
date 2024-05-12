@@ -103,6 +103,7 @@ We will use Apache as a web server and MongoDB Atlas free tier as database serve
     MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
     MI_MINIMUM_AGE=21
     MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+    MI_ADMIN_EMAIL=admin@movinin.io
     ```
 
     Set the following options:
