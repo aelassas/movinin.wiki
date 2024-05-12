@@ -69,6 +69,7 @@ MI_FRONTEND_HOST=http://localhost:3004/
 MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+MI_ADMIN_EMAIL=admin@movinin.io
 ```
 
 On Windows, install IIS and update the following settings with these values:
