@@ -24,9 +24,10 @@ MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 
 ## Frontend
 
-Set Stripe publishable key in the following option in *frontend/.env*:
+Set Stripe publishable key and currency in the following options in *frontend/.env*:
 ```
 REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+REACT_APP_BC_STRIPE_CURRENCY_CODE=USD
 ```
 
 ## Mobile App
