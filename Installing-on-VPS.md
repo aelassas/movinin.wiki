@@ -12,7 +12,7 @@
 ## Introduction
 In this walkthrough, we are going to install Movin' In on a VPS running under Ubuntu 22.04 with at least 512MB of RAM and one CPU.
 
-We will use Apache as a web server and MongoDB Atlas free tier as database server. The free tier provides 512MB of storage which is largely enough for our use case. If you need more storage, you can choose another plan or use your own MongoDB server.
+We will to use Apache as a web server and MongoDB Atlas free tier as database server. The free tier provides 512MB of storage which is largely enough for testing purposes. On production, you should use your own MongoDB server or choose another plan.
 
 ## Prerequisites
 1. Install [git](https://github.com/git-guides/install-git):
