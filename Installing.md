@@ -166,75 +166,75 @@ MI_CERTIFICATE=/etc/ssl/movinin.io.crt
 
 6. Create `/opt/movinin/backend/.env` file with the following content:
 ```
-REACT_APP_NODE_ENV=production
-REACT_APP_MI_API_HOST=http://localhost:4004
-REACT_APP_MI_DEFAULT_LANGUAGE=en
-REACT_APP_MI_PAGE_SIZE=30
-REACT_APP_MI_PROPERTIES_PAGE_SIZE=15
-REACT_APP_MI_BOOKINGS_PAGE_SIZE=20
-REACT_APP_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
-REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
-REACT_APP_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
-REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-REACT_APP_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
-REACT_APP_MI_AGENCY_IMAGE_WIDTH=60
-REACT_APP_MI_AGENCY_IMAGE_HEIGHT=30
-REACT_APP_MI_PROPERTY_IMAGE_WIDTH=300
-REACT_APP_MI_PROPERTY_IMAGE_HEIGHT=200
-REACT_APP_MI_MINIMUM_AGE=21
-REACT_APP_MI_PAGINATION_MODE=classic
+VITE_NODE_ENV=production
+VITE_MI_API_HOST=http://localhost:4004
+VITE_MI_DEFAULT_LANGUAGE=en
+VITE_MI_PAGE_SIZE=30
+VITE_MI_PROPERTIES_PAGE_SIZE=15
+VITE_MI_BOOKINGS_PAGE_SIZE=20
+VITE_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
+VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
+VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
+VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+VITE_MI_AGENCY_IMAGE_WIDTH=60
+VITE_MI_AGENCY_IMAGE_HEIGHT=30
+VITE_MI_PROPERTY_IMAGE_WIDTH=300
+VITE_MI_PROPERTY_IMAGE_HEIGHT=200
+VITE_MI_MINIMUM_AGE=21
+VITE_MI_PAGINATION_MODE=classic
 ```
 
 Set the following options:
 ```
-REACT_APP_MI_API_HOST=http://localhost:4004
-REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
-REACT_APP_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
-REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-REACT_APP_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+VITE_MI_API_HOST=http://localhost:4004
+VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
+VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
+VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
 
-`REACT_APP_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
+`VITE_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 7. Create `/opt/movinin/frontend/.env` file with the following content:
 ```
-REACT_APP_NODE_ENV=production
-REACT_APP_MI_API_HOST=http://localhost:4004
-REACT_APP_MI_DEFAULT_LANGUAGE=en
-REACT_APP_MI_PAGE_SIZE=30
-REACT_APP_MI_PROPERTIES_PAGE_SIZE=15
-REACT_APP_MI_BOOKINGS_PAGE_SIZE=20
-REACT_APP_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
-REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
-REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-REACT_APP_MI_AGENCY_IMAGE_WIDTH=60
-REACT_APP_MI_AGENCY_IMAGE_HEIGHT=30
-REACT_APP_MI_PROPERTY_IMAGE_WIDTH=300
-REACT_APP_MI_PROPERTY_IMAGE_HEIGHT=200
-REACT_APP_MI_MINIMUM_AGE=21
-REACT_APP_MI_PAGINATION_MODE=classic
-REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-REACT_APP_MI_STRIPE_CURRENCY_CODE=USD
+VITE_NODE_ENV=production
+VITE_MI_API_HOST=http://localhost:4004
+VITE_MI_DEFAULT_LANGUAGE=en
+VITE_MI_PAGE_SIZE=30
+VITE_MI_PROPERTIES_PAGE_SIZE=15
+VITE_MI_BOOKINGS_PAGE_SIZE=20
+VITE_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
+VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
+VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+VITE_MI_AGENCY_IMAGE_WIDTH=60
+VITE_MI_AGENCY_IMAGE_HEIGHT=30
+VITE_MI_PROPERTY_IMAGE_WIDTH=300
+VITE_MI_PROPERTY_IMAGE_HEIGHT=200
+VITE_MI_MINIMUM_AGE=21
+VITE_MI_PAGINATION_MODE=classic
+VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+VITE_MI_STRIPE_CURRENCY_CODE=USD
 ```
 
 Set the following options:
 ```
-REACT_APP_MI_API_HOST=http://localhost:4004
-REACT_APP_MI_CDN_USERS=http://localhost/cdn/movinin/users
-REACT_APP_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-REACT_APP_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-REACT_APP_MI_STRIPE_CURRENCY_CODE=USD
+VITE_MI_API_HOST=http://localhost:4004
+VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
+VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+VITE_MI_STRIPE_CURRENCY_CODE=USD
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
 
-If you want to enable stripe payment gateway, set stripe publishable key in `REACT_APP_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
-`REACT_APP_MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+`VITE_MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
-reCAPTCHA is by default disabled. If you want to enable it, you have to set `REACT_APP_MI_RECAPTCHA_ENABLED` to `true` and `REACT_APP_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_MI_RECAPTCHA_ENABLED` to `true` and `VITE_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 8. If you want to use the mobile app, create `mobile/.env` file with the following content:
 ```
