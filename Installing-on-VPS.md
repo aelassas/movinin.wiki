@@ -104,6 +104,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     MI_MINIMUM_AGE=21
     MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
     MI_ADMIN_EMAIL=admin@movinin.io
+    MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     ```
 
     Set the following options:
