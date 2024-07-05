@@ -70,6 +70,7 @@ MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 MI_ADMIN_EMAIL=admin@movinin.io
+MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 ```
 
 On Windows, install IIS and update the following settings with these values:
