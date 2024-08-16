@@ -255,6 +255,13 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_MI_PAGINATION_MODE=classic
      VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
      VITE_MI_STRIPE_CURRENCY_CODE=USD
+     VITE_MI_CURRENCY=$
+     VITE_MI_SET_LANGUAGE_FROM_IP=false
+     VITE_MI_GOOGLE_ANALYTICS_ENABLED=false
+     VITE_MI_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXXX
+     VITE_MI_FB_APP_ID=XXXXXXXXXX
+     VITE_MI_APPLE_ID=XXXXXXXXXX
+     VITE_MI_GG_APP_ID=XXXXXXXXXX
      ```
      Set the following options:
      ```
@@ -263,6 +270,13 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
      VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
      VITE_MI_STRIPE_CURRENCY_CODE=USD
+     VITE_MI_CURRENCY=$
+     VITE_MI_SET_LANGUAGE_FROM_IP=false
+     VITE_MI_GOOGLE_ANALYTICS_ENABLED=false
+     VITE_MI_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXXX
+     VITE_MI_FB_APP_ID=XXXXXXXXXX
+     VITE_MI_APPLE_ID=XXXXXXXXXX
+     VITE_MI_GG_APP_ID=XXXXXXXXXX
      ```
 
      Replace `localhost` with the VPS IP or FQDN.
