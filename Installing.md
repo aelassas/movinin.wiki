@@ -222,9 +222,9 @@ VITE_MI_CURRENCY=$
 VITE_MI_SET_LANGUAGE_FROM_IP=false
 VITE_MI_GOOGLE_ANALYTICS_ENABLED=false
 VITE_MI_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXXX
-VITE_BC_FB_APP_ID=XXXXXXXXXX
-VITE_BC_APPLE_ID=XXXXXXXXXX
-VITE_BC_GG_APP_ID=XXXXXXXXXX
+VITE_MI_FB_APP_ID=XXXXXXXXXX
+VITE_MI_APPLE_ID=XXXXXXXXXX
+VITE_MI_GG_APP_ID=XXXXXXXXXX
 ```
 
 Set the following options:
@@ -238,14 +238,14 @@ VITE_MI_CURRENCY=$
 VITE_MI_SET_LANGUAGE_FROM_IP=false
 VITE_MI_GOOGLE_ANALYTICS_ENABLED=false
 VITE_MI_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXXX
-VITE_BC_FB_APP_ID=XXXXXXXXXX
-VITE_BC_APPLE_ID=XXXXXXXXXX
-VITE_BC_GG_APP_ID=XXXXXXXXXX
+VITE_MI_FB_APP_ID=XXXXXXXXXX
+VITE_MI_APPLE_ID=XXXXXXXXXX
+VITE_MI_GG_APP_ID=XXXXXXXXXX
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
 
-If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+If you want to enable stripe payment gateway, set stripe publishable key in `VITE_MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
 `VITE_MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
