@@ -6,51 +6,51 @@ From the frontend, the customer can search for available properties, choose a pr
 
 Below is the main page of the frontend where the customer can a location point and time, and search for available properties.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-1.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-1.png?raw=true)
 
 Below is the search result of the main page where the customer can choose a property for rental.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-2.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-2.png?raw=true)
 
 Below is the page where the customer can view the details of the property:
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-2-1.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-3.png?raw=true)
 
 Below is a view of the images of the property:
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-2-2.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-4.png?raw=true)
 
 Below is the checkout page where the customer can set rental options and checkout. If the customer is not registered, he can checkout and register at the same time. He will receive a confirmation and activation email to set his password if he is not registered yet.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-3.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-5.png?raw=true)
 
 Below is the sign in page. On production, authentication cookies are httpOnly, signed, secure and strict sameSite. These options prevent XSS, CSRF and MITM attacks. Authentication cookies are protected against XST attacks as well via a custom middleware.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-4.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-6.png?raw=true)
 
 Below is the sign up page.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-5.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-7.png?raw=true)
 
 Below is the page where the customer can see and manage his bookings.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-6.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-8.png?raw=true)
 
 Below is the page where the customer can see a booking in detail.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-7.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-9.png?raw=true)
 
 Below is the page where the customer can see his notifications.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-8.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-10.png?raw=true)
 
 Below is the page where the customer can manage his settings.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-9.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-11.png?raw=true)
 
 Below is the page where the customer can change his password.
 
-![Frontend](https://movin-in.github.io/content/screenshots/frontend-10.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-12.png?raw=true)
 
 That's it. That's the main pages of the frontend.
 
