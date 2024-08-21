@@ -10,7 +10,7 @@
    2. [Update Frontend and Backend](#update-frontend-and-backend)
 
 ## Introduction
-In this walkthrough, we are going to install Movin' In on a VPS running under Ubuntu 22.04 with at least 512MB of RAM and one CPU.
+In this walkthrough, we are going to install Movin' In on a VPS running under Ubuntu 22.04 with at least 1GB of RAM and one CPU.
 
 We will to use Apache as a web server and MongoDB Atlas free tier as database server. The free tier provides 512MB of storage which is largely enough for testing purposes. On production, you should use your own MongoDB server or choose another plan.
 
