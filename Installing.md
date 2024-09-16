@@ -98,6 +98,8 @@ MI_CDN_USERS=/var/www/cdn/movinin/users
 MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
 MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
 MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
+MI_CDN_LOCATIONS=/var/www/cdn/movinin/locations
+MI_CDN_TEMP_LOCATIONS=/var/www/cdn/movinin/temp/locations
 MI_BACKEND_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost/
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
@@ -178,6 +180,8 @@ VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
 VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
 VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
 VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
+VITE_MI_CDN_TEMP_LOCATIONS=http://localhost/cdn/movinin/temp/locations
 VITE_MI_AGENCY_IMAGE_WIDTH=60
 VITE_MI_AGENCY_IMAGE_HEIGHT=30
 VITE_MI_PROPERTY_IMAGE_WIDTH=300
@@ -193,6 +197,8 @@ VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
 VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
 VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
 VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
+VITE_MI_CDN_TEMP_LOCATIONS=http://localhost/cdn/movinin/temp/locations
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
@@ -210,6 +216,7 @@ VITE_MI_BOOKINGS_PAGE_SIZE=20
 VITE_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
 VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
 VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
 VITE_MI_AGENCY_IMAGE_WIDTH=60
 VITE_MI_AGENCY_IMAGE_HEIGHT=30
 VITE_MI_PROPERTY_IMAGE_WIDTH=300
@@ -232,6 +239,7 @@ Set the following options:
 VITE_MI_API_HOST=http://localhost:4004
 VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
 VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_MI_STRIPE_CURRENCY_CODE=USD
 VITE_MI_CURRENCY=$
