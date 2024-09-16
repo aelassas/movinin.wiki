@@ -6,7 +6,7 @@ From the frontend, the customer can search for available properties, choose a pr
 
 Below is the main page of the frontend where the customer can a location point and time, and search for available properties.
 
-![Frontend](https://movin-in.github.io/content/screenshots/v3.6/frontend-1.png?raw=true)
+![Frontend](https://movin-in.github.io/content/screenshots/v3.7/frontend-3.7-1.png?raw=true)
 
 Below is the search result of the main page where the customer can choose a property for rental.
 
