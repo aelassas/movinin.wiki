@@ -2,7 +2,7 @@
 2. [Architecture](https://github.com/aelassas/movinin/wiki/Architecture)
 3. [Installing (Self-hosted)](https://github.com/aelassas/movinin/wiki/Installing-(Self%E2%80%90hosted))
 4. [Installing (VPS)](https://github.com/aelassas/movinin/wiki/Installing-(VPS))
-5. [Docker](https://github.com/aelassas/movinin/wiki/Installing-(Docker))
+5. [Installing (Docker)](https://github.com/aelassas/movinin/wiki/Installing-(Docker))
    1. [Docker Image](https://github.com/aelassas/movinin/wiki/Docker#docker-image)
    2. [SSL](https://github.com/aelassas/movinin/wiki/Docker#ssl)
 6. [Setup Stripe](https://github.com/aelassas/movinin/wiki/Setup-Stripe)
