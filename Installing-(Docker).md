@@ -252,25 +252,21 @@ To run the compose in background, add the `-d` option with the command:
 docker compose up -d
 ```
 
-If you want to rebuild, use the following commands:
+If you want to rebuild, use the following command:
 ```bash
-docker compose build --no-cache
-docker compose up
+docker compose up --build --force-recreate --no-deps api backend frontend
+```
+
+If you want to rebuild without cache, use the following commands:
+```bash
+docker compose build --no-cache api backend frontend
+docker compose up --force-recreate --no-deps api backend frontend
 ```
 
 If you want to check the logs of the containers for troubleshooting, use the following command:
 ```
 docker compose logs
 ```
-
-If you want to stop and remove containers, volumes, networks, and images created by `docker-compose up`, and start from a clean image, use the following commands:
-```bash
-docker compose down --volumes
-docker compose build --no-cache
-docker compose up
-```
-
-Be careful when using the commands above. MongoDB database and cdn content will be deleted. So make sure you backup the database and cdn content before to run these commands.
 
 That's it! Movin' In backend is accessible from http://\<hostname\>:3003 and Movin' In frontend is accessible from http://\<hostname\>.
 
