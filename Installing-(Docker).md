@@ -260,7 +260,7 @@ docker compose up --build --force-recreate --no-deps api backend frontend
 If you want to rebuild without cache, use the following commands:
 ```bash
 docker compose build --no-cache api backend frontend
-docker compose up --force-recreate --no-deps api backend frontend
+docker compose up
 ```
 
 If you want to check the logs of the containers for troubleshooting, use the following command:
