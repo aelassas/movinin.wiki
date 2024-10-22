@@ -232,6 +232,8 @@ VITE_MI_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXXX
 VITE_MI_FB_APP_ID=XXXXXXXXXX
 VITE_MI_APPLE_ID=XXXXXXXXXX
 VITE_MI_GG_APP_ID=XXXXXXXXXX
+VITE_MI_MIN_LOCATIONS=4
+VITE_MI_CONTACT_EMAIL=info@movinin.io
 ```
 
 Set the following options:
@@ -249,11 +251,12 @@ VITE_MI_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXXX
 VITE_MI_FB_APP_ID=XXXXXXXXXX
 VITE_MI_APPLE_ID=XXXXXXXXXX
 VITE_MI_GG_APP_ID=XXXXXXXXXX
+VITE_MI_CONTACT_EMAIL=info@movinin.io
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
 
-For Google Auth, you need to create OAuth 2.0 client ID and add your domains [here](https://console.cloud.google.com/apis/credentials) and set `VITE_MI_GG_APP_ID`. Do the samething for `VITE_MI_APPLE_ID` and `VITE_MI_GG_APP_ID`.
+For Google Auth, you need to create OAuth 2.0 client ID and add your domains [here](https://console.cloud.google.com/apis/credentials) and set `VITE_MI_GG_APP_ID`. Do the samething for `VITE_MI_APPLE_ID` [here](https://developer.apple.com/account/resources/) and `VITE_MI_FB_APP_ID` [here](https://developers.facebook.com/apps/).
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
