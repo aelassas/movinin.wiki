@@ -1,4 +1,4 @@
-# Why Use Movin' In for Your Car Rental Business
+# Why Use Movin' In for Your Property Rental Business
 
 Movin' In is a versatile, open-source platform tailored for property rental businesses of all sizes. Here's why it’s an excellent choice:
 
