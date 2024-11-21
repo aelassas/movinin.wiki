@@ -1,4 +1,5 @@
 1. [Overview](https://github.com/aelassas/movinin/wiki/Overview)
+2. [Why Use Movin' In](https://github.com/aelassas/movinin/wiki/Why-Use-Movin'-In)
 2. [Architecture](https://github.com/aelassas/movinin/wiki/Architecture)
 3. [Installing (Self-hosted)](https://github.com/aelassas/movinin/wiki/Installing-(Self%E2%80%90hosted))
 4. [Installing (VPS)](https://github.com/aelassas/movinin/wiki/Installing-(VPS))
