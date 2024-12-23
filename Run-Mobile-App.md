@@ -96,3 +96,7 @@ Open Expo app on your device and scan the QR code to run Movin' In mobile app.
 # Push Notifications
 
 If you want to enable Movin' In push notifications, Download [google-services.json](https://docs.expo.dev/push-notifications/push-notifications-setup/#android) file and place it in `./mobile` root directory for push notifications. Its path can be configured from `./mobile/app.json` configuration file through `googleServicesFile` setting option. Don't forget to generate a new [private key](https://docs.expo.dev/push-notifications/fcm-credentials/) in the [Firebase Console](https://console.firebase.google.com/) and upload the JSON file to [Expo dashboard](https://expo.dev/).
+
+# Run iOS App
+
+To run iOS App on macOS, follow the steps in https://github.com/aelassas/movinin/blob/main/mobile/ios.sh
