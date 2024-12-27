@@ -177,7 +177,7 @@ VITE_MI_PROPERTY_IMAGE_HEIGHT=200
 VITE_MI_MINIMUM_AGE=21
 VITE_MI_PAGINATION_MODE=classic
 VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-VITE_MI_STRIPE_CURRENCY_CODE=USD
+VITE_MI_BASE_CURRENCY=USD
 VITE_MI_FB_APP_ID=XXXXXXXXXX
 VITE_MI_APPLE_ID=XXXXXXXXXX
 VITE_MI_GG_APP_ID=XXXXXXXXXX
@@ -185,7 +185,7 @@ VITE_MI_GG_APP_ID=XXXXXXXXXX
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
-`VITE_MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+`VITE_MI_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_MI_RECAPTCHA_ENABLED` to `true` and `VITE_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
@@ -213,7 +213,7 @@ MI_MINIMUM_AGE=21
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
-MI_STRIPE_CURRENCY_CODE=USD
+VITE_MI_BASE_CURRENCY=USD
 ```
 
 Set the following options:
@@ -224,7 +224,7 @@ MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
-MI_STRIPE_CURRENCY_CODE=USD
+MI_BASE_CURRENCY=USD
 ```
 
 You need to replace `https://movinin.io` with an IP or hostname.
