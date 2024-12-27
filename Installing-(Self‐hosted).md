@@ -224,8 +224,7 @@ VITE_MI_PROPERTY_IMAGE_HEIGHT=200
 VITE_MI_MINIMUM_AGE=21
 VITE_MI_PAGINATION_MODE=classic
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-VITE_MI_STRIPE_CURRENCY_CODE=USD
-VITE_MI_CURRENCY=$
+VITE_MI_BASE_CURRENCY=USD
 VITE_MI_SET_LANGUAGE_FROM_IP=false
 VITE_MI_GOOGLE_ANALYTICS_ENABLED=false
 VITE_MI_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXXX
@@ -243,8 +242,7 @@ VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
 VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
 VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-VITE_MI_STRIPE_CURRENCY_CODE=USD
-VITE_MI_CURRENCY=$
+VITE_MI_BASE_CURRENCY=USD
 VITE_MI_SET_LANGUAGE_FROM_IP=false
 VITE_MI_GOOGLE_ANALYTICS_ENABLED=false
 VITE_MI_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXXX
@@ -260,7 +258,7 @@ For Google Auth, you need to create OAuth 2.0 client ID and add your domains [he
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
-`VITE_MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+`VITE_MI_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_MI_RECAPTCHA_ENABLED` to `true` and `VITE_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
@@ -282,7 +280,7 @@ MI_MINIMUM_AGE=21
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
-MI_STRIPE_CURRENCY_CODE=USD
+MI_BASE_CURRENCY=USD
 ```
 
 Set the following options:
@@ -294,7 +292,7 @@ MI_MINIMUM_AGE=21
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
-MI_STRIPE_CURRENCY_CODE=USD
+MI_BASE_CURRENCY=USD
 ```
 
 Replace `https://movinin.io` with an IP, hostname or FQDN.
@@ -305,7 +303,7 @@ If you want to enable stripe payment gateway, set stripe publishable key in `MI_
 
 `MI_STRIPE_COUNTRY_CODE` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
 
-`MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+`MI_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 9. Configure NGINX:
 ```
