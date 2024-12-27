@@ -32,6 +32,7 @@ Movin' In is a versatile, open-source platform tailored for property rental busi
 ## 6. Global Usability
 
 - **Multi-Language Support**: Operates globally with built-in support for languages like English and French.
+- **Multi-Currency Support**: Operates globally with built-in support for [134 currencies](https://github.com/aelassas/bookcars/wiki/Add-New-Currency).
 - **Responsive Design**: Optimized for both web and mobile devices, ensuring accessibility across platforms.
 
 ## 7. Community and Open-Source Benefits
