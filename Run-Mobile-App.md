@@ -30,7 +30,7 @@ MI_MINIMUM_AGE=21
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
-MI_STRIPE_CURRENCY_CODE=USD
+MI_BASE_CURRENCY=USD
 ```
 
 Set the following options:
@@ -41,7 +41,7 @@ MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
-MI_STRIPE_CURRENCY_CODE=USD
+MI_BASE_CURRENCY=USD
 ```
 
 Replace `https://movinin.io` with an IP, hostname or FQDN.
@@ -52,7 +52,7 @@ If you want to enable stripe payment gateway, set stripe publishable key in `MI_
 
 `MI_STRIPE_COUNTRY_CODE` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
 
-`MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+`MI_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 Install the demo database by following these [instructions](https://github.com/aelassas/movinin/wiki/Demo-Database).
 
