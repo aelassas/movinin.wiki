@@ -159,7 +159,7 @@ VITE_MI_APP_TYPE=frontend
 VITE_MI_MINIMUM_AGE=21
 VITE_MI_PAGINATION_MODE=classic
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-VITE_MI_STRIPE_CURRENCY_CODE=USD
+VITE_MI_BASE_CURRENCY=USD
 VITE_MI_FB_APP_ID=XXXXXXXXXX
 VITE_MI_APPLE_ID=XXXXXXXXXX
 VITE_MI_GG_APP_ID=XXXXXXXXXX
@@ -174,7 +174,7 @@ VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
 VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
 VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-VITE_MI_STRIPE_CURRENCY_CODE=USD
+VITE_MI_BASE_CURRENCY=USD
 VITE_MI_FB_APP_ID=XXXXXXXXXX
 VITE_MI_APPLE_ID=XXXXXXXXXX
 VITE_MI_GG_APP_ID=XXXXXXXXXX
@@ -187,7 +187,7 @@ For Google Auth, you need to create OAuth 2.0 client ID and add your domains [he
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
 
-`VITE_MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
+`VITE_MI_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 If you want to change pagination mode, change `VITE_MI_PAGINATION_MODE` option.
 
