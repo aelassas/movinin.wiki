@@ -185,7 +185,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
 6. Start movinin service:
     ```shell
     cd /opt/movinin/api
-    npm install --omit=dev
+    npm install
     sudo systemctl start movinin.service
     ```
 
@@ -550,7 +550,7 @@ If you want to update the API to the latest version, run the following commands:
 ```shell
 cd /opt/movinin/api
 git pull
-npm install --omit=dev
+npm install
 sudo systemctl restart movinin.service
 sudo systemctl status movinin.service
 tail -f /opt/movinin/api/logs/all.log
