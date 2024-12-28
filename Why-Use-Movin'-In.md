@@ -26,7 +26,7 @@ Movin' In is a versatile, open-source platform tailored for property rental busi
 
 ## 5. Security and Reliability
 
-- **Advanced Protections**: Guards against common web threats such as XSS, CSRF, and MITM attacks.
+- **Advanced Protections**: Guards against common web threats such as DDoS, XSS, CSRF, and MITM attacks.
 - **Data Security**: Ensures secure handling of user data and transactions, vital for payment processing.
 
 ## 6. Global Usability
