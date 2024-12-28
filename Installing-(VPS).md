@@ -298,6 +298,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      get infinite scroll on desktop and mobile.
   5. Go to `frontend` folder from a terminal and build the frontend with the following command:
      ```shell
+     npm install --force
      npm run build
      ```
   6. Copy the folder `frontend/build` in `/opt/movinin/frontend/` on your VPS. You can use FileZilla and connect to your VPS through SFTP.
@@ -451,6 +452,7 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      get infinite scroll on desktop and mobile.
   5. Go to `backend` folder from a terminal and build the backend with the following command:
      ```shell
+     npm install --force
      npm run build
      ```
   6. Copy the folder `backend/build` in `/opt/movinin/backend/` on your VPS. You can use FileZilla and connect to your VPS through SFTP.
