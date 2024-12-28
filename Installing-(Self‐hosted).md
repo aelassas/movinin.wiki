@@ -401,7 +401,7 @@ sudo ufw allow 27017/tcp
 11. Start movinin service:
 ```
 cd /opt/movinin/api
-npm install --omit=dev
+npm install
 sudo systemctl start movinin.service
 ```
 
@@ -444,13 +444,13 @@ If you want to install BookCars on a VPS with small amount of RAM, you may encou
 * Run `bc-deploy api` to install and run the API.
 * On your desktop PC, set up `frontend/.env` as described previously, then run the following commands from `frontend` folder:
 ```shell
-npm install
+npm install --force
 npm run build
 ```
 * Copy the content of `frontend/build` from your desktop PC to `/var/www/movinin/frontend` on your VPS.
 * On your desktop PC, set up `backend/.env` as described previously, then run the following commands from `backend` folder:
 ```shell
-npm install
+npm install --force
 npm run build
 ```
 * Copy the content of `backend/build` from your desktop PC to `/var/www/movinin/backend` on your VPS.
