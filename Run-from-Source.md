@@ -151,7 +151,7 @@ VITE_MI_PAGINATION_MODE=classic
 Run the backend:
 ```
 cd ./backend
-npm install
+npm install --force
 npm run dev
 ```
 
@@ -192,7 +192,7 @@ reCAPTCHA is by default disabled. If you want to enable it, you have to set `VIT
 Run the frontend:
 ```
 cd ./frontend
-npm install
+npm install --force
 npm run dev
 ```
 
