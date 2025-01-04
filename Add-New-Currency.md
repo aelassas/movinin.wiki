@@ -2,7 +2,7 @@ By default, only USD, EUR and GBP currencies are available but you can add other
 
 Here is the list of all supported currencies: https://docs.stripe.com/currencies
 
-[ExchangeRatesAPI](https://exchangeratesapi.io/) is used to convert prices from base currency to the end user currency.
+[ExchangeRatesAPI](https://exchangeratesapi.io/) is used to convert prices from base currency to end user currency.
 
 ## Frontend
 
