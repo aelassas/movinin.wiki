@@ -2,6 +2,8 @@ By default, only USD, EUR and GBP currencies are available but you can add other
 
 Here is the list of all supported currencies: https://docs.stripe.com/currencies
 
+[ExchangeRatesAPI](https://exchangeratesapi.io/) is used to convert prices from base currency to the end user currency.
+
 ## Frontend
 
 To add a currency to the frontend, open *frontend/src/config/env.config.ts* and add the three-letter ISO 4217 alphabetic currency codes, e.g. "USD" or "EUR" and their symbols to `CURRENCIES` constant.
