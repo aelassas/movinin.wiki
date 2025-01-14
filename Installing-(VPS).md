@@ -432,7 +432,8 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      VITE_MI_PROPERTY_IMAGE_WIDTH=300
      VITE_MI_PROPERTY_IMAGE_HEIGHT=200
      VITE_MI_MINIMUM_AGE=21
-     VITE_MI_PAGINATION_MODE=classic     
+     VITE_MI_PAGINATION_MODE=classic    
+     VITE_MI_CURRENCY=\$ 
      ```
      Set the following options:
      ```
