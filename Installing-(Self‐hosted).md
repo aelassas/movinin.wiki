@@ -188,6 +188,7 @@ VITE_MI_PROPERTY_IMAGE_WIDTH=300
 VITE_MI_PROPERTY_IMAGE_HEIGHT=200
 VITE_MI_MINIMUM_AGE=21
 VITE_MI_PAGINATION_MODE=classic
+VITE_MI_CURRENCY=\$
 ```
 
 Set the following options:
@@ -199,6 +200,7 @@ VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
 VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
 VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
 VITE_MI_CDN_TEMP_LOCATIONS=http://localhost/cdn/movinin/temp/locations
+VITE_MI_CURRENCY=\$
 ```
 
 Replace `localhost` with an IP, hostname or FQDN.
