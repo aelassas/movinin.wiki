@@ -1,4 +1,4 @@
-By default, only USD, EUR and GBP currencies are available but you can add other currencies if you want.
+By default, only USD, EUR, GBP and AUD currencies are available but you can add other currencies if you want.
 
 Here is the list of all supported currencies: https://docs.stripe.com/currencies
 
