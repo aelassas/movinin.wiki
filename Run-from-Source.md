@@ -73,6 +73,7 @@ MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 MI_ADMIN_EMAIL=admin@movinin.io
 MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+MI_WEBSITE_NAME="Movin' In"
 ```
 
 On Windows, install IIS and update the following settings with these values:
@@ -124,8 +125,8 @@ npm run dev
 
 3. Create `backend/.env` file with the following content:
 ```
-VITE_PORT=3003
 VITE_NODE_ENV=development
+VITE_PORT=3003
 VITE_MI_API_HOST=http://localhost:4004
 VITE_MI_DEFAULT_LANGUAGE=en
 VITE_MI_PAGE_SIZE=30
@@ -144,6 +145,8 @@ VITE_MI_PROPERTY_IMAGE_WIDTH=300
 VITE_MI_PROPERTY_IMAGE_HEIGHT=200
 VITE_MI_MINIMUM_AGE=21
 VITE_MI_PAGINATION_MODE=classic
+VITE_MI_CURRENCY=\$
+VITE_MI_WEBSITE_NAME="Movin' In"
 ```
 
 `VITE_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
@@ -157,11 +160,9 @@ npm run dev
 
 4. Create `frontend/.env` file with the following content:
 ```
-VITE_PORT=3004
 VITE_NODE_ENV=development
+VITE_PORT=3004
 VITE_MI_API_HOST=http://localhost:4004
-VITE_MI_RECAPTCHA_ENABLED=false
-VITE_MI_RECAPTCHA_SITE_KEY=GOOGLE_RECAPTCHA_SITE_KEY
 VITE_MI_DEFAULT_LANGUAGE=en
 VITE_MI_PAGE_SIZE=30
 VITE_MI_PROPERTIES_PAGE_SIZE=15
@@ -176,11 +177,17 @@ VITE_MI_PROPERTY_IMAGE_WIDTH=300
 VITE_MI_PROPERTY_IMAGE_HEIGHT=200
 VITE_MI_MINIMUM_AGE=21
 VITE_MI_PAGINATION_MODE=classic
-VITE_BC_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_MI_BASE_CURRENCY=USD
+VITE_MI_SET_LANGUAGE_FROM_IP=false
+VITE_MI_GOOGLE_ANALYTICS_ENABLED=false
+VITE_MI_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXXX
 VITE_MI_FB_APP_ID=XXXXXXXXXX
 VITE_MI_APPLE_ID=XXXXXXXXXX
 VITE_MI_GG_APP_ID=XXXXXXXXXX
+VITE_MI_MIN_LOCATIONS=4
+VITE_MI_CONTACT_EMAIL=info@movinin.io
+VITE_MI_WEBSITE_NAME="Movin' In"
 ```
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
