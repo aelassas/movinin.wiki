@@ -15,7 +15,7 @@ npx expo login
 
 To run the mobile app, create `./mobile/.env` file with the following content:
 ```
-MI_API_HOST=https://movinin.io:4004
+MI_API_HOST=https://movinin.io:4002
 MI_DEFAULT_LANGUAGE=en
 MI_PAGE_SIZE=20
 MI_PROPERTIES_PAGE_SIZE=8
