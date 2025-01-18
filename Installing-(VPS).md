@@ -107,6 +107,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
     MI_ADMIN_EMAIL=admin@movinin.io
     MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+    MI_WEBSITE_NAME="Movin' In"
     ```
 
     Set the following options:
@@ -266,6 +267,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_MI_GG_APP_ID=XXXXXXXXXX
      VITE_MI_MIN_LOCATIONS=4
      VITE_MI_CONTACT_EMAIL=info@movinin.io
+     VITE_MI_WEBSITE_NAME="Movin' In"
      ```
      Set the following options:
      ```
@@ -433,7 +435,8 @@ Now, we are going to build the backend on a desktop PC and install it on Apache 
      VITE_MI_PROPERTY_IMAGE_HEIGHT=200
      VITE_MI_MINIMUM_AGE=21
      VITE_MI_PAGINATION_MODE=classic    
-     VITE_MI_CURRENCY=\$ 
+     VITE_MI_CURRENCY=\$
+     VITE_MI_WEBSITE_NAME="Movin' In"
      ```
      Set the following options:
      ```
