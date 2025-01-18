@@ -205,7 +205,7 @@ npm run dev
 
 5. If you want to run the mobile app, create `mobile/.env` file with the following content:
 ```
-MI_API_HOST=https://movinin.io:4004
+MI_API_HOST=https://movinin.io:4002
 MI_DEFAULT_LANGUAGE=en
 MI_PAGE_SIZE=20
 MI_PROPERTIES_PAGE_SIZE=8
@@ -220,7 +220,7 @@ MI_MINIMUM_AGE=21
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
-VITE_MI_BASE_CURRENCY=USD
+MI_BASE_CURRENCY=USD
 ```
 
 Set the following options:
