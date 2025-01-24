@@ -108,6 +108,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     MI_ADMIN_EMAIL=admin@movinin.io
     MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     MI_WEBSITE_NAME="Movin' In"
+    MI_TIMEZONE=UTC 
     ```
 
     Set the following options:
@@ -123,6 +124,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     MI_SMTP_FROM=no-reply@movinin.io
     MI_BACKEND_HOST=http://localhost:3003/
     MI_FRONTEND_HOST=http://localhost/
+    MI_TIMEZONE=UTC
     ```
 
     Put you MongoDB Atlas URI in `MI_DB_URI` and don't forget `mongodb.net/movinin`. Replace `JWT_SECRET` with a secret token of your choice. 
@@ -136,6 +138,8 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you 
     create the API Key and verify the smtp relay, copy the API key in `MI_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 
     emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
+
+    `MI_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
     The following settings are very important and if they are not set properly, authentication won't work:
     ```
