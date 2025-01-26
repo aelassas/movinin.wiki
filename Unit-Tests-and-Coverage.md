@@ -17,4 +17,4 @@ Once you run unit tests, a coverage report is automatically built in:
 ./api/coverage
 ```
 
-You can also view the coverage report on [codecov](https://app.codecov.io/gh/aelassas/movinin).
+You can also view the coverage report [coveralls](https://coveralls.io/github/aelassas/movinin?branch=main) or [codecov](https://app.codecov.io/gh/aelassas/movinin).
