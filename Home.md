@@ -1,4 +1,4 @@
-Movin' In is an open-source and cross-platform Rental Property Management Platform with a backend for managing properties, customers and bookings, a frontend and a mobile app for renting properties.
+Movin' In is a Rental Property Management Platform designed to streamline property rentals for agencies. It offers an admin dashboard for managing locations, properties, customers, bookings, and payments along with a frontend and mobile app for customer interactions.
 
 This project emerged from a desire to build without boundaries – a fully customizable and operational property rental platform where every aspect is within your control:
 
@@ -11,7 +11,7 @@ With this Movin' In, you can deploy your own customizable property rental market
 
 Movin' In is designed to work with multiple agencies. Agencies can manage their properties and bookings from the backend. Movin' In can also work with only one agency and can be used as a property rental aggregator as well.
 
-From the backend, administrators can create and manage agencies, properties, locations, users and bookings.
+From the admin dashboard, admins can create and manage agencies, properties, countries, locations, customers, bookings and payments.
 
 When new agencies are created, they receive an email prompting them to create their account to access the backend and manage their properties, customers and bookings.
 
