@@ -25,16 +25,19 @@ A key design decision was made to use TypeScript instead of JavaScript due to it
 * Ready for one or multiple agencies
 * Property management
 * Booking management
+* [Property Scheduler](https://movin-in.github.io/content/screenshots/v4.5/backend-scheduler.png?raw=true)
 * Payment management
 * Customer management
+* Multiple login options (Google, Facebook, Apple, Email)
 * Multiple payment methods (Credit Card, PayPal, Google Pay, Apple Pay, Link, Pay Later)
-* Operational Stripe Payment Gateway
 * Multiple language support (English, French)
+* [Multiple currencies support](https://github.com/aelassas/movinin/wiki/Add-New-Currency)
 * Multiple pagination options (Classic pagination with next and previous buttons, infinite scroll)
-* Responsive backend and frontend
+* Operational Stripe Payment Gateway
+* Responsive admin dashboard and frontend
 * Native Mobile app for Android and iOS with single codebase
 * Push notifications
-* Secure against XSS, XST, CSRF and MITM
+* Secure against XSS, XST, CSR, MITM and DDoS
 * Supported Platforms: iOS, Android, Web, Docker
 
 # Agency-Oriented
