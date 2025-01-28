@@ -124,6 +124,10 @@ Below is the dashboard page of the backend where admins and agencies can see and
 
 ![Backend](https://movin-in.github.io/content/screenshots/backend-2.png?raw=true)
 
+Below is the vehicle scheduler page.
+
+![Backend](https://movin-in.github.io/content/screenshots/v4.5/backend-scheduler.png?raw=true)
+
 If the status of a booking changes, the related customer will receive a notification and an email.
 
 Below is the page where properties are displayed and can be managed.
