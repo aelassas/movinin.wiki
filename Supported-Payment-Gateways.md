@@ -4,7 +4,7 @@ Movin' In supports Stripe and PayPal payment gateways. You can choose either to 
 * [List of countries supported by Stripe](https://stripe.com/global)
 * [List of countries supported by PayPal](https://www.paypal.com/us/webapps/mpp/country-worldwide)
 
-If your country is not supported by Stripe, you can check if it is supported by Paypal. And if so, you can use PayPal payment gateway instead of Stripe.
+If your country is not supported by Stripe, you can check if it is supported by PayPal. And if so, you can use PayPal payment gateway instead of Stripe.
 
 ## Stripe Configuration
 ### API
