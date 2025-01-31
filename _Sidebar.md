@@ -6,6 +6,7 @@
 5. [Installing (Docker)](https://github.com/aelassas/movinin/wiki/Installing-(Docker))
    1. [Docker Image](https://github.com/aelassas/movinin/wiki/Installing-(Docker)#docker-image)
    2. [SSL](https://github.com/aelassas/movinin/wiki/Installing-(Docker)#ssl)
+5. [Supported Payment Gateways](https://github.com/aelassas/movinin/wiki/Supported-Payment-Gateways)
 6. [Setup Stripe](https://github.com/aelassas/movinin/wiki/Setup-Stripe)
 7. [Build Mobile App](https://github.com/aelassas/movinin/wiki/Build-Mobile-App)
 8. [Demo Database](https://github.com/aelassas/movinin/wiki/Demo-Database)
