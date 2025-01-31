@@ -110,7 +110,7 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     MI_ADMIN_EMAIL=admin@movinin.io
     MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     MI_WEBSITE_NAME="Movin' In"
-    MI_TIMEZONE=UTC 
+    MI_TIMEZONE=UTC # TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
     ```
 
     Set the following options:
