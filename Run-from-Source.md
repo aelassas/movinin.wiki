@@ -70,7 +70,9 @@ MI_BACKEND_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost:3004/
 MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
-BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 MI_ADMIN_EMAIL=admin@movinin.io
 MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 MI_WEBSITE_NAME="Movin' In"
@@ -119,6 +121,12 @@ BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
 Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side. Use stripe in test mode.
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set:
+```
+MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
 
 Run the api:
 ```
@@ -180,8 +188,10 @@ VITE_MI_AGENCY_IMAGE_HEIGHT=30
 VITE_MI_PROPERTY_IMAGE_WIDTH=300
 VITE_MI_PROPERTY_IMAGE_HEIGHT=200
 VITE_MI_MINIMUM_AGE=21
-VITE_MI_PAGINATION_MODE=classic
+VITE_MI_PAGINATION_MODE=classic # classic or infinite_scroll
+VITE_MI_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+VITE_MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 VITE_MI_BASE_CURRENCY=USD
 VITE_MI_SET_LANGUAGE_FROM_IP=false
 VITE_MI_GOOGLE_ANALYTICS_ENABLED=false
@@ -199,6 +209,13 @@ If you want to enable stripe payment gateway, set stripe publishable key in `VIT
 `VITE_MI_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_MI_RECAPTCHA_ENABLED` to `true` and `VITE_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+```
+VITE_MI_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
+VITE_MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+```
+You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 Run the frontend:
 ```
