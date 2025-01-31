@@ -105,6 +105,8 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
     MI_MINIMUM_AGE=21
     MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+    MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+    MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
     MI_ADMIN_EMAIL=admin@movinin.io
     MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     MI_WEBSITE_NAME="Movin' In"
@@ -173,6 +175,13 @@ We will to use Apache as a web server and MongoDB Atlas free tier as database se
     * **Live mode publishable key**: Use this key, when you’re ready to launch your app, in your web or mobile app’s client-side code.
 
     Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
+
+    If you want to use PayPal payment gateway instead of Stripe, you need to set:
+    ```
+    MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+    MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+    ```
+
 
     If you want to enable HTTPS, you have to set the following options:
     ```
@@ -260,8 +269,10 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_MI_PROPERTY_IMAGE_WIDTH=300
      VITE_MI_PROPERTY_IMAGE_HEIGHT=200
      VITE_MI_MINIMUM_AGE=21
-     VITE_MI_PAGINATION_MODE=classic
+     VITE_MI_PAGINATION_MODE=classic # classic or infinite_scroll
+     VITE_MI_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
      VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+     VITE_MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
      VITE_MI_BASE_CURRENCY=USD
      VITE_MI_SET_LANGUAGE_FROM_IP=false
      VITE_MI_GOOGLE_ANALYTICS_ENABLED=false
@@ -302,6 +313,14 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      `VITE_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, 
      you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will 
      get infinite scroll on desktop and mobile.
+
+     If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+     ```
+     VITE_MI_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
+     VITE_MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+     ```
+     You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
+
   5. Go to `frontend` folder from a terminal and build the frontend with the following command:
      ```shell
      npm install --force
