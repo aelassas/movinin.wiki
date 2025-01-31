@@ -42,6 +42,8 @@ MI_FRONTEND_HOST=http://localhost/
 MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 MI_ADMIN_EMAIL=admin@movinin.io
 MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 MI_WEBSITE_NAME="Movin' In"
@@ -104,6 +106,12 @@ In stripe, all accounts have a total of four API keys by default-two for test mo
 
 Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
 
+If you want to use PayPal payment gateway instead of Stripe, you need to set:
+```
+MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
+
 3. Create `./backend/.env.docker` file with the following content:
 ```
 VITE_NODE_ENV=production
@@ -164,8 +172,10 @@ VITE_MI_PROPERTY_IMAGE_WIDTH=300
 VITE_MI_PROPERTY_IMAGE_HEIGHT=200
 VITE_MI_APP_TYPE=frontend
 VITE_MI_MINIMUM_AGE=21
-VITE_MI_PAGINATION_MODE=classic
+VITE_MI_PAGINATION_MODE=classic # classic or infinite_scroll
+VITE_MI_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
+VITE_MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 VITE_MI_BASE_CURRENCY=USD
 VITE_MI_FB_APP_ID=XXXXXXXXXX
 VITE_MI_APPLE_ID=XXXXXXXXXX
@@ -200,6 +210,13 @@ If you want to enable stripe payment gateway, set stripe publishable key in `VIT
 If you want to change pagination mode, change `VITE_MI_PAGINATION_MODE` option.
 
 reCAPTCHA is by default disabled on the frontend. If you want to enable it, you have to set `VITE_MI_RECAPTCHA_ENABLED` to `true` and `VITE_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
+
+If you want to use PayPal payment gateway instead of Stripe, you need to set this:
+```
+VITE_MI_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
+VITE_MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
+```
+You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 5. Open `./docker-compose.yml` and set MongoDB password:
 ```yaml
