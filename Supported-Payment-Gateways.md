@@ -32,15 +32,20 @@ BC_STRIPE_COUNTRY_CODE=US
 
 ## Paypal Configuration
 ### API
-To use stripe, you need to set the following settings in api/.env:
+To use PayPal, you need to set the following settings in api/.env:
 ```
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 You can find PayPal keys in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
+For production, once your PayPal app is [verified](https://developer.paypal.com/api/rest/production/) you need to set:
+```
+MI_PAYPAL_SANDBOX=false
+```
+
 ### Frontend
-To use stripe, you need to set the following settings in frontend/.env:
+To use PayPal, you need to set the following settings in frontend/.env:
 ```
 VITE_MI_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 VITE_MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
