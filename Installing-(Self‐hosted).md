@@ -106,7 +106,8 @@ MI_BACKEND_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost/
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 MI_MINIMUM_AGE=21
-MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY.
+MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+MI_PAYPAL_SANDBOX=true
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 MI_ADMIN_EMAIL=admin@movinin.io
@@ -173,6 +174,16 @@ If you want to use PayPal payment gateway instead of Stripe, you need to set:
 ```
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+```
+
+If you want to test PayPal in sandbox mode, leave:
+```
+MI_PAYPAL_SANDBOX=true
+```
+
+If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
+```
+MI_PAYPAL_SANDBOX=false
 ```
 
 If you want to enable HTTPS, you have to set the following options:
