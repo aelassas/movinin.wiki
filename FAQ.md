@@ -11,3 +11,14 @@ On demo links provided on GitHub, some features are locked. If you want to unloc
 ## Is there a link to make donations?
 
 Yes, of course. You can donate through [GitHub Sponsorship](https://github.com/sponsors/aelassas) (one-time or monthly), [PayPal](https://www.paypal.me/aelassaspp), or [Buy Me a Coffee](https://buymeacoffee.com/aelassas). Even a simple star on the [GitHub repository](https://github.com/aelassas/movinin) helps spread the word and is greatly appreciated.
+
+## How can I hide agencies from the frontend?
+
+`VITE_MI_HIDE_AGENCIES` setting allows to toggle agency visibility in the frontend.
+
+To hide agencies from the frontend, simply set it to `true` in *frontend/.env*:
+```
+VITE_MI_HIDE_AGENCIES=true
+```
+
+Then re-run the frontend if you are in a development environment or redeploy the frontend if you are in a production environment.
