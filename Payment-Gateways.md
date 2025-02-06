@@ -36,7 +36,7 @@ To use PayPal, you need to set the following settings in api/.env:
 ```
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
-BC_PAYPAL_SANDBOX=true
+MI_PAYPAL_SANDBOX=true
 ```
 You can find PayPal keys in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
