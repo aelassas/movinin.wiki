@@ -295,6 +295,7 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_MI_MIN_LOCATIONS=4
      VITE_MI_CONTACT_EMAIL=info@movinin.io
      VITE_MI_WEBSITE_NAME="Movin' In"
+     VITE_MI_HIDE_AGENCIES=false
      ```
      Set the following options:
      ```
