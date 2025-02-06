@@ -1,6 +1,8 @@
 By default, only USD, EUR, GBP and AUD currencies are available but you can add other currencies if you want.
 
-Here is the list of all supported currencies: https://docs.stripe.com/currencies
+If you choose to use Stripe Paymment Gateway, here is the list of all [supported currencies](https://docs.stripe.com/currencies).
+
+If you choose to use PayPal Paymment Gateway, here is the list of all [supported currencies](https://developer.paypal.com/docs/reports/reference/paypal-supported-currencies/).
 
 [ExchangeRatesAPI](https://exchangeratesapi.io/) is used to convert prices from base currency to end user currency.
 
