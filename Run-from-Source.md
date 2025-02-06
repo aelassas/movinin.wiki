@@ -213,6 +213,7 @@ VITE_MI_GG_APP_ID=XXXXXXXXXX
 VITE_MI_MIN_LOCATIONS=4
 VITE_MI_CONTACT_EMAIL=info@movinin.io
 VITE_MI_WEBSITE_NAME="Movin' In"
+VITE_MI_HIDE_AGENCIES=false
 ```
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
