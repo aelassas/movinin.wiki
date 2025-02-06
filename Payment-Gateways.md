@@ -8,14 +8,14 @@ If your country is not supported by Stripe, you can check if it is supported by 
 
 ## Stripe Configuration
 ### API
-To use stripe, you need to set the following settings in api/.env:
+To use Stripe, you need to set the following settings in api/.env:
 ```
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 You can find Stripe secret key in [Stripe Developer Dashboard](https://dashboard.stripe.com/login).
 
 ### Frontend
-To use stripe, you need to set the following settings in frontend/.env:
+To use Stripe, you need to set the following settings in frontend/.env:
 ```
 VITE_MI_PAYMENT_GATEWAY=Stripe # Stripe or PayPal
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
@@ -36,6 +36,7 @@ To use PayPal, you need to set the following settings in api/.env:
 ```
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+BC_PAYPAL_SANDBOX=true
 ```
 You can find PayPal keys in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
