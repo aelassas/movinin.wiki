@@ -114,7 +114,7 @@ MI_ADMIN_EMAIL=admin@movinin.io
 MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
 MI_WEBSITE_NAME="Movin' In"
 MI_TIMEZONE=UTC # TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-MI_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day otherwise leave it empty
+MI_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
 MI_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
 ```
 
