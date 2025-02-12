@@ -114,6 +114,8 @@ Before we begin, make sure you have at least 1GB of SWAP memory on your VPS. You
     MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
     MI_WEBSITE_NAME="Movin' In"
     MI_TIMEZONE=UTC # TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+    MI_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
+    MI_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
     ```
 
     Set the following options:
