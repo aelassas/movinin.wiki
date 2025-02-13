@@ -216,6 +216,9 @@ VITE_MI_MIN_LOCATIONS=4
 VITE_MI_CONTACT_EMAIL=info@movinin.io
 VITE_MI_WEBSITE_NAME="Movin' In"
 VITE_MI_HIDE_AGENCIES=false
+VITE_MI_MAP_LATITUDE=36.966428 # Default map latitude
+VITE_MI_MAP_LONGITUDE=-95.844032 # Default map longitude
+VITE_MI_MAP_ZOOM=5 # Default map zoom
 ```
 
 If you want to enable stripe payment gateway, set stripe publishable key in `VITE_BC_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
