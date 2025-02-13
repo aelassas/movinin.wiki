@@ -298,6 +298,9 @@ Now, we are going to build the frontend on a desktop PC and install it on Apache
      VITE_MI_CONTACT_EMAIL=info@movinin.io
      VITE_MI_WEBSITE_NAME="Movin' In"
      VITE_MI_HIDE_AGENCIES=false
+     VITE_MI_MAP_LATITUDE=36.966428 # Default map latitude
+     VITE_MI_MAP_LONGITUDE=-95.844032 # Default map longitude
+     VITE_MI_MAP_ZOOM=5 # Default map zoom
      ```
      Set the following options:
      ```
