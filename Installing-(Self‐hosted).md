@@ -416,9 +416,9 @@ server {
     }
 }
 ```
-
+<!--
 Create `/var/www/cdn/movinin` folder and add full access permissions to the user who is running Movin' In API on `/var/www/cdn/movinin`.
-
+-->
 If you want to enable SSL, uncomment and set these lines:
 ```
 #listen 3003 http2 ssl default_server;
