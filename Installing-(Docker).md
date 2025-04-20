@@ -325,7 +325,7 @@ const SignUp = lazy(() => import('./pages/SignUp'))
 
 You'll need to rebuild and run Docker image:
 ```bash
-docker compose build --no-cache
+docker compose build --no-cache backend
 docker compose up
 ```
 
@@ -525,6 +525,6 @@ volumes:
 
 Rebuild and run Docker image:
 ```bash
-docker compose build --no-cache
+docker compose build --no-cache api backend frontend
 docker compose up
 ```
