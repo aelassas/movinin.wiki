@@ -63,8 +63,8 @@ To restore Movin' In demo database in Docker container, proceed as follow:
 6. Go to <i>movinin-db</i> folder and restore the demo database with the following command: <pre lang="Shell">mongorestore --verbose --drop --gzip --host=127.0.0.1 --port=27017 --username=admin --password=$PASSWORD --authenticationDatabase=admin --nsInclude="movinin.*" --archive=movinin.gz</pre>
 Replace <code>$PASSWORD</code> with your MongoDB password set in your docker-compose.yml
 7. Get API Docker container name with the following command:<pre lang="Shell">docker container ls</pre>
-The name should be something like this: <code>src-api-1</code>
-8. Go to <i>movinin-db/cdn</i> folder and copy the content of the folder in API container with the following commands: <pre lang="Shell">docker cp ./cdn/users src-api-1:/var/www/cdn/movinin
+The name should be something like this: <code>src-mi-api-1</code>
+8. Go to <i>movinin-db/cdn</i> folder and copy the content of the folder in API container with the following commands: <pre lang="Shell">docker cp ./cdn/users src-mi-api-1:/var/www/cdn/movinin
 docker cp ./cdn/properties src-api-1:/var/www/cdn/movinin</pre>
 Replace <code>src-api-1</code> with your API container name.
 9. Go to the backend http://localhost:3001 and login with the following credentials:<br>
