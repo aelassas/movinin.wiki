@@ -15,7 +15,7 @@ MI_PORT=4004
 MI_HTTPS=false
 MI_PRIVATE_KEY=/etc/ssl/movinin.key
 MI_CERTIFICATE=/etc/ssl/movinin.crt
-MI_DB_URI=mongodb://admin:PASSWORD@mongo:27017/movinin?authSource=admin&appName=movinin
+MI_DB_URI=mongodb://admin:admin@mongo:27017/movinin?authSource=admin&appName=movinin
 MI_DB_SSL=false
 MI_DB_SSL_CERT=/etc/ssl/movinin.crt
 MI_DB_SSL_CA=/etc/ssl/movinin.ca.pem
@@ -30,6 +30,7 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.ma
+MI_CDN_ROOT=/var/www/cdn
 MI_CDN_USERS=/var/www/cdn/movinin/users
 MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
 MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
@@ -38,7 +39,7 @@ MI_CDN_LOCATIONS=/var/www/cdn/movinin/locations
 MI_CDN_TEMP_LOCATIONS=/var/www/cdn/movinin/temp/locations
 MI_DEFAULT_LANGUAGE=en
 MI_BACKEND_HOST=http://localhost:3003/
-MI_FRONTEND_HOST=http://localhost/
+MI_FRONTEND_HOST=http://localhost:8080/
 MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
@@ -69,7 +70,7 @@ MI_FRONTEND_HOST=http://localhost/
 MI_TIMEZONE=UTC
 ```
 
-If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `MI_DB_URI` otherwise replace `PASSWORD` in `MI_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider.
+If you want to use MongoDB Atlas, put you MongoDB Atlas URI in `MI_DB_URI` otherwise replace the second `admin` in `MI_DB_URI` with your MongoDB password. Replace `JWT_SECRET` with a secret token. Finally, set the SMTP options. SMTP options are necessary for sign up. You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider.
 
 If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `MI_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 
@@ -81,7 +82,7 @@ The following settings are very important and if they are not set properly, auth
 ```
 MI_AUTH_COOKIE_DOMAIN=localhost
 MI_BACKEND_HOST=http://localhost:3001/
-MI_FRONTEND_HOST=http://localhost/
+MI_FRONTEND_HOST=http://localhost:8080/
 ```
 
 Replace `localhost` with an IP or FQDN. That is if you access the backend from http://\<FQDN\>:3001/. `MI_BACKEND_HOST` should be http://\<FQDN\>:3001/. The same goes for `MI_FRONTEND_HOST`. And `MI_AUTH_COOKIE_DOMAIN` should be FQDN.
@@ -134,12 +135,12 @@ VITE_MI_PAGE_SIZE=30
 VITE_MI_PROPERTIES_PAGE_SIZE=15
 VITE_MI_BOOKINGS_PAGE_SIZE=20
 VITE_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
-VITE_MI_CDN_TEMP_LOCATIONS=http://localhost/cdn/movinin/temp/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_TEMP_USERS=http://localhost:4004/cdn/movinin/temp/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_TEMP_PROPERTIES=http://localhost:4004/cdn/movinin/temp/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
+VITE_MI_CDN_TEMP_LOCATIONS=http://localhost:4004/cdn/movinin/temp/locations
 VITE_MI_AGENCY_IMAGE_WIDTH=60
 VITE_MI_AGENCY_IMAGE_HEIGHT=30
 VITE_MI_PROPERTY_IMAGE_WIDTH=300
@@ -154,12 +155,12 @@ VITE_MI_WEBSITE_NAME="Movin' In"
 Set the following options:
 ```
 VITE_MI_API_HOST=http://localhost:4004
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
-VITE_MI_CDN_TEMP_LOCATIONS=http://localhost/cdn/movinin/temp/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_TEMP_USERS=http://localhost:4004/cdn/movinin/temp/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_TEMP_PROPERTIES=http://localhost:4004/cdn/movinin/temp/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
+VITE_MI_CDN_TEMP_LOCATIONS=http://localhost:4004/cdn/movinin/temp/locations
 ```
 
 Leave `localhost` if you want to test locally or Replace it with an IP, hostname or FQDN.
@@ -176,9 +177,9 @@ VITE_MI_PAGE_SIZE=30
 VITE_MI_PROPERTIES_PAGE_SIZE=15
 VITE_MI_BOOKINGS_PAGE_SIZE=20
 VITE_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
 VITE_MI_AGENCY_IMAGE_WIDTH=60
 VITE_MI_AGENCY_IMAGE_HEIGHT=30
 VITE_MI_PROPERTY_IMAGE_WIDTH=300
@@ -205,9 +206,9 @@ VITE_MI_MAP_ZOOM=5 # Default map zoom
 Set the following options:
 ```
 VITE_MI_API_HOST=http://localhost:4004
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_MI_BASE_CURRENCY=USD
 VITE_MI_FB_APP_ID=XXXXXXXXXX
@@ -239,8 +240,36 @@ You can find PayPal client id in [PayPal Developer Dashboard](https://developer.
 ```yaml
 version: "3.8"
 services:
+  mongo:
+    image: mongo:latest
+    command: mongod --quiet --logpath /dev/null
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    ports:
+      - 27018:27017
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+
+  mongo-express:
+    image: mongo-express:latest
+    restart: always
+    ports:
+      - 8084:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: admin
+      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    depends_on:
+      - mongo
+
   api:
-    build: 
+    build:
       context: .
       dockerfile: ./api/Dockerfile
     env_file: ./api/.env.docker
@@ -252,19 +281,8 @@ services:
     volumes:
       - cdn:/var/www/cdn/movinin
 
-  mongo:
-    image: mongo:latest
-    command: mongod --quiet --logpath /dev/null
-    restart: always
-    environment:
-      # Provide your credentials here
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
-    ports:
-      - 27017:27017
-
   backend:
-    build: 
+    build:
       context: .
       dockerfile: ./backend/Dockerfile
     depends_on:
@@ -273,18 +291,21 @@ services:
       - 3003:3003
 
   frontend:
-    build: 
+    build:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
       - api
     ports:
-      - 80:80
+      - 8080:80
+      - 8443:443
     volumes:
       - cdn:/var/www/cdn/movinin
 
 volumes:
   cdn:
+  mongodb_data:
+  mongodb_config:
 ```
 
 If you want to use MongoDB Atlas, remove `mongo` container. Otherwise, replace `PASSWORD` with the password that you have set in `MI_DB_URI` in `./api/.env.docker`.
@@ -315,7 +336,11 @@ If you want to check the logs of the containers for troubleshooting, use the fol
 docker compose logs
 ```
 
-That's it! Movin' In backend is accessible from http://\<hostname\>:3003 and Movin' In frontend is accessible from http://\<hostname\>.
+That's it! You can access the services:
+- Frontend: http://localhost:8080
+- Backend: http://localhost:3003
+- API: http://localhost:4004
+- MongoDB Express: http://localhost:8084
 
 If you run Movin' In for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3003/sign-up. SMTP settings must configured to process sign up. Then, secure the backend by opening `backend/src/App.tsx` and commenting the following lines:
 ```
@@ -371,13 +396,15 @@ Replace `http://localhost` with `https://<fqdn>`.
 For the backend, update the following options in `./backend/.env.docker`:
 ```
 VITE_MI_API_HOST=http://localhost:4004
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_TEMP_USERS=http://localhost:4004/cdn/movinin/temp/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_TEMP_PROPERTIES=http://localhost:4004/cdn/movinin/temp/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
+VITE_MI_CDN_TEMP_LOCATIONS=http://localhost:4004/cdn/movinin/temp/locations
 ```
 
-Replace `http://localhost` with `https://<fqdn>`.
+Replace `http://localhost:4004` with `https://<fqdn>:4004`.
 
 Then, update `./backend/nginx.conf` as follows to enable SSL:
 ```
@@ -406,11 +433,12 @@ server {
 For the frontend, update the following options in `./frontend/.env.docker`:
 ```
 VITE_MI_API_HOST=http://localhost:4004
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
 ```
 
-Replace `http://localhost` with `https://<fqdn>`.
+Replace `http://localhost:4004` with `https://<fqdn>:4004`.
 
 Add the port 443 to `./frontend/Dokerfile` as follows:
 ```
@@ -468,8 +496,36 @@ Update `./docker-compose.yml` to load your private key `movinin.key` and your ce
 ```yaml
 version: "3.8"
 services:
+  mongo:
+    image: mongo:latest
+    command: mongod --quiet --logpath /dev/null
+    restart: always
+    environment:
+      # Provide your credentials here
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    ports:
+      - 27018:27017
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+
+  mongo-express:
+    image: mongo-express:latest
+    restart: always
+    ports:
+      - 8084:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: admin
+      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    depends_on:
+      - mongo
+
   api:
-    build: 
+    build:
       context: .
       dockerfile: ./api/Dockerfile
     env_file: ./api/.env.docker
@@ -483,18 +539,8 @@ services:
       - ./movinin.key:/etc/ssl/movinin.key
       - ./movinin.crt:/etc/ssl/movinin.crt
 
-  mongo:
-    image: mongo:latest
-    restart: always
-    environment:
-      # Provide your credentials here
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: PASSWORD
-    ports:
-      - 27017:27017
-
   backend:
-    build: 
+    build:
       context: .
       dockerfile: ./backend/Dockerfile
     depends_on:
@@ -506,14 +552,14 @@ services:
       - ./movinin.crt:/etc/ssl/movinin.crt
 
   frontend:
-    build: 
+    build:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
       - api
     ports:
-      - 80:80
-      - 443:443
+      - 8080:80
+      - 8443:443
     volumes:
       - cdn:/var/www/cdn/movinin
       - ./movinin.key:/etc/ssl/movinin.key
@@ -521,6 +567,8 @@ services:
 
 volumes:
   cdn:
+  mongodb_data:
+  mongodb_config:
 ```
 
 Rebuild and run Docker image:
