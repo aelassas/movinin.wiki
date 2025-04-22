@@ -240,7 +240,7 @@ You can find PayPal client id in [PayPal Developer Dashboard](https://developer.
 ```yaml
 version: "3.8"
 services:
-  mi-mongo:
+  mongo:
     image: mongo:latest
     command: mongod --quiet --logpath /dev/null
     restart: always
@@ -254,7 +254,7 @@ services:
       - mongodb_data:/data/db
       - mongodb_config:/data/configdb
 
-  mi-mongo-express:
+  mongo-express:
     image: mongo-express:latest
     restart: always
     ports:
@@ -262,11 +262,11 @@ services:
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: admin
-      ME_CONFIG_MONGODB_SERVER: mi-mongo
+      ME_CONFIG_MONGODB_SERVER: mongo
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
-      - mi-mongo
+      - mongo
 
   mi-api:
     build:
@@ -277,7 +277,7 @@ services:
     ports:
       - 4004:4004
     depends_on:
-      - mi-mongo
+      - mongo
     volumes:
       - cdn:/var/www/cdn/movinin
 
@@ -496,7 +496,7 @@ Update `./docker-compose.yml` to load your private key `movinin.key` and your ce
 ```yaml
 version: "3.8"
 services:
-  mi-mongo:
+  mongo:
     image: mongo:latest
     command: mongod --quiet --logpath /dev/null
     restart: always
@@ -510,7 +510,7 @@ services:
       - mongodb_data:/data/db
       - mongodb_config:/data/configdb
 
-  mi-mongo-express:
+  mongo-express:
     image: mongo-express:latest
     restart: always
     ports:
@@ -518,11 +518,11 @@ services:
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: admin
-      ME_CONFIG_MONGODB_SERVER: mi-mongo
+      ME_CONFIG_MONGODB_SERVER: mongo
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
-      - mi-mongo
+      - mongo
 
   mi-api:
     build:
@@ -533,7 +533,7 @@ services:
     ports:
       - 4004:4004
     depends_on:
-      - mi-mongo
+      - mongo
     volumes:
       - cdn:/var/www/cdn/movinin
       - ./movinin.key:/etc/ssl/movinin.key
