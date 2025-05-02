@@ -60,7 +60,7 @@ sudo systemctl restart movinin.service
 
 ## How to create admin account?
 
-Once you install everything, go the following page on the admin dashboard: http://your-domain:3003/sign-up and create your admin from there. Make sure you smtp settings in api/.env are working because you will receive an email to validate your admin account.
+Once you install everything, go the following page on the admin dashboard: http://your-domain:3003/sign-up and create your admin from there. Make sure your smtp settings in api/.env are working because you will receive an email to validate your admin account.
 
 Once you create your admin user, disable the sign up page of the admin dashboard by commenting the following line in backend/src/App.tsx like so:
 ```jsx
