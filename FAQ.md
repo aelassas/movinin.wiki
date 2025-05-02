@@ -66,3 +66,5 @@ Once you create your admin user, disable the sign up page of the admin dashboard
 ```jsx
 {/* <Route path="/sign-up" element={<SignUp />} /> */}
 ```
+
+And re-deploy the backend.
