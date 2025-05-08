@@ -44,12 +44,11 @@ Copy your STMP login email (ex: 8627f603@smtp-brevo.com), and your master passwo
 Paste your smtp login and master password in api/.env:
 
 ```
-BC_SMTP_HOST=smtp-relay.brevo.com
-BC_SMTP_PORT=587
-BC_SMTP_USER=your-smtp-login@smtp-brevo.com
-BC_SMTP_PASS=YOUR_MASTER_PASSWORD
-BC_SMTP_FROM=your-email-used-in-sign-up@gmail.com
-
+MI_SMTP_HOST=smtp-relay.brevo.com
+MI_SMTP_PORT=587
+MI_SMTP_USER=your-smtp-login@smtp-brevo.com
+MI_SMTP_PASS=YOUR_MASTER_PASSWORD
+MI_SMTP_FROM=your-email-used-in-sign-up@gmail.com
 ```
 
 Once you finished with .env, restart movinin.service:
