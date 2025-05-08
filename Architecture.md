@@ -24,7 +24,7 @@ Movin' In API exposes all Movin' In functions needed for the backend, the fronte
 * *./api/src/lang/* folder contains localization.
 * *./api/src/app.ts* is the main server where routes are loaded.
 * *./api/src/index.ts* is the main entry point of Movin' In API.
-* *./api/tests/* folder contains unit tests of Movin' In API.
+* *./api/\_\_tests\_\_/* folder contains unit tests of Movin' In API.
 
 ### Frontend
 
