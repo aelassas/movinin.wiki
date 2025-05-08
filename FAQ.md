@@ -39,7 +39,7 @@ Finally, you will enter the brevo dashboard.
 
 Click on your organization name on the top right corner, then SMTP & API.
 
-Copy your STMP login email (ex: 8627f6003@smtp-brevo.com), and your master password.
+Copy your STMP login email (ex: 8627f603@smtp-brevo.com), and your master password.
 
 Paste your smtp login and master password in api/.env:
 
