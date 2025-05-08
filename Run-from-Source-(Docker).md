@@ -12,7 +12,7 @@
 
 5. Access the services:
 
-   - Frontend: http://localhost:8080
+   - Frontend: http://localhost:8081
    - Backend: http://localhost:3003
    - API: http://localhost:4004
    - MongoDB Express: http://localhost:8084
