@@ -342,10 +342,9 @@ That's it! You can access the services:
 - API: http://localhost:4004
 - MongoDB Express: http://localhost:8084
 
-If you run Movin' In for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3003/sign-up. SMTP settings must configured to process sign up. Then, secure the backend by opening `backend/src/App.tsx` and commenting the following lines:
+If you run Movin' In for the first time, you'll start from an empty database. So you have to create an admin user from the backend by filling the from http://\<hostname\>:3003/sign-up. SMTP settings must configured to process sign up. Then, secure the backend by opening `backend/src/App.tsx` and commenting the following line:
 ```
-const SignUp = lazy(() => import('./pages/SignUp'))
-<Route exact path='/sign-up' element={<Signup />} />
+// { path: 'sign-up', element: <SignUp /> },
 ```
 
 You'll need to rebuild and run Docker image:
