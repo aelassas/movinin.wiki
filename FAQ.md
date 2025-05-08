@@ -63,7 +63,7 @@ Once you install everything, go the following page on the admin dashboard: http:
 
 Once you create your admin user, disable the sign up page of the admin dashboard by commenting the following line in backend/src/App.tsx like so:
 ```jsx
-{/* <Route path="/sign-up" element={<SignUp />} /> */}
+// { path: 'sign-up', element: <SignUp /> },
 ```
 
 And re-deploy the backend.
