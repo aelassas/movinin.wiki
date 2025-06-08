@@ -95,8 +95,6 @@ MI_CDN_TEMP_LOCATIONS=C:\inetpub\wwwroot\cdn\movinin\temp\locations
 MI_TIMEZONE=UTC
 ```
 
-Add full access permissions to the user who is running Movin' In API on `C:\inetpub\wwwroot\cdn\movinin`.
-
 Then, set the following options:
 ```
 MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
