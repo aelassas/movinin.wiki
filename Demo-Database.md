@@ -15,13 +15,15 @@ If you are using MongoDB Atlas, put your MongoDB Atlas URI in `--uri=` command l
 mongorestore --verbose --drop --gzip --uri=mongodb://admin:$PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin --nsInclude="movinin.*" --nsFrom="movinin.*" --nsTo="movinin.*" --archive=movinin.gz
 ```
 
-Copy the content of `cdn` in /var/www/cdn/bookcars on Linux or C:\inetpub\wwwroot\cdn\movinin on Windows.
+Copy the content of `cdn` in /var/www/cdn/movinin on Linux or C:\inetpub\wwwroot\cdn\movinin on Windows.
 
 `cdn` folder contains the following folders:
 
 * `users`: This folder contains users’ avatars and suppliers’ images.
 * `properties`: This folder contains properties’ images.
 * `temp`: This folder contains temporary files.
+
+Finally, add full access permissions to the user who is running Movin' In API on /var/www/cdn/movinin on Linux or C:\inetpub\wwwroot\cdn\movinin on Windows.
 
 Backend credentials:
 * **Username:** admin@movinin.io<br>
