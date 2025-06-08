@@ -96,6 +96,7 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASS
 MI_SMTP_FROM=no-reply@movinin.io
+MI_CDN_ROOT=/var/www/cdn
 MI_CDN_USERS=/var/www/cdn/movinin/users
 MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
 MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
@@ -218,12 +219,12 @@ VITE_MI_PAGE_SIZE=30
 VITE_MI_PROPERTIES_PAGE_SIZE=15
 VITE_MI_BOOKINGS_PAGE_SIZE=20
 VITE_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
-VITE_MI_CDN_TEMP_LOCATIONS=http://localhost/cdn/movinin/temp/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_TEMP_USERS=http://localhost:4004/cdn/movinin/temp/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_TEMP_PROPERTIES=http://localhost:4004/cdn/movinin/temp/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
+VITE_MI_CDN_TEMP_LOCATIONS=http://localhost:4004/cdn/movinin/temp/locations
 VITE_MI_AGENCY_IMAGE_WIDTH=60
 VITE_MI_AGENCY_IMAGE_HEIGHT=30
 VITE_MI_PROPERTY_IMAGE_WIDTH=300
@@ -237,16 +238,16 @@ VITE_MI_WEBSITE_NAME="Movin' In"
 Set the following options:
 ```
 VITE_MI_API_HOST=http://localhost:4004
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
-VITE_MI_CDN_TEMP_LOCATIONS=http://localhost/cdn/movinin/temp/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_TEMP_USERS=http://localhost:4004/cdn/movinin/temp/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_TEMP_PROPERTIES=http://localhost:4004/cdn/movinin/temp/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
+VITE_MI_CDN_TEMP_LOCATIONS=http://localhost:4004/cdn/movinin/temp/locations
 VITE_MI_CURRENCY=\$
 ```
 
-Replace `localhost` with an IP, hostname or FQDN.
+Replace `localhost` with your FQDN.
 
 `VITE_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
@@ -259,9 +260,9 @@ VITE_MI_PAGE_SIZE=30
 VITE_MI_PROPERTIES_PAGE_SIZE=15
 VITE_MI_BOOKINGS_PAGE_SIZE=20
 VITE_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
 VITE_MI_AGENCY_IMAGE_WIDTH=60
 VITE_MI_AGENCY_IMAGE_HEIGHT=30
 VITE_MI_PROPERTY_IMAGE_WIDTH=300
@@ -290,9 +291,9 @@ VITE_MI_MAP_ZOOM=5 # Default map zoom
 Set the following options:
 ```
 VITE_MI_API_HOST=http://localhost:4004
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
 VITE_MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 VITE_MI_BASE_CURRENCY=USD
 VITE_MI_SET_LANGUAGE_FROM_IP=false
@@ -304,7 +305,7 @@ VITE_MI_GG_APP_ID=XXXXXXXXXX
 VITE_MI_CONTACT_EMAIL=info@movinin.io
 ```
 
-Replace `localhost` with an IP, hostname or FQDN.
+Replace `localhost` with your FQDN.
 
 For Google Auth, you need to create OAuth 2.0 client ID and add your domains [here](https://console.cloud.google.com/apis/credentials) and set `VITE_MI_GG_APP_ID`. Do the samething for `VITE_MI_APPLE_ID` [here](https://developer.apple.com/account/resources/) and `VITE_MI_FB_APP_ID` [here](https://developers.facebook.com/apps/).
 
@@ -328,8 +329,8 @@ MI_DEFAULT_LANGUAGE=en
 MI_PAGE_SIZE=20
 MI_PROPERTIES_PAGE_SIZE=8
 MI_BOOKINGS_PAGE_SIZE=8
-MI_CDN_USERS=https://movinin.io/cdn/movinin/users
-MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+MI_CDN_USERS=https://movinin.io:4004/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io:4004/cdn/movinin/properties
 MI_AGENCY_IMAGE_WIDTH=60
 MI_AGENCY_IMAGE_HEIGHT=30
 MI_PROPERTY_IMAGE_WIDTH=300
@@ -346,8 +347,8 @@ MI_WEBSITE_NAME="Movin' In"
 Set the following options:
 ```
 MI_API_HOST=https://movinin.io:4004
-MI_CDN_USERS=https://movinin.io/cdn/movinin/users
-MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+MI_CDN_USERS=https://movinin.io:4004/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io:4004/cdn/movinin/properties
 MI_MINIMUM_AGE=21
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
@@ -392,9 +393,9 @@ server {
         try_files $uri $uri/ /index.html =404;
     }
 
-    location /cdn {
-      alias /var/www/cdn;
-    }
+    #location /cdn {
+    #  alias /var/www/cdn;
+    #}
 }
 ```
 
