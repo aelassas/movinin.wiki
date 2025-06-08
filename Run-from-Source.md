@@ -59,6 +59,7 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
+MI_CDN_ROOT=/var/www/cdn
 MI_CDN_USERS=/var/www/cdn/movinin/users
 MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
 MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
@@ -82,12 +83,15 @@ MI_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
 MI_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
 ```
 
-On Windows, install IIS and update the following settings with these values:
+On Windows, create `C:\inetpub\wwwroot\cdn` folder and add full access right to current user then update the following settings with these values:
 ```
+MI_CDN_ROOT=C:\inetpub\wwwroot\cdn
 MI_CDN_USERS=C:\inetpub\wwwroot\cdn\movinin\users
 MI_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\movinin\temp\users
 MI_CDN_PROPERTIES=C:\inetpub\wwwroot\cdn\movinin\properties
 MI_CDN_TEMP_PROPERTIES=C:\inetpub\wwwroot\cdn\movinin\temp\properties
+MI_CDN_LOCATIONS=C:\inetpub\wwwroot\cdn\movinin\locations
+MI_CDN_TEMP_LOCATIONS=C:\inetpub\wwwroot\cdn\movinin\temp\locations
 MI_TIMEZONE=UTC
 ```
 
@@ -158,12 +162,12 @@ VITE_MI_PAGE_SIZE=30
 VITE_MI_PROPERTIES_PAGE_SIZE=15
 VITE_MI_BOOKINGS_PAGE_SIZE=20
 VITE_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_TEMP_USERS=http://localhost/cdn/movinin/temp/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_TEMP_PROPERTIES=http://localhost/cdn/movinin/temp/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
-VITE_MI_CDN_TEMP_LOCATIONS=http://localhost/cdn/movinin/temp/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_TEMP_USERS=http://localhost:4004/cdn/movinin/temp/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_TEMP_PROPERTIES=http://localhost:4004/cdn/movinin/temp/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
+VITE_MI_CDN_TEMP_LOCATIONS=http://localhost:4004/cdn/movinin/temp/locations
 VITE_MI_AGENCY_IMAGE_WIDTH=60
 VITE_MI_AGENCY_IMAGE_HEIGHT=30
 VITE_MI_PROPERTY_IMAGE_WIDTH=300
@@ -193,9 +197,9 @@ VITE_MI_PAGE_SIZE=30
 VITE_MI_PROPERTIES_PAGE_SIZE=15
 VITE_MI_BOOKINGS_PAGE_SIZE=20
 VITE_MI_BOOKINGS_MOBILE_PAGE_SIZE=10
-VITE_MI_CDN_USERS=http://localhost/cdn/movinin/users
-VITE_MI_CDN_PROPERTIES=http://localhost/cdn/movinin/properties
-VITE_MI_CDN_LOCATIONS=http://localhost/cdn/movinin/locations
+VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
+VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
+VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
 VITE_MI_AGENCY_IMAGE_WIDTH=60
 VITE_MI_AGENCY_IMAGE_HEIGHT=30
 VITE_MI_PROPERTY_IMAGE_WIDTH=300
@@ -248,8 +252,8 @@ MI_DEFAULT_LANGUAGE=en
 MI_PAGE_SIZE=20
 MI_PROPERTIES_PAGE_SIZE=8
 MI_BOOKINGS_PAGE_SIZE=8
-MI_CDN_USERS=https://movinin.io/cdn/movinin/users
-MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+MI_CDN_USERS=https://movinin.io:4004/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io:4004/cdn/movinin/properties
 MI_AGENCY_IMAGE_WIDTH=60
 MI_AGENCY_IMAGE_HEIGHT=30
 MI_PROPERTY_IMAGE_WIDTH=300
@@ -264,8 +268,8 @@ MI_BASE_CURRENCY=USD
 Set the following options:
 ```
 MI_API_HOST=https://movinin.io:4004
-MI_CDN_USERS=https://movinin.io/cdn/movinin/users
-MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
+MI_CDN_USERS=https://movinin.io:4004/cdn/movinin/users
+MI_CDN_PROPERTIES=https://movinin.io:4004/cdn/movinin/properties
 MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
@@ -276,23 +280,10 @@ You need to replace `https://movinin.io` with an IP or hostname.
 
 If you want to enable stripe payment gateway, set stripe publishable key in `MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard. Use stripe in test mode.
 
-6. Configure http://localhost/cdn
+6. Configure http://localhost:4004/cdn
 
-* On Windows, install IIS and create`C:\inetpub\wwwroot\cdn\movinin`folder. Finally, add full access permissions to the user who is running Movin' In API on `C:\inetpub\wwwroot\cdn\movinin`.
-* On Linux, install NGINX and add cdn folder by changing /etc/nginx/sites-available/default as follows:
-```
-server {
-    listen 80 default_server;
-    server_name _;
-    
-    ...
-
-    location /cdn {
-      alias /var/www/cdn;
-    }
-}
-```
-Create `/var/www/cdn/movinin` folder and add full access permissions to the user who is running Movin' In API on `/var/www/cdn/movinin`.
+* On Windows, create`C:\inetpub\wwwroot\cdn\bookcars` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
+* On Linux, create `/var/www/cdn` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn`.
 
 7. Create an admin user from http://localhost:3003/sign-up
 
