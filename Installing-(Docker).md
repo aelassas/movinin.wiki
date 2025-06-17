@@ -8,7 +8,7 @@ This section describes how to build Movin' In Docker image and run it in a Docke
 ```bash
 git clone https://github.com/aelassas/movinin.git
 ```
-2. Create `./api/.env.docker` file with the following content:
+2. Create `./backend/.env.docker` file with the following content:
 ```
 NODE_ENV=production
 MI_PORT=4004
@@ -38,7 +38,7 @@ MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
 MI_CDN_LOCATIONS=/var/www/cdn/movinin/locations
 MI_CDN_TEMP_LOCATIONS=/var/www/cdn/movinin/temp/locations
 MI_DEFAULT_LANGUAGE=en
-MI_BACKEND_HOST=http://localhost:3003/
+MI_ADMIN_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost:8080/
 MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
@@ -65,7 +65,7 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
-MI_BACKEND_HOST=http://localhost:3003/
+MI_ADMIN_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost/
 MI_TIMEZONE=UTC
 ```
@@ -81,7 +81,7 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 The following settings are very important and if they are not set properly, authentication won't work:
 ```
 MI_AUTH_COOKIE_DOMAIN=localhost
-MI_BACKEND_HOST=http://localhost:3001/
+MI_ADMIN_HOST=http://localhost:3001/
 MI_FRONTEND_HOST=http://localhost:8080/
 ```
 
@@ -126,7 +126,7 @@ If you want to test PayPal in [production mode](https://developer.paypal.com/api
 MI_PAYPAL_SANDBOX=false
 ```
 
-3. Create `./backend/.env.docker` file with the following content:
+3. Create `./admin/.env.docker` file with the following content:
 ```
 VITE_NODE_ENV=production
 VITE_MI_API_HOST=http://localhost:4004
@@ -260,19 +260,17 @@ services:
     ports:
       - 8084:8081
     environment:
-      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
-      ME_CONFIG_MONGODB_ADMINPASSWORD: admin
-      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_MONGODB_URL: mongodb://admin:admin@mongo:27017/
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
       - mongo
 
-  mi-api:
+  mi-backend:
     build:
       context: .
-      dockerfile: ./api/Dockerfile
-    env_file: ./api/.env.docker
+      dockerfile: ./backend/Dockerfile
+    env_file: ./backend/.env.docker
     restart: always
     ports:
       - 4004:4004
@@ -280,13 +278,14 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/movinin
+      - backend_logs:/movinin/backend/logs
 
-  mi-backend:
+  mi-admin:
     build:
       context: .
-      dockerfile: ./backend/Dockerfile
+      dockerfile: ./admin/Dockerfile
     depends_on:
-      - mi-api
+      - mi-backend
     ports:
       - 3003:3003
 
@@ -295,7 +294,7 @@ services:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - mi-api
+      - mi-backend
     ports:
       - 8080:80
       - 8443:443
@@ -306,6 +305,8 @@ volumes:
   cdn:
   mongodb_data:
   mongodb_config:
+  backend_logs:
+
 ```
 
 If you want to use MongoDB Atlas, remove `mongo` container. Otherwise, replace `PASSWORD` with the password that you have set in `MI_DB_URI` in `./api/.env.docker`.
@@ -364,8 +365,8 @@ Finally, you will see bookings listed in the backend dashboard.
 You can use the [demo database](https://github.com/aelassas/movinin/wiki/Demo-Database#docker) if you want to.
 
 Below are Docker configuration files:
-* API: [Dockerfile](https://github.com/aelassas/movinin/blob/main/api/Dockerfile)
-* Backend: [Dockerfile](https://github.com/aelassas/movinin/blob/main/backend/Dockerfile)
+* Backend Server: [Dockerfile](https://github.com/aelassas/movinin/blob/main/backend/Dockerfile)
+* Admin Panel: [Dockerfile](https://github.com/aelassas/movinin/blob/main/admin/Dockerfile)
 * Frontend: [Dockerfile](https://github.com/aelassas/movinin/blob/main/frontend/Dockerfile)
 * Movin' In: [docker-compose.yml](https://github.com/aelassas/movinin/blob/main/docker-compose.yml)
 
@@ -405,7 +406,7 @@ VITE_MI_CDN_TEMP_LOCATIONS=http://localhost:4004/cdn/movinin/temp/locations
 
 Replace `http://localhost:4004` with `https://<fqdn>:4004`.
 
-Then, update `./backend/nginx.conf` as follows to enable SSL:
+Then, update `./admin/nginx.conf` as follows to enable SSL:
 ```
 server {
     listen 3003 ssl;
@@ -515,19 +516,17 @@ services:
     ports:
       - 8084:8081
     environment:
-      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
-      ME_CONFIG_MONGODB_ADMINPASSWORD: admin
-      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_MONGODB_URL: mongodb://admin:admin@mongo:27017/
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: admin
     depends_on:
       - mongo
 
-  mi-api:
+  mi-backend:
     build:
       context: .
-      dockerfile: ./api/Dockerfile
-    env_file: ./api/.env.docker
+      dockerfile: ./backend/Dockerfile
+    env_file: ./backend/.env.docker
     restart: always
     ports:
       - 4004:4004
@@ -535,15 +534,16 @@ services:
       - mongo
     volumes:
       - cdn:/var/www/cdn/movinin
+      - backend_logs:/movinin/backend/logs
       - ./movinin.key:/etc/ssl/movinin.key
       - ./movinin.crt:/etc/ssl/movinin.crt
 
-  mi-backend:
+  mi-admin:
     build:
       context: .
-      dockerfile: ./backend/Dockerfile
+      dockerfile: ./admin/Dockerfile
     depends_on:
-      - mi-api
+      - mi-backend
     ports:
       - 3003:3003
     volumes:
@@ -555,7 +555,7 @@ services:
       context: .
       dockerfile: ./frontend/Dockerfile
     depends_on:
-      - mi-api
+      - mi-backend
     ports:
       - 8080:80
       - 8443:443
@@ -568,6 +568,7 @@ volumes:
   cdn:
   mongodb_data:
   mongodb_config:
+  backend_logs:
 ```
 
 Rebuild and run Docker image:
