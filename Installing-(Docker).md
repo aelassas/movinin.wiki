@@ -39,7 +39,7 @@ MI_CDN_LOCATIONS=/var/www/cdn/movinin/locations
 MI_CDN_TEMP_LOCATIONS=/var/www/cdn/movinin/temp/locations
 MI_DEFAULT_LANGUAGE=en
 MI_ADMIN_HOST=http://localhost:3003/
-MI_FRONTEND_HOST=http://localhost:8080/
+MI_FRONTEND_HOST=http://localhost:8081/
 MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
@@ -82,7 +82,7 @@ The following settings are very important and if they are not set properly, auth
 ```
 MI_AUTH_COOKIE_DOMAIN=localhost
 MI_ADMIN_HOST=http://localhost:3001/
-MI_FRONTEND_HOST=http://localhost:8080/
+MI_FRONTEND_HOST=http://localhost:8081/
 ```
 
 Replace `localhost` with an IP or FQDN. That is if you access the backend from http://\<FQDN\>:3001/. `MI_BACKEND_HOST` should be http://\<FQDN\>:3001/. The same goes for `MI_FRONTEND_HOST`. And `MI_AUTH_COOKIE_DOMAIN` should be FQDN.
@@ -296,7 +296,7 @@ services:
     depends_on:
       - mi-backend
     ports:
-      - 8080:80
+      - 8081:80
       - 8443:443
     volumes:
       - cdn:/var/www/cdn/movinin
@@ -338,7 +338,7 @@ docker compose logs
 ```
 
 That's it! You can access the services:
-- Frontend: http://localhost:8080
+- Frontend: http://localhost:8081
 - Backend: http://localhost:3003
 - API: http://localhost:4004
 - MongoDB Express: http://localhost:8084
@@ -535,7 +535,7 @@ services:
     depends_on:
       - mi-backend
     ports:
-      - 8080:80
+      - 8081:80
       - 8443:443
     volumes:
       - cdn:/var/www/cdn/movinin
