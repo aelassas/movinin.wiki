@@ -524,7 +524,7 @@ sudo systemctl status nginx
 
 13. If you don't want to use the demo database, create an admin user by navigating to hostname:3003/sign-up
 
-14. Open admin/src/App.tsx and comment this line to secure the admin panel:
+14. Open `admin/src/App.tsx` and comment this line to secure the admin panel:
 ```
 // { path: 'sign-up', element: <SignUp /> },
 ```
