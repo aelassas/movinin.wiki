@@ -1,71 +1,163 @@
-This section describes the software architecture of Movin' In including the API, the frontend, the mobile app and the backend.
 
-Movin' In API is built with Node.js, Express and MongoDB.
-
-Movin' In backend and frontend are built with Node.js, React and MUI.
-
-Movin' In mobile app is built with React Native and Expo.
-
-A key design decision was made to use TypeScript instead of JavaScript due to its numerous advantages. TypeScript offers strong typing, tooling, and integration, resulting in high-quality, scalable, more readable and maintainable code that is easy to debug and test.
-
-### API
-
+<!--
 <p align="center">
-  <img src="https://movin-in.github.io/content/architecture.png?raw=true" alt="" width="500" />
+  <img src="https://movinin.github.io/content/movinin.drawio.png" alt="Movin' In Overview Diagram" width="380" />
 </p>
+-->
 
-Movin' In API exposes all Movin' In functions needed for the backend, the frontend and the mobile app. The API follows the MVC design pattern. JWT is used for authentication. There are some functions that need authentication and others that does not need authentication.
+## Movin' In Software Architecture
 
-* *./api/src/models/* folder contains MongoDB models.
-* *./api/src/routes/* folder contains Express routes.
-* *./api/src/controllers/* folder contains controllers.
-* *./api/src/middlewares/* folder contains middlewares.
-* *./api/src/config/env.config.ts* contains the configuration and TypeScript type definitions.
-* *./api/src/lang/* folder contains localization.
-* *./api/src/app.ts* is the main server where routes are loaded.
-* *./api/src/index.ts* is the main entry point of Movin' In API.
-* *./api/\_\_tests\_\_/* folder contains unit tests of Movin' In API.
+This section provides a comprehensive overview of the **Movin' In platform architecture**, covering:
 
-### Frontend
+- ✅ Backend (Backend server)
+- 💻 Frontend (Customer Web App)
+- 🛠️ Admin Panel (Admin & Supplier Dashboard)
+- 📱 Mobile App (iOS & Android)
 
-The frontend is a web application built with Node.js, ReactJS and MUI. From the frontend the user can search for available properties depending on pickup and drop-off points and time. He can then select his booking options and finally checkout.
+Movin' In is built using modern technologies with a strong emphasis on **TypeScript**, scalability, modularity, and developer experience.
 
-* *./frontend/src/assets/* folder contains CSS and images.
-* *./frontend/src/pages/* folder contains ReactJS pages.
-* *./frontend/src/components/* folder contains ReactJS components.
-* *./frontend/src/services/* contains Movin' In API client services.
-* *./frontend/src/App.tsx* is the main ReactJS App that contains routes.
-* *./frontend/src/index.tsx* is the main entry point of the frontend.
+### Technologies Overview
 
-TypeScript type definitions are defined in the package *./packages/movinin-types*.
+| Component      | Technologies Used                                              |
+|----------------|----------------------------------------------------------------|
+| **Backend**    | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK      |
+| **Frontend**   | React, MUI, Stripe, PayPal, Vite                          |
+| **Admin Panel**| React, MUI, Vite                                          |
+| **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase          |
+| **Shared**     | TypeScript, ESLint, Husky                                      |
 
-### Mobile App
+### TypeScript Across the Stack
 
-Movin' In provides a native mobile app for Android and iOS. The mobile app is built with React Native and Expo. Like for the frontend, the mobile app allows the user to search for available properties depending on location point and time. He can then select his booking options and finally complete the checkout process.
+Movin' In uses **TypeScript** for all backend and frontend codebases for the following reasons:
 
-The user receives push notifications when his bookings are updated from the backend. Push notifications are built with Node.js, Expo Server SDK and Firebase.
+- Provides strong static typing
+- Enhances code readability and maintainability
+- Enables better developer tooling and autocomplete
+- Improves reliability and testability
 
-* *./mobile/assets/* folder contains images.
-* *./mobile/screens/* folder contains main pages.
-* *./mobile/components/* folder contains React Native components.
-* *./mobile/services/* contains Movin' In API client services.
-* *./mobile/App.tsx* is the main React Native App.
+Shared types are stored in a dedicated package: `./packages/movinin-types`
 
-TypeScript type definitions are defined in:
+## Backend
+<!--
+<p align="center">
+  <img src="https://movinin.github.io/content/movinin-architecture.drawio.png?raw=true" alt="Movin' In API Architecture" width="500" />
+</p>
+-->
 
-* *./mobile/types/index.d.ts*
-* *./mobile/types/env.d.ts*
-* *./mobile/miscellaneous/movininTypes.ts*
+The **Movin' In Backend** is built using **Node.js**, **Express**, and **MongoDB**. It follows the **MVC architecture** and serves as the backend for the admin panel, frontend, and mobile app.
 
-### Backend
+**Security:**  
+Uses **JWT** for authentication with public and private routes. Middlewares are used for validating requests and enforcing authentication.
 
-The backend is a web application built with Node.js, ReactJS and MUI. From the backend, admin users can create and manage agencies, properties, locations, users and bookings. When new agencies are created, they receive an email prompting them create their account to access the backend so they can manage their properties, customers and bookings.
+**Main Entry Points:**
 
-* *./backend/src/assets/* folder contains CSS and images.
-* *./backend/src/pages/* folder contains ReactJS pages.
-* *./backend/src/components/* folder contains ReactJS components.
-* *./backend/src/services/* contains Movin' In API client services.
-* *./backend/src/App.tsx* is the main ReactJS App that contains routes.
-* *./backend/src/index.tsx* is the main entry point of the backend.
+- `./backend/src/index.ts`: Main backend entry point
+- `./backend/src/app.ts`: Express app and middleware setup
+- `./backend/src/stripe.ts`: Stripe payment integration
+- `./backend/src/paypal.ts`: PayPal integration
 
-TypeScript type definitions are defined in the package *./packages/movinin-types*.
+**Structure:**
+
+```
+/backend
+├── src/
+│   ├── models/           # Mongoose models
+│   ├── routes/           # Express route handlers
+│   ├── controllers/      # Business logic
+│   ├── middlewares/      # Auth, error handling, etc.
+│   ├── config/           # Environment configs
+│   ├── lang/             # i18n translations
+│   ├── stripe.ts         # Stripe logic
+│   ├── paypal.ts         # PayPal logic
+│   ├── app.ts            # App instance
+│   └── index.ts          # API bootstrap
+├── __tests__/            # Jest unit tests
+```
+
+## Frontend
+
+The **frontend web app** is built with **React** and **MUI**. It allows users to search for available cars, view details, and complete bookings via Stripe or PayPal.
+
+**Key Features:**
+
+- Live search with filters (location, date, time)
+- Real-time availability and pricing
+- Secure Stripe & PayPal checkout
+- User account management
+
+**Structure:**
+
+```
+/frontend
+├── src/
+│   ├── assets/           # CSS and images
+│   ├── pages/            # Route-level pages
+│   ├── components/       # Reusable UI components
+│   ├── services/         # API clients (Axios)
+│   ├── App.tsx           # App and routes
+│   └── index.tsx         # Entry point
+```
+
+Type definitions are shared from: `./packages/movinin-types`
+
+## Admin Panel
+
+The **admin panel** is also built with **React** and **MUI**. It provides tools for both platform admins and suppliers.
+
+**Admin Capabilities:**
+
+- Manage suppliers, cars, users, locations, bookings
+- Invite suppliers with email-based registration
+- View platform-wide bookings and stats
+
+**Supplier Capabilities:**
+
+- Manage their own cars and bookings only
+- Limited access compared to platform admins
+
+**Structure:**
+
+```
+/admin
+├── src/
+│   ├── assets/           # CSS and images
+│   ├── pages/            # Admin and supplier dashboards
+│   ├── components/       # UI components
+│   ├── services/         # API clients
+│   ├── App.tsx           # React app
+│   └── index.tsx         # Entry point
+```
+
+Type definitions are shared from: `./packages/movinin-types`
+
+## Mobile App
+
+The **mobile app** is a native-like application built with **React Native** and **Expo**. Available on Android and iOS, it enables users to perform the same actions as the frontend.
+
+**Features:**
+
+- Browse, search, and book cars
+- View and manage bookings
+- Stripe & PayPal payments
+- Push notifications for updates
+
+**Notifications:**
+
+- Implemented using **Expo Push** and **Firebase Cloud Messaging**
+- Triggered by the backend for important events like booking updates
+
+**Structure:**
+
+```
+/mobile
+├── assets/               # App images
+├── screens/              # Pages like Home, Search, Bookings
+├── components/           # Reusable UI
+├── services/             # API clients
+├── App.tsx               # App and navigation
+├── types/
+│   ├── index.d.ts        # Global types
+│   ├── env.d.ts          # Environment types
+├── miscellaneous/
+│   └── movininTypes.ts  # Extra mobile types
+```
