@@ -164,13 +164,18 @@ The **mobile app** is a native-like application built with **React Native** and 
 ```
 /mobile
 ├── assets/               # App images
+├── common/               # Common utilities
+├── config/               # Environment config
+├── context/              # React contexts
+├── lang/                 # i18n translations
+├── plugins/              # Custom Expo plugins
 ├── screens/              # Pages like Home, Search, Bookings
 ├── components/           # Reusable UI
 ├── services/             # API clients
-├── App.tsx               # App and navigation
 ├── types/
 │   ├── index.d.ts        # Global types
 │   ├── env.d.ts          # Environment types
 ├── miscellaneous/
-│   └── movininTypes.ts  # Extra mobile types
+│   └── bookcarsTypes.ts  # Extra mobile types
+├── App.tsx               # App and navigation
 ```
