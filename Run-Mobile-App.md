@@ -57,6 +57,7 @@ If you want to enable stripe payment gateway, set stripe publishable key in `MI_
 
 Install the demo database by following these [instructions](https://github.com/aelassas/movinin/wiki/Demo-Database).
 
+<!--
 Configure http://localhost/cdn
 
 On Windows, install IIS and add full access permissions to the user who is running Movin' In API on `C:\inetpub\wwwroot\cdn\movinin`.
@@ -76,12 +77,13 @@ server {
 ```
 
 Create `/var/www/cdn/movinin` folder add full access permissions to the user who is running Movin' In API on `/var/www/cdn/movinin`.
+-->
 
-Configure `./api` by following these [instructions](https://github.com/aelassas/movinin/wiki/Run-from-Code).
+Configure `./backend` by following these [instructions](https://github.com/aelassas/movinin/wiki/Run-from-Code).
 
-Run `./api` with the following command:
+Run `./backend` with the following command:
 ```
-cd ./api
+cd ./backend
 npm run dev
 ```
 
