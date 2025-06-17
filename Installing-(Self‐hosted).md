@@ -72,7 +72,7 @@ sudo cp /opt/movinin/__services/movinin.service /etc/systemd/system
 sudo systemctl enable movinin.service
 ```
 
-5. Create `/opt/movinin/api/.env` file with the following content:
+5. Create `/opt/movinin/backend/.env` file with the following content:
 
 ```
 NODE_ENV=production
@@ -103,7 +103,7 @@ MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
 MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
 MI_CDN_LOCATIONS=/var/www/cdn/movinin/locations
 MI_CDN_TEMP_LOCATIONS=/var/www/cdn/movinin/temp/locations
-MI_BACKEND_HOST=http://localhost:3003/
+MI_ADMIN_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost/
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 MI_MINIMUM_AGE=21
@@ -130,7 +130,7 @@ MI_SMTP_PORT=587
 MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
-MI_BACKEND_HOST=http://localhost:3003/
+MI_ADMIN_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost/
 MI_TIMEZONE=UTC
 ```
@@ -150,7 +150,7 @@ MI_SMTP_FROM=admin@bookcars.com
 <!--
 You can use [sendgrid](https://sendgrid.com/) or any other transactional email provider.
 
-If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `MI_SMTP_PASS` in *./api/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
+If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com/), login and go to the dashboard. On the left panel, click on **Email API**, then on **Integration Guide**. Then, choose **SMTP Relay** and follow the steps. You will be prompted to create an API Key. Once you create the API Key and verify the smtp relay, copy the API key in `MI_SMTP_PASS` in *./backend/.env*. Sendgrid's free plan allows to send up to 100 emails/day. If you need to send more than 100 emails/day, switch to a paid plan or choose another transactional email provider.
 -->
 
 `COOKIE_SECRET` and `JWT_SECRET` should at least be 32 characters long, but the longer the better. You can use an online password generator and set the password length to 32 or longer.
@@ -160,18 +160,18 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 The following settings are very important and if they are not set properly, authentication won't work:
 ```
 MI_AUTH_COOKIE_DOMAIN=localhost
-MI_BACKEND_HOST=http://localhost:3001/
+MI_ADMIN_HOST=http://localhost:3001/
 MI_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `localhost` with an IP or FQDN. That is if you access the backend from http://\<FQDN\>:3001/. `MI_BACKEND_HOST` should be http://\<FQDN\>:3001/. The same goes for `MI_FRONTEND_HOST`. And `MI_AUTH_COOKIE_DOMAIN` should be FQDN.
+Replace `localhost` with an IP or FQDN. That is if you access the admin panel from http://\<FQDN\>:3001/. `MI_ADMIN_HOST` should be http://\<FQDN\>:3001/. The same goes for `MI_FRONTEND_HOST`. And `MI_AUTH_COOKIE_DOMAIN` should be FQDN.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
-If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
+If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *backend/.env*:
 ```
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
@@ -210,7 +210,7 @@ MI_PRIVATE_KEY=/etc/ssl/movinin.io.key
 MI_CERTIFICATE=/etc/ssl/movinin.io.crt
 ```
 
-6. Create `/opt/movinin/backend/.env` file with the following content:
+6. Create `/opt/movinin/admin/.env` file with the following content:
 ```
 VITE_NODE_ENV=production
 VITE_MI_API_HOST=http://localhost:4004
@@ -406,10 +406,10 @@ If you want to enable SSL, uncomment and set these lines:
 #ssl_certificate /etc/ssl/movinin.io.pem;
 ```
 
-Add the following configuration for the backend:
+Add the following configuration for the admin panel:
 ```
 server {
-    root /var/www/movinin/backend;
+    root /var/www/movinin/admin;
     #listen 3003 http2 ssl default_server;
     listen 3003 default_server;
     server_name _;
@@ -419,8 +419,8 @@ server {
 
     #error_page 497 301 =307 https://$host:$server_port$request_uri;
 
-    access_log /var/log/nginx/movinin.backend.access.log;
-    error_log /var/log/nginx/movinin.backend.error.log;
+    access_log /var/log/nginx/movinin.admin.access.log;
+    error_log /var/log/nginx/movinin.admin.error.log;
 
     index index.html;
 
@@ -461,7 +461,7 @@ sudo ufw allow 27017/tcp
 
 11. Start movinin service:
 ```
-cd /opt/movinin/api
+cd /opt/movinin/backend
 npm install
 sudo systemctl start movinin.service
 ```
@@ -485,12 +485,12 @@ sudo journalctl -xfu movinin.service
 
 Or by opening this file:
 ```
-tail -f /opt/movinin/api/logs/all.log
+tail -f /opt/movinin/backend/logs/all.log
 ```
 
 Error logs are written in:
 ```
-tail -f /opt/movinin/api/logs/error.log
+tail -f /opt/movinin/backend/logs/error.log
 ```
 
 12. Deploy Movin' In:
@@ -498,23 +498,23 @@ tail -f /opt/movinin/api/logs/error.log
 mi-deploy all
 ```
 
-Movin' In backend is accessible on port 3003 and the frontend is accessible on port 80.
+Movin' In admin panel is accessible on port 3003 and the frontend is accessible on port 80.
 
 If you want to install BookCars on a VPS with small amount of RAM, you may encounter memory issues while running `bc-deploy all`. In that case, you need to proceed as follow:
 
-* Run `bc-deploy api` to install and run the API.
+* Run `bc-deploy backend` to install and run the API.
 * On your desktop PC, set up `frontend/.env` as described previously, then run the following commands from `frontend` folder:
 ```shell
 npm install --force
 npm run build
 ```
 * Copy the content of `frontend/build` from your desktop PC to `/var/www/movinin/frontend` on your VPS.
-* On your desktop PC, set up `backend/.env` as described previously, then run the following commands from `backend` folder:
+* On your desktop PC, set up `admin/.env` as described previously, then run the following commands from `admin` folder:
 ```shell
 npm install --force
 npm run build
 ```
-* Copy the content of `backend/build` from your desktop PC to `/var/www/movinin/backend` on your VPS.
+* Copy the content of `admin/build` from your desktop PC to `/var/www/movinin/admin` on your VPS.
 * Restart NGINX:
 ```shell
 sudo rm -rf /var/cache/nginx
@@ -524,14 +524,14 @@ sudo systemctl status nginx
 
 13. If you don't want to use the demo database, create an admin user by navigating to hostname:3003/sign-up
 
-14. Open backend/src/App.tsx and comment this line to secure the backend:
+14. Open admin panel/src/App.tsx and comment this line to secure the admin panel:
 ```
 // { path: 'sign-up', element: <SignUp /> },
 ```
 
-And run backend deployment again with the following command:
+And run admin panel deployment again with the following command:
 ```
-mi-deploy backend
+mi-deploy admin
 ```
 
 If you want to deploy the frontend only, run the following command:
@@ -539,12 +539,12 @@ If you want to deploy the frontend only, run the following command:
 mi-deploy frontend
 ```
 
-If you want to deploy the api only, run the following command:
+If you want to deploy the backend only, run the following command:
 ```
-mi-deploy api
+mi-deploy backend
 ```
 
-If you want to deploy the api, the backend and the frontend, run the following command:
+If you want to deploy the backend, the admin panel and the frontend, run the following command:
 ```
 mi-deploy all
 ```
