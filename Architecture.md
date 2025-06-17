@@ -61,12 +61,13 @@ Uses **JWT** for authentication with public and private routes. Middlewares are 
 ```
 /backend
 ├── src/
+│   ├── common/           # common utilities
+│   ├── config/           # Environment configs
+│   ├── controllers/      # Business logic
+│   ├── lang/             # i18n translations
+│   ├── middlewares/      # Auth, error handling, etc.
 │   ├── models/           # Mongoose models
 │   ├── routes/           # Express route handlers
-│   ├── controllers/      # Business logic
-│   ├── middlewares/      # Auth, error handling, etc.
-│   ├── config/           # Environment configs
-│   ├── lang/             # i18n translations
 │   ├── stripe.ts         # Stripe logic
 │   ├── paypal.ts         # PayPal logic
 │   ├── app.ts            # App instance
@@ -91,8 +92,14 @@ The **frontend web app** is built with **React** and **MUI**. It allows users to
 /frontend
 ├── src/
 │   ├── assets/           # CSS and images
-│   ├── pages/            # Route-level pages
+│   ├── common/           # Common utilities
 │   ├── components/       # Reusable UI components
+│   ├── config/           # Environment configs
+│   ├── context/          # React contexts
+│   ├── hooks/            # Custom hooks
+│   ├── lang/             # Translations
+│   ├── models/           # Zod schemas for forms
+│   ├── pages/            # Route-level pages
 │   ├── services/         # API clients (Axios)
 │   ├── App.tsx           # App and routes
 │   └── index.tsx         # Entry point
@@ -121,10 +128,16 @@ The **admin panel** is also built with **React** and **MUI**. It provides tools 
 /admin
 ├── src/
 │   ├── assets/           # CSS and images
-│   ├── pages/            # Admin and agency dashboards
-│   ├── components/       # UI components
-│   ├── services/         # API clients
-│   ├── App.tsx           # React app
+│   ├── common/           # Common utilities
+│   ├── components/       # Reusable UI components
+│   ├── config/           # Environment configs
+│   ├── context/          # React contexts
+│   ├── hooks/            # Custom hooks
+│   ├── lang/             # Translations
+│   ├── models/           # Zod schemas for forms
+│   ├── pages/            # Route-level pages
+│   ├── services/         # API clients (Axios)
+│   ├── App.tsx           # App and routes
 │   └── index.tsx         # Entry point
 ```
 
