@@ -76,7 +76,7 @@ Uses **JWT** for authentication with public and private routes. Middlewares are 
 
 ## Frontend
 
-The **frontend web app** is built with **React** and **MUI**. It allows users to search for available cars, view details, and complete bookings via Stripe or PayPal.
+The **frontend web app** is built with **React** and **MUI**. It allows users to search for available properties, view details, and complete bookings via Stripe or PayPal.
 
 **Key Features:**
 
@@ -106,13 +106,13 @@ The **admin panel** is also built with **React** and **MUI**. It provides tools 
 
 **Admin Capabilities:**
 
-- Manage suppliers, cars, users, locations, bookings
+- Manage suppliers, properties, users, locations, bookings
 - Invite suppliers with email-based registration
 - View platform-wide bookings and stats
 
 **Supplier Capabilities:**
 
-- Manage their own cars and bookings only
+- Manage their own properties and bookings only
 - Limited access compared to platform admins
 
 **Structure:**
@@ -136,7 +136,7 @@ The **mobile app** is a native-like application built with **React Native** and 
 
 **Features:**
 
-- Browse, search, and book cars
+- Browse, search, and book properties
 - View and manage bookings
 - Stripe & PayPal payments
 - Push notifications for updates
