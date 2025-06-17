@@ -102,12 +102,12 @@ Type definitions are shared from: `./packages/movinin-types`
 
 ## Admin Panel
 
-The **admin panel** is also built with **React** and **MUI**. It provides tools for both platform admins and suppliers.
+The **admin panel** is also built with **React** and **MUI**. It provides tools for both platform admins and agencies.
 
 **Admin Capabilities:**
 
-- Manage suppliers, properties, users, locations, bookings
-- Invite suppliers with email-based registration
+- Manage agencies, properties, users, locations, bookings
+- Invite agencies with email-based registration
 - View platform-wide bookings and stats
 
 **Supplier Capabilities:**
@@ -121,7 +121,7 @@ The **admin panel** is also built with **React** and **MUI**. It provides tools 
 /admin
 ├── src/
 │   ├── assets/           # CSS and images
-│   ├── pages/            # Admin and supplier dashboards
+│   ├── pages/            # Admin and agency dashboards
 │   ├── components/       # UI components
 │   ├── services/         # API clients
 │   ├── App.tsx           # React app
