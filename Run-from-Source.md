@@ -36,7 +36,7 @@ Restart MongoDB service.
 git clone https://github.com/aelassas/movinin.git
 ```
 
-2. Create `api/.env` file with the following content:
+2. Create `backend/.env` file with the following content:
 
 ```
 NODE_ENV=development
@@ -67,7 +67,7 @@ MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
 MI_CDN_LOCATIONS=/var/www/cdn/movinin/locations
 MI_CDN_TEMP_LOCATIONS=/var/www/cdn/movinin/temp/locations
 MI_DEFAULT_LANGUAGE=en
-MI_BACKEND_HOST=http://localhost:3003/
+MI_ADMIN_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost:3004/
 MI_MINIMUM_AGE=21
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
@@ -143,14 +143,14 @@ If you want to test PayPal in [production mode](https://developer.paypal.com/api
 MI_PAYPAL_SANDBOX=false
 ```
 
-Run the api:
+Run the backend:
 ```
-cd ./api
+cd ./backend
 npm install
 npm run dev
 ```
 
-3. Create `backend/.env` file with the following content:
+3. Create `admin/.env` file with the following content:
 ```
 VITE_NODE_ENV=development
 VITE_PORT=3003
@@ -180,7 +180,7 @@ VITE_MI_WEBSITE_NAME="Movin' In"
 
 Run the backend:
 ```
-cd ./backend
+cd ./admin
 npm install --force
 npm run dev
 ```
