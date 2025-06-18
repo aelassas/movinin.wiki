@@ -2,7 +2,7 @@ This guide explains how to add support for a new language across all parts of th
 
 > 📌 Note: All language codes must follow the [ISO 639-1 standard](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g., en for English, fr for French, es for Spanish).
 
-To add a new language, follow the steps below for each platform.
+Movin' In comes with built-in support for English and French. To add a new language, follow the instructions below.
 
 ### Backend
 1. Add the new language [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) to `LANGUAGES` setting in `backend/src/config/env.config.ts`.
