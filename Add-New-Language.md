@@ -1,16 +1,23 @@
+This guide explains how to add support for a new language across all parts of the application: Backend, Admin Panel, Frontend, and Mobile App.
 
-To add a new language proceed as follow:
+> 📌 Note: All language codes must follow the [ISO 639-1 standard](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g., en for English, fr for French, es for Spanish).
+
+To add a new language, follow the steps below for each platform.
 
 ### Backend
 1. Add the new language [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) to `LANGUAGES` setting in `backend/src/config/env.config.ts`.
 2. Create a new file *<ISO 639-1 code>.ts* in *src/lang* folder and add the translations in it.
-3. Add your translations to `src/lang/i18n.ts`
+3. Import and include your translations in `src/lang/i18n.ts`
 
 ### Admin Panel and Frontend
-1. Add the new language [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) and its label in `admin/src/config/env.config.ts` and `frontend/src/config/env.config.ts` in `LANGUAGES` constant.
-2. Add the translations in `admin/src/lang/*.ts` and `frontend/src/lang/*.ts`.
+1. Add the new language [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) and its label in `LANGUAGES` setting in both:
+   * `admin/src/config/env.config.ts`
+   * `frontend/src/config/env.config.ts` 
+2. Add the translations to:
+   * `admin/src/lang/*.ts`
+   * `frontend/src/lang/*.ts`.
 
 ### Mobile App
 1. Add the new language [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) and its label in `mobile/config/env.config.ts` in `LANGUAGES` constant.
 2. Create a new file *<ISO 639-1 code>.ts* in `mobile/lang` folder and add the translations in it.
-3. Add your translations to `mobile/lang/i18n.ts`
+3. Import and register your translations in `mobile/lang/i18n.ts`
