@@ -25,7 +25,6 @@ MI_AUTH_COOKIE_DOMAIN=domain.com
 
 - `BC_AUTH_COOKIE_DOMAIN` should be a top-level domain (e.g., `domain.com`) — not a subdomain — to allow cookie sharing between the admin panel and frontend.
 - Use HTTPS in production environments (e.g., `https://admin.domain.com/`, `https://domain.com/`).
-```
 
 #### 1. Google Authentication
 
