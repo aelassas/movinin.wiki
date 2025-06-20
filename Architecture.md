@@ -23,7 +23,7 @@ Movin' In is built using modern technologies with a strong emphasis on **TypeScr
 | **Backend**    | Node.js, Express.js, MongoDB, JWT, Stripe SDK, PayPal SDK      |
 | **Frontend**   | React, MUI, Stripe, PayPal, Vite                          |
 | **Admin Panel**| React, MUI, Vite                                          |
-| **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase          |
+| **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase, Stripe  |
 | **Shared**     | TypeScript, ESLint, Husky                                      |
 
 ### TypeScript Across the Stack
