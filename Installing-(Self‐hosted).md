@@ -157,7 +157,8 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 
 `MI_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
-The following settings are very important and if they are not set properly, authentication won't work:
+Make sure the following environment variables are correctly configured in your `backend/.env` file. These settings are essential for authentication to work properly. If any of them are misconfigured, login and session handling may fail.
+
 ```
 MI_AUTH_COOKIE_DOMAIN=localhost
 MI_ADMIN_HOST=http://localhost:3003/
@@ -172,6 +173,11 @@ MI_ADMIN_HOST=https://admin.domain.com/
 MI_FRONTEND_HOST=https://domain.com/  
 MI_AUTH_COOKIE_DOMAIN=domain.com
 ```
+
+**Notes:**
+
+- `MI_AUTH_COOKIE_DOMAIN` should be a top-level domain (e.g., `domain.com`) — not a subdomain — to allow cookie sharing between the admin panel and frontend.
+- Use HTTPS in production environments (e.g., `https://admin.domain.com/`, `https://domain.com/`).
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
