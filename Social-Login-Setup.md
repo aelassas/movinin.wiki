@@ -4,11 +4,27 @@ Movin' In supports social login integration through **Google**, **Apple**, and *
 
 #### Prerequisites
 
-Before to begin, make sure these settings are correctly configured with your domain in `backend/.env`:
+Before getting started, make sure the following environment variables are correctly configured in your `backend/.env` file. These settings are essential for authentication to work properly. If any of them are misconfigured, login and session handling may fail.
+
 ```env
-MI_AUTH_COOKIE_DOMAIN=localhost
-MI_ADMIN_HOST=http://localhost:3003/
+MI_AUTH_COOKIE_DOMAIN=localhost  
+MI_ADMIN_HOST=http://localhost:3003/  
 MI_FRONTEND_HOST=http://localhost/
+```
+
+Replace `localhost` with your actual domain name.
+
+For example, if your admin panel is accessible at `https://admin.domain.com/`, set the variables as follows:
+```env
+MI_ADMIN_HOST=https://admin.domain.com/  
+MI_FRONTEND_HOST=https://domain.com/  
+MI_AUTH_COOKIE_DOMAIN=domain.com
+```
+
+**Notes:**
+
+- `BC_AUTH_COOKIE_DOMAIN` should be a top-level domain (e.g., `domain.com`) — not a subdomain — to allow cookie sharing between the admin panel and frontend.
+- Use HTTPS in production environments (e.g., `https://admin.domain.com/`, `https://domain.com/`).
 ```
 
 #### 1. Google Authentication
@@ -41,6 +57,19 @@ To enable Apple Sign-In:
    VITE_MI_APPLE_ID=your-apple-service-id
    ```
 6. You may need to configure backend Apple token verification using the private key.
+7. Open `frontend/src/components/SocialLogin.tsx` and set `facebook` to `true`:
+```tsx
+const SocialLogin = ({
+  facebook = true,
+  apple,
+  google = true,
+  redirectToHomepage,
+  reloadPage,
+  className,
+  onError,
+  onSignInError,
+  onBlackListed }: SocialLoginProps) => {
+```
 
 
 #### 3. Facebook Authentication
@@ -59,6 +88,19 @@ To enable Facebook Login:
    VITE_MI_FB_APP_ID=your-facebook-app-id
    ```
 6. Set the app to **Live Mode** to allow login from external users (non-admin/test users).
+7. Open `frontend/src/components/SocialLogin.tsx` and set `apple` to `true`:
+```tsx
+const SocialLogin = ({
+  facebook,
+  apple = true,
+  google = true,
+  redirectToHomepage,
+  reloadPage,
+  className,
+  onError,
+  onSignInError,
+  onBlackListed }: SocialLoginProps) => {
+```
 
 #### Notes
 
