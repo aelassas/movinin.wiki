@@ -160,11 +160,18 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 The following settings are very important and if they are not set properly, authentication won't work:
 ```
 MI_AUTH_COOKIE_DOMAIN=localhost
-MI_ADMIN_HOST=http://localhost:3001/
+MI_ADMIN_HOST=http://localhost:3003/
 MI_FRONTEND_HOST=http://localhost/
 ```
 
-Replace `localhost` with an IP or FQDN. That is if you access the admin panel from http://\<FQDN\>:3001/. `MI_ADMIN_HOST` should be http://\<FQDN\>:3001/. The same goes for `MI_FRONTEND_HOST`. And `MI_AUTH_COOKIE_DOMAIN` should be FQDN.
+Replace `localhost` with your actual domain name.
+
+For example, if your admin panel is accessible at `https://admin.domain.com/`, set the variables as follows:
+```env
+MI_ADMIN_HOST=https://admin.domain.com/  
+MI_FRONTEND_HOST=https://domain.com/  
+MI_AUTH_COOKIE_DOMAIN=domain.com
+```
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
 ```
