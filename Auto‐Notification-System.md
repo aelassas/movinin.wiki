@@ -1,6 +1,6 @@
 # Auto-Notification System
 
-The auto-notification system in **Movin' In** ensures timely communication between admins, agencies, and customers regarding important actions. Notifications are triggered automatically based on specific events, helping streamline operations and improve platform transparency.
+The auto-notification system in Movin' In ensures timely communication between admins, agencies, and customers regarding important actions. Notifications are triggered automatically based on specific events, helping streamline operations and improve platform transparency.
 
 ## Notifications Overview
 
