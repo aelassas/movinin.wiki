@@ -16,9 +16,9 @@ Replace `localhost` with your actual domain name.
 
 For example, if your admin panel is accessible at `https://admin.domain.com/`, set the variables as follows:
 ```env
+MI_AUTH_COOKIE_DOMAIN=domain.com
 MI_ADMIN_HOST=https://admin.domain.com/  
 MI_FRONTEND_HOST=https://domain.com/  
-MI_AUTH_COOKIE_DOMAIN=domain.com
 ```
 
 **Notes:**
@@ -59,8 +59,8 @@ To enable Apple Sign-In:
 7. Open `frontend/src/components/SocialLogin.tsx` and set `apple` to `true`:
 ```tsx
 const SocialLogin = ({
-  facebook = true,
-  apple,
+  facebook,
+  apple = true,
   google = true,
   redirectToHomepage,
   reloadPage,
@@ -90,8 +90,8 @@ To enable Facebook Login:
 7. Open `frontend/src/components/SocialLogin.tsx` and set `facebook` to `true`:
 ```tsx
 const SocialLogin = ({
-  facebook,
-  apple = true,
+  facebook = true,
+  apple,
   google = true,
   redirectToHomepage,
   reloadPage,
@@ -104,5 +104,5 @@ const SocialLogin = ({
 #### Notes
 
 - Restart the development server after updating any `.env` values.
-- On production, restart backend server (movinin service) and re-deploy frontend after updating any `.env` values.
+- On production, restart backend server (movinin service) and re-deploy the frontend after updating any `.env` values.
 - Make sure your OAuth domains are secured with **HTTPS** and match the configured URIs for each provider.
