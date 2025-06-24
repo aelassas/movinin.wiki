@@ -542,6 +542,11 @@ npm run setup
 
 It will create an admin user with the email provided in `MI_ADMIN_EMAIL` in `backend/.env` and `M00vinin` as password. Change the password once you login to the admin panel.
 
+To delete the admin user with the email provided in `MI_ADMIN_EMAIL`, run the following command from `backend`:
+```
+npm run reset
+```
+
 If you want to deploy the frontend only, run the following command:
 ```
 mi-deploy frontend
