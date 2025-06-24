@@ -59,11 +59,14 @@ sudo systemctl restart movinin.service
 
 ## How to create admin account?
 
-Once you install everything, go the following page on the admin dashboard: http://your-domain:3003/sign-up and create your admin from there. Make sure your smtp settings in api/.env are working because you will receive an email to validate your admin account.
-
-Once you create your admin user, disable the sign up page of the admin dashboard by commenting the following line in backend/src/App.tsx like so:
-```jsx
-// { path: 'sign-up', element: <SignUp /> },
+If you don't want to use the demo database, create an admin user by running the following command from `backend` to create admin user:
+```
+npm run setup
 ```
 
-And re-deploy the backend.
+It will create an admin user with the email provided in `MI_ADMIN_EMAIL` in `backend/.env` and `M00vinin` as password. Change the password once you login to the admin panel.
+
+To delete the admin user with the email provided in `MI_ADMIN_EMAIL`, run the following command from `backend`:
+```
+npm run reset
+```
