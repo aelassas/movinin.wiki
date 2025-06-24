@@ -19,28 +19,47 @@ Customers can sign up from the frontend or the mobile app, search for available 
 
 A key design decision was made to use TypeScript instead of JavaScript due to its numerous advantages. TypeScript offers strong typing, tooling, and integration, resulting in high-quality, scalable, more readable and maintainable code that is easy to debug and test.
 
-# Features
+## Features
 
+### 🏢 Agency & Property Management
 * Agency management
-* Ready for one or multiple agencies
+* Ready for single or multiple agencies
 * Property management
 * Booking management
-* [Property Scheduler](https://movin-in.github.io/content/screenshots/v4.5/backend-scheduler.png?raw=true)
-* Payment management
-* Customer management
-* Multiple login options (Google, Facebook, Apple, Email)
-* Multiple payment methods (Credit Card, PayPal, Google Pay, Apple Pay, Link, Pay Later)
-* Multiple language support (English, French)
-* [Multiple currencies support](https://github.com/aelassas/movinin/wiki/Add-New-Currency)
-* Multiple pagination options (Classic pagination with next and previous buttons, infinite scroll)
-* Operational Stripe Payment Gateway
-* Responsive admin dashboard and frontend
-* Native Mobile app for Android and iOS with single codebase
-* Push notifications
-* Secure against XSS, XST, CSR, MITM and DDoS
-* Supported Platforms: iOS, Android, Web, Docker
+* [Property scheduler](https://movin-in.github.io/content/screenshots/v4.5/backend-scheduler.png?raw=true)
+* [Auto-Notification System](https://github.com/aelassas/movinin/wiki/Auto%E2%80%90Notification-System)
 
-# Agency-Oriented
+### 💳 Pricing & Payments
+* Payment management
+* [Multiple payment gateways supported (Stripe, PayPal)](https://github.com/aelassas/movinin/wiki/Payment-Gateways)
+* Multiple payment methods: Credit Card, PayPal, Google Pay, Apple Pay, Link, Pay Later
+
+### 🌍 Locations & Mapping
+* [Hierarchical locations with country and map integration](https://github.com/aelassas/movinin/wiki/Locations)
+* Location-based search with nested location support
+* Map display for locations
+
+### 👥 User Experience
+* Customer management
+* [Multiple login options](https://github.com/aelassas/movinin/wiki/Social-Login-Setup): Google, Facebook, Apple, Email
+* Multiple language support: English, French
+* [Multiple currencies support](https://github.com/aelassas/movinin/wiki/Add-New-Currency)
+* Multiple pagination styles: classic (next/previous), infinite scroll
+* Push notifications
+
+### 🛡️ Security & Accessibility
+* Secure against XSS, XST, CSRF, MITM, and DDoS attacks
+* Responsive admin panel and frontend
+* Native mobile app for Android and iOS (single codebase)
+* [Docker](https://www.docker.com/) support for easy deployment and a better developer experience
+
+### 🖥️ Supported Platforms
+* iOS
+* Android
+* Web
+* Docker
+
+## Agency-Oriented
 
 Movin' In is agency-oriented. This means that there are three types of users:
 
