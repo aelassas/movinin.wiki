@@ -5,8 +5,6 @@
 </p>
 -->
 
-# Movin' In Software Architecture
-
 This section provides a comprehensive overview of the **Movin' In platform architecture**, covering:
 
 - ✅ Backend (Backend server)
