@@ -113,7 +113,7 @@ The backend also includes setup scripts for data seeding, environment configurat
 
 ## Frontend
 
-The Frontend Web App is built with React and MUI, offering a smooth car rental experience for customers.
+The Frontend Web App is built with React and MUI, offering a smooth property rental experience for customers.
 
 ### Features
 
