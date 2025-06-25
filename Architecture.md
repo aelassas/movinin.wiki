@@ -5,14 +5,22 @@
 </p>
 -->
 
-This section provides a comprehensive overview of the **Movin' In platform architecture**, covering:
+This section provides a detailed overview of the overall architecture of the Movin' In platform, which consists of several distinct but interconnected applications:
 
-- ✅ Backend (Backend server)
-- 💻 Frontend (Customer Web App)
-- 🛠️ Admin Panel (Admin & Agency Dashboard)
-- 📱Mobile App (iOS & Android)
+- ✅ **Backend** – The server-side API responsible for handling data storage, business logic, authentication, and communication between the client apps and the database.
+- 💻 **Frontend** – The web-based customer application where users can browse available properties, book them, and manage their reservations.
+- 🛠️ **Admin Panel** – A management dashboard for administrators and agencies to control properties, monitor bookings, manage users, and oversee platform operations.
+- 📱 **Mobile App** – A native-like cross-platform app built with React Native and Expo, offering a seamless rental experience on both iOS and Android devices.
 
-BookCars is a modular, full-stack property rental platform built with modern web and mobile technologies. It emphasizes TypeScript, code reuse, and scalability, with a clean monorepo layout and shared packages across all apps.
+Movin' In is a **full-stack property rental platform** designed for performance, scalability, and maintainability. It follows modern software engineering principles, including:
+
+- **Monorepo architecture**: All apps (backend, frontend, admin panel, and mobile) are organized within a single repository. This allows shared code, configuration, and dependencies to be managed centrally.
+- **TypeScript-first development**: All components are written in TypeScript to ensure type safety, improved tooling, and better collaboration across teams.
+- **Code sharing**: Common models, utility functions, and TypeScript types are extracted into shared packages for consistent logic between the backend and frontend/mobile clients.
+- **API-first approach**: The backend exposes a REST API that serves as the single source of truth for all client apps.
+- **Docker-based workflow**: All apps are containerized using Docker, allowing consistent development and production environments across teams and deployments.
+
+By combining modern tools and technologies with a clean modular structure, Movin' In delivers a unified development experience while supporting a wide range of platforms and user roles.
 
 ## Technologies Overview
 
@@ -23,6 +31,17 @@ BookCars is a modular, full-stack property rental platform built with modern web
 | **Admin Panel**| React, MUI, Vite                                          |
 | **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase, Stripe  |
 | **Shared**     | TypeScript, ESLint, Husky                                      |
+
+## Platform Highlights
+
+- **Secure Authentication**: JWT-based auth ensures secure and stateless login flows for all users (customers, agencies, admins).
+- **Payment Integration**: Seamless payments with support for both Stripe and PayPal, including web and mobile flows.
+- **Internationalization (i18n)**: Multi-language support is built-in using a shared translation structure for consistency across all platforms.
+- **Push Notifications**: The mobile app integrates with Expo Push and Firebase Cloud Messaging (FCM) to keep users updated on booking status and important events.
+- **Live Availability and Scheduling**: Real-time property availability, date-based pricing, and conflict-free booking logic.
+- **Reusable Components**: A large collection of shared UI components across frontend and admin apps to ensure consistent UX and reduce duplication.
+
+This architecture empowers developers to scale the product efficiently, onboard new features with confidence, and deliver a seamless experience to both end users and administrators.
 
 ## TypeScript Across the Stack
 
@@ -214,3 +233,141 @@ These packages are used across backend, frontend, admin panel, and mobile app fo
 - 🔁 Reusability: Core logic is abstracted into shared packages.
 - 🌍 Internationalization: Supports multiple languages with i18n.
 - 🔒 Security: Enforced via JWT, role-based access, and validation layers.
+
+## Docker & Development Environment
+
+Movin' In provides a Docker-first setup to support a smooth and consistent development and deployment experience:
+
+### Development (Dev Mode)
+
+- **Backend**
+  - Uses `nodemon` inside Docker for automatic server restarts on file changes.
+  - Fast feedback loop while writing API logic or working with MongoDB.
+- **Frontend & Admin Panel**
+  - Built using Vite with Hot Module Replacement (HMR) enabled.
+  - Mounted as bind volumes in Docker to reflect code changes instantly.
+- **MongoDB**
+  - Runs as a container alongside the backend for easy local setup.
+  - Runs as a containerized NoSQL database.
+  - Exposed for local connection (e.g., on localhost:27018).
+- **Mongo Express**
+   - A lightweight web-based MongoDB admin UI.
+   - Accessible at http://localhost:8084.
+   - Lets developers browse collections, documents, and manage data easily.
+
+Docker Compose manages all services in development mode using a `docker-compose.dev.yml` file.
+```bash
+docker compose -f docker-compose.dev.yml up
+```
+
+For more information, checkout [Docker documentation](https://github.com/aelassas/movinin/wiki/Run-from-Source-(Docker)) for development.
+
+### Production (Build & Deploy)
+
+- Optimized Dockerfiles for each component (backend, frontend, admin panel).
+- Production builds are minified and served using lightweight Node or static servers (e.g., nginx for frontend).
+- Environment variables are injected securely via `.env.production`.
+
+Docker Compose handles orchestration in production using `docker-compose.yml`.
+```bash
+docker compose -f docker-compose.yml up -d
+```
+
+For more information, checkout [Docker documentation](https://github.com/aelassas/movinin/wiki/Installing-(Docker)) for production.
+
+## Git Pre-commit Checks with Husky
+
+To maintain high code quality and consistency across the project, **Movin' In** uses **Husky** to run automated checks before each commit. This ensures all code that enters the repository meets predefined standards and avoids common issues early in the development cycle.
+
+### Checks Performed
+
+| Check        | Description                                                                 |
+|--------------|-----------------------------------------------------------------------------|
+| `lint`       | Runs ESLint to catch style violations and code quality issues              |
+| `typeCheck`  | Ensures type safety using the TypeScript compiler                          |
+| `sizeCheck`  | Prevents committing unusually large files that may affect performance       |
+
+These checks are enforced for all codebases — backend, frontend, admin panel, and mobile app.
+
+### Benefits for Developers
+
+- Detects problems before code is committed
+- Keeps code style consistent across contributors
+- Avoids broken builds or runtime type errors
+- Prevents performance regressions from large files
+
+### Pre-commit Script
+
+The logic for these checks is implemented in a custom script located at:
+```
+/pre-commit.js
+```
+
+This script:
+
+- Runs tasks concurrently per workspace (e.g., `frontend`, `backend`, `mobile`)
+- Adapts to Docker environments if needed
+- Supports selective linting and type-checking
+- Logs summaries and failures clearly
+
+### Manual Execution
+
+You can manually run the checks using:
+```
+npm run pre-commit
+```
+
+This is useful if you want to validate your code before pushing without triggering a full commit.
+
+### Docker Awareness
+
+The script intelligently detects whether it’s running inside Docker and adjusts paths and behavior accordingly to ensure correct execution.
+
+### Husky Setup
+
+The Husky hook is defined in:
+```
+/.husky/pre-commit
+```
+
+It simply executes:
+
+```
+node pre-commit.js
+```
+
+If any of the checks fail, the commit will be aborted. This helps ensure that only safe, clean, and performant code is added to the repository.
+
+## Continuous Integration (CI)
+
+Movin' In uses **GitHub Actions** for automated Continuous Integration (CI), ensuring code is always tested and built correctly before merging. The CI workflows help catch issues early and enforce project standards across contributions.
+
+### Build Workflow
+
+- **File:** [.github/workflows/build.yml](https://github.com/aelassas/movinin/blob/main/.github/workflows/build.yml)
+- **Purpose:** Builds all packages and apps in the monorepo to ensure there are no runtime or dependency errors.
+
+**What it does:**
+- Installs dependencies
+- Builds shared packages and each app (backend, frontend, admin panel, mobile)
+- Verifies successful compilation
+
+This workflow helps maintain consistency and guarantees that the entire project is in a shippable state.
+
+### Test Workflow
+
+- **File:** [.github/workflows/test.yml](https://github.com/aelassas/movinin/blob/main/.github/workflows/test.yml)
+- **Purpose:** Runs all unit and integration tests using Jest.
+
+**What it does:**
+- Installs dependencies
+- Runs Jest test suites
+- Generates and reports test coverage
+
+This workflow ensures that new commits do not break existing functionality and that the codebase remains reliable and maintainable.
+
+### CI + Husky: A Unified Quality Gate
+
+Combined with the [Husky pre-commit checks](#git-pre-commit-checks-with-husky), CI workflows serve as a second layer of protection, verifying that even if something is missed locally, it will be caught during pull request checks.
+
+These CI pipelines are triggered automatically on `push` and `pull_request` events targeting the `main` branch.
