@@ -30,7 +30,7 @@ By combining modern tools and technologies with a clean modular structure, Movin
 | **Frontend**   | React, MUI, Stripe, PayPal, Vite                          |
 | **Admin Panel**| React, MUI, Vite                                          |
 | **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase, Stripe  |
-| **Shared**     | TypeScript, ESLint, Husky                                      |
+| **Shared**     | TypeScript, ESLint, Husky, Docker                                   |
 
 ## Platform Highlights
 
