@@ -179,3 +179,25 @@ The **mobile app** is a native-like application built with **React Native** and 
 │   └── bookcarsTypes.ts  # Extra mobile types
 ├── App.tsx               # App and navigation
 ```
+
+## Shared Packages
+
+Movin' In uses a monorepo layout with shared packages:
+```
+/packages
+├── movinin-types/          # Shared TypeScript interfaces and models
+├── movinin-helper/         # Common utilities (dates, formatting, etc.)
+├── currency-converter/     # Currency converter
+├── disable-react-devtools/ # Disable react dev tools utility
+├── reactjs-social-login/   # Social login utility (Google, Apple, Facebook, etc.)
+```
+
+These packages are used across backend, frontend, admin panel, and mobile app for consistency.
+
+## Architecture Principles
+
+- ✅ Modularity: Each component is cleanly separated and easy to maintain.
+- 🧠 Type-Safety: Powered by TypeScript, with shared types and validation.
+- 🔁 Reusability: Core logic is abstracted into shared packages.
+- 🌍 Internationalization: Supports multiple languages with i18n.
+- 🔒 Security: Enforced via JWT, role-based access, and validation layers.
