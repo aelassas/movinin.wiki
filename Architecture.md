@@ -366,6 +366,13 @@ This workflow helps maintain consistency and guarantees that the entire project 
 
 This workflow ensures that new commits do not break existing functionality and that the codebase remains reliable and maintainable.
 
+Movin' In ensures that the **backend test coverage remains consistently above 80%**, providing strong guarantees for API correctness and stability. Coverage reports are automatically uploaded to:
+
+- [📊 Coveralls](https://coveralls.io/github/aelassas/movinin?branch=main)
+- [📈 Codecov](https://app.codecov.io/gh/aelassas/movinin)
+
+These platforms provide detailed insights into tested and untested code paths and highlight coverage trends. This encourages contributors to write meaningful tests and maintain a high standard across the codebase.
+
 ### CI + Husky: A Unified Quality Gate
 
 Combined with the [Husky pre-commit checks](#git-pre-commit-checks-with-husky), CI workflows serve as a second layer of protection, verifying that even if something is missed locally, it will be caught during pull request checks.
