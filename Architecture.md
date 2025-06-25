@@ -9,10 +9,10 @@
 
 This section provides a comprehensive overview of the **Movin' In platform architecture**, covering:
 
-- Backend (Backend server)
-- Frontend (Customer Web App)
-- Admin Panel (Admin & Supplier Dashboard)
-- Mobile App (iOS & Android)
+- ✅ Backend (Backend server)
+- 💻 Frontend (Customer Web App)
+- 🛠️ Admin Panel (Admin & Agency Dashboard)
+- 📱Mobile App (iOS & Android)
 
 BookCars is a modular, full-stack property rental platform built with modern web and mobile technologies. It emphasizes TypeScript, code reuse, and scalability, with a clean monorepo layout and shared packages across all apps.
 
@@ -211,8 +211,8 @@ These packages are used across backend, frontend, admin panel, and mobile app fo
 
 ## Architecture Principles
 
-- Modularity: Each component is cleanly separated and easy to maintain.
-- Type-Safety: Powered by TypeScript, with shared types and validation.
-- Reusability: Core logic is abstracted into shared packages.
-- Internationalization: Supports multiple languages with i18n.
-- Security: Enforced via JWT, role-based access, and validation layers.
+- ✅ Modularity: Each component is cleanly separated and easy to maintain.
+- 🧠 Type-Safety: Powered by TypeScript, with shared types and validation.
+- 🔁 Reusability: Core logic is abstracted into shared packages.
+- 🌍 Internationalization: Supports multiple languages with i18n.
+- 🔒 Security: Enforced via JWT, role-based access, and validation layers.
