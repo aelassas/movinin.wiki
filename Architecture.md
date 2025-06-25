@@ -275,6 +275,18 @@ docker compose -f docker-compose.yml up -d
 
 For more information, checkout [Docker documentation](https://github.com/aelassas/movinin/wiki/Installing-(Docker)) for production.
 
+## Codebase Overview
+
+Movin' In is a mature, full-featured platform with a large and well-structured codebase. As of now, the repository contains over **99,000 lines of code** across the backend, frontend, admin panel, mobile app, shared packages, and test suites.
+
+This scale reflects:
+- Deep feature coverage across all platforms
+- Extensive use of modular components
+- Comprehensive TypeScript type safety
+- High test coverage for critical backend functionality
+
+Despite the size, the monorepo structure and strong architectural guidelines ensure the codebase remains organized, maintainable, and contributor-friendly.
+
 ## Git Pre-commit Checks with Husky
 
 To maintain high code quality and consistency across the project, **Movin' In** uses **Husky** to run automated checks before each commit. This ensures all code that enters the repository meets predefined standards and avoids common issues early in the development cycle.
