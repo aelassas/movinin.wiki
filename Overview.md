@@ -69,65 +69,65 @@ When new agencies are created, they receive an email prompting them to create th
 
 Below is the sign in page of the admin panel.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-1.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-1.png?raw=true)
 
 Below is the dashboard page of the admin panel where admins and agencies can see and manage bookings.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-2.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-2.png?raw=true)
 
 Below is the vehicle scheduler page.
 
-![Backend](https://movin-in.github.io/content/screenshots/v4.5/admin panel-scheduler.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/v4.5/backend-scheduler.png?raw=true)
 
 If the status of a booking changes, the related customer will receive a notification and an email.
 
 Below is the page where properties are displayed and can be managed.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-3.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-3.png?raw=true)
 
 Below is the page where admins and agencies can create new properties by providing images and property info. For cancellation for free, set it to 0. Otherwise, set the price of the option or leave it empty if you don't want to include it.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-4.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-4.png?raw=true)
 
 Below is the page where admins and agencies can edit properties.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-5.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-5.png?raw=true)
 
 Below is the page where admins can manage customers.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-6.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-6.png?raw=true)
 
 Below is the page where to create bookings if the agency wants to create a booking from the admin panel. Otherwise, bookings are created automatically when the checkout process is completed from the frontend or the mobile app.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-7.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-7.png?raw=true)
 
 Below is the page where to edit bookings.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-8.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-8.png?raw=true)
 
 Below is the page where to manage agencies.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-9.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-9.png?raw=true)
 
 Below is the page where to create new agencies.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-10.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-10.png?raw=true)
 
 Below is the page where to edit agencies.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-11.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-11.png?raw=true)
 
 Below is the page where to see agencies' properties.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-12.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-12.png?raw=true)
 
 Below is the page where to see customer's bookings.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-13.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-13.png?raw=true)
 
 Below is the page where admins and agencies can manage their settings.
 
-![Backend](https://movin-in.github.io/content/screenshots/admin panel-14.png?raw=true)
+![Backend](https://movin-in.github.io/content/screenshots/backend-14.png?raw=true)
 
 There are other pages but these are the main pages of the admin panel.
 
