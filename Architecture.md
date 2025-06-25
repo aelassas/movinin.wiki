@@ -5,18 +5,18 @@
 </p>
 -->
 
-## Movin' In Software Architecture
+# Movin' In Software Architecture
 
 This section provides a comprehensive overview of the **Movin' In platform architecture**, covering:
 
-- ✅ Backend (Backend server)
-- 💻 Frontend (Customer Web App)
-- 🛠️ Admin Panel (Admin & Supplier Dashboard)
-- 📱 Mobile App (iOS & Android)
+- Backend (Backend server)
+- Frontend (Customer Web App)
+- Admin Panel (Admin & Supplier Dashboard)
+- Mobile App (iOS & Android)
 
-Movin' In is built using modern technologies with a strong emphasis on **TypeScript**, scalability, modularity, and developer experience.
+BookCars is a modular, full-stack property rental platform built with modern web and mobile technologies. It emphasizes TypeScript, code reuse, and scalability, with a clean monorepo layout and shared packages across all apps.
 
-### Technologies Overview
+## Technologies Overview
 
 | Component      | Technologies Used                                              |
 |----------------|----------------------------------------------------------------|
@@ -26,16 +26,14 @@ Movin' In is built using modern technologies with a strong emphasis on **TypeScr
 | **Mobile App** | React Native, Expo, Expo Push Notifications, Firebase, Stripe  |
 | **Shared**     | TypeScript, ESLint, Husky                                      |
 
-### TypeScript Across the Stack
+## TypeScript Across the Stack
 
-Movin' In uses **TypeScript** for all backend and frontend codebases for the following reasons:
+All core components of Movin' In are written in TypeScript, including backend APIs, web apps, and the mobile app. Shared types and interfaces live in a centralized package to maintain consistency between the different apps.
 
-- Provides strong static typing
-- Enhances code readability and maintainability
-- Enables better developer tooling and autocomplete
-- Improves reliability and testability
+### Shared Types
 
-Shared types are stored in a dedicated package: `./packages/movinin-types`
+- Shared types are defined in: `./packages/movinin-types`
+- Ensures consistent request/response models across all clients
 
 ## Backend
 <!--
@@ -44,19 +42,40 @@ Shared types are stored in a dedicated package: `./packages/movinin-types`
 </p>
 -->
 
-The **Movin' In Backend** is built using **Node.js**, **Express**, and **MongoDB**. It follows the **MVC architecture** and serves as the backend for the admin panel, frontend, and mobile app.
+The Movin' In Backend is a modular, scalable REST API built using Node.js, Express, and MongoDB, following the Model-View-Controller (MVC) architectural pattern. It serves as the central data and business logic layer for all platform clients, including the customer-facing frontend web app, the admin panel, and the mobile app.
 
-**Security:**  
-Uses **JWT** for authentication with public and private routes. Middlewares are used for validating requests and enforcing authentication.
+This unified API architecture ensures consistent data handling, centralized security, and maintainable code across the ecosystem. The backend is designed to be:
 
-**Main Entry Points:**
+- **Modular:** Clean folder structure and reusable components (controllers, models, middlewares)
+- **Extensible:** Easy to add new features, such as additional payment providers or modules
+- **Secure:** JWT-based authentication, middleware-based authorization, and robust request validation
+- **Scalable:** Supports high concurrency and real-time updates with efficient MongoDB queries and indexing
 
-- `./backend/src/index.ts`: Main backend entry point
-- `./backend/src/app.ts`: Express app and middleware setup
-- `./backend/src/stripe.ts`: Stripe payment integration
-- `./backend/src/paypal.ts`: PayPal integration
+In addition to core CRUD operations, the backend also handles:
 
-**Structure:**
+- User authentication and authorization
+- Payment processing via Stripe and PayPal
+- Booking availability and scheduling
+- Location-based search and filtering
+- Push notification triggers
+- Multi-language support through dynamic i18n content
+
+The backend also includes setup scripts for data seeding, environment configuration, and test coverage to streamline development, testing, and deployment.
+
+### Security
+
+- Uses JWT for user authentication (access & refresh tokens)
+- Public and private routes protected via middleware
+- Input validation, sanitization, and error handling via middlewares
+
+### Core Entry Points
+
+- `src/index.ts`: Entry point and server bootstrap
+- `src/app.ts`: Express app creation, middleware registration
+- `src/payment/stripe.ts`: Stripe integration (checkout, webhooks)
+- `src/payment/paypal.ts`: PayPal integration
+
+### Structure
 
 ```
 /backend
@@ -77,16 +96,16 @@ Uses **JWT** for authentication with public and private routes. Middlewares are 
 
 ## Frontend
 
-The **frontend web app** is built with **React** and **MUI**. It allows users to search for available properties, view details, and complete bookings via Stripe or PayPal.
+The Frontend Web App is built with React and MUI, offering a smooth car rental experience for customers.
 
-**Key Features:**
+### Features
 
-- Live search with filters (location, date, time)
-- Real-time availability and pricing
-- Secure Stripe & PayPal checkout
-- User account management
+- Live property search with date/time/location filters
+- Property details view with availability and pricing
+- Secure checkout with Stripe or PayPal
+- User account management, booking history
 
-**Structure:**
+## Structure
 
 ```
 /frontend
@@ -105,24 +124,22 @@ The **frontend web app** is built with **React** and **MUI**. It allows users to
 │   └── index.tsx         # Entry point
 ```
 
-Type definitions are shared from: `./packages/movinin-types`
-
 ## Admin Panel
 
-The **admin panel** is also built with **React** and **MUI**. It provides tools for both platform admins and agencies.
+The Admin Panel provides management tools for both platform admins and agencies, also built with React and MUI for fast loading and rich interactions.
 
-**Admin Capabilities:**
+### Admin Capabilities
 
-- Manage agencies, properties, users, locations, bookings
-- Invite agencies with email-based registration
-- View platform-wide bookings and stats
+- Manage all users, properties, locations, and bookings
+- View global booking statistics
+- Invite and manage agencies
 
-**Supplier Capabilities:**
+### Agency Capabilities
 
-- Manage their own properties and bookings only
-- Limited access compared to platform admins
+- Manage only their own locations, properties and bookings
+- Restricted access compared to platform admins
 
-**Structure:**
+### Structure
 
 ```
 /admin
@@ -141,25 +158,23 @@ The **admin panel** is also built with **React** and **MUI**. It provides tools 
 │   └── index.tsx         # Entry point
 ```
 
-Type definitions are shared from: `./packages/movinin-types`
-
 ## Mobile App
 
-The **mobile app** is a native-like application built with **React Native** and **Expo**. Available on Android and iOS, it enables users to perform the same actions as the frontend.
+The Mobile App is built using React Native and Expo, with full support for iOS and Android platforms.
 
-**Features:**
+### Features
 
-- Browse, search, and book properties
-- View and manage bookings
-- Stripe & PayPal payments
-- Push notifications for updates
+- Search, filter, and book properties
+- Checkout using Stripe
+- View/manage bookings
+- Receive booking status updates via push notifications
 
-**Notifications:**
+### Notifications
 
-- Implemented using **Expo Push** and **Firebase Cloud Messaging**
-- Triggered by the backend for important events like booking updates
+- Uses Expo Push and Firebase Cloud Messaging (FCM)
+- Notifications triggered via backend events (booking updates, cancellations)
 
-**Structure:**
+### Structure
 
 ```
 /mobile
@@ -196,8 +211,8 @@ These packages are used across backend, frontend, admin panel, and mobile app fo
 
 ## Architecture Principles
 
-- ✅ Modularity: Each component is cleanly separated and easy to maintain.
-- 🧠 Type-Safety: Powered by TypeScript, with shared types and validation.
-- 🔁 Reusability: Core logic is abstracted into shared packages.
-- 🌍 Internationalization: Supports multiple languages with i18n.
-- 🔒 Security: Enforced via JWT, role-based access, and validation layers.
+- Modularity: Each component is cleanly separated and easy to maintain.
+- Type-Safety: Powered by TypeScript, with shared types and validation.
+- Reusability: Core logic is abstracted into shared packages.
+- Internationalization: Supports multiple languages with i18n.
+- Security: Enforced via JWT, role-based access, and validation layers.
