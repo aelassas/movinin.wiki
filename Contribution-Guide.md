@@ -1,3 +1,5 @@
+## Contribution Guide
+
 Welcome to the **Movin' In** Contribution Guide!  
 
 We appreciate your interest in contributing to Movin' In. This guide will help you get started, follow best practices, and make your contributions smooth and effective.
