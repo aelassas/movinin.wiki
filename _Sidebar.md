@@ -51,4 +51,3 @@
     1. [Unit Tests and Coverage](https://github.com/aelassas/movinin/wiki/Unit-Tests-and-Coverage)
     1. [Manual Tests](https://github.com/aelassas/movinin/wiki/Manual-Tests)
 21. [FAQ](https://github.com/aelassas/movinin/wiki/FAQ)
-22. [Contribution Guide](https://github.com/aelassas/movinin/wiki/Contribution-Guide)
