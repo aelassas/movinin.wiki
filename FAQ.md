@@ -12,14 +12,14 @@ On demo links provided on GitHub, some features are locked. If you want to unloc
 
 Yes, Movin' In is licensed under the MIT License, which means you can absolutely use it for commercial purposes.
 
-✅ You can:
+You can:
 
 * Use it in commercial and proprietary products
 * Modify and adapt the code as you need
 * Distribute your modified or original version
 * Use it privately or publicly
 
-⚠️ Caveats:
+Caveats:
 
 * You must include the original license and copyright notice in your distribution
 * There is no warranty—you use it at your own risk (this clause protects open-source maintainers from liability while allowing users full freedom to use the software)
