@@ -6,7 +6,7 @@ Movin' In is free and open source. Movin' In is licensed under the [MIT License]
 
 There are no locked or restricted features. If you deploy Movin' In on your server, you can access all features available.
 
-On demo links provided on GitHub, some features are locked. If you want to unlock these features, contact the [project owner](https://github.com/aelassas) by email.
+On demo links provided on GitHub, some features are locked. If you want to unlock these features, contact the [project owner](https://github.com/aelassas) by email (requires login).
 
 ## Can people use Movin' In for commercial needs? Any licensing caveats?
 
