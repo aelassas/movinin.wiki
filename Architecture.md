@@ -7,10 +7,10 @@
 
 This section provides a detailed overview of the overall architecture of the Movin' In platform, which consists of several distinct but interconnected applications:
 
-- ✅ **Backend** – The server-side API responsible for handling data storage, business logic, authentication, and communication between the client apps and the database.
-- 💻 **Frontend** – The web-based customer application where users can browse available properties, book them, and manage their reservations.
-- 🛠️ **Admin Panel** – A management dashboard for administrators and agencies to control properties, monitor bookings, manage users, and oversee platform operations.
-- 📱 **Mobile App** – A native-like cross-platform app built with React Native and Expo, offering a seamless rental experience on both iOS and Android devices.
+- **Backend** – The server-side API responsible for handling data storage, business logic, authentication, and communication between the client apps and the database.
+- **Frontend** – The web-based customer application where users can browse available properties, book them, and manage their reservations.
+- **Admin Panel** – A management dashboard for administrators and agencies to control properties, monitor bookings, manage users, and oversee platform operations.
+- **Mobile App** – A native-like cross-platform app built with React Native and Expo, offering a seamless rental experience on both iOS and Android devices.
 
 Movin' In is a **full-stack property rental platform** designed for performance, scalability, and maintainability. It follows modern software engineering principles, including:
 
@@ -228,11 +228,11 @@ These packages are used across backend, frontend, admin panel, and mobile app fo
 
 ## Architecture Principles
 
-- ✅ Modularity: Each component is cleanly separated and easy to maintain.
-- 🧠 Type-Safety: Powered by TypeScript, with shared types and validation.
-- 🔁 Reusability: Core logic is abstracted into shared packages.
-- 🌍 Internationalization: Supports multiple languages with i18n.
-- 🔒 Security: Enforced via JWT, role-based access, and validation layers.
+- Modularity: Each component is cleanly separated and easy to maintain.
+- Type-Safety: Powered by TypeScript, with shared types and validation.
+- Reusability: Core logic is abstracted into shared packages.
+- Internationalization: Supports multiple languages with i18n.
+- Security: Enforced via JWT, role-based access, and validation layers.
 
 ## Docker & Development Environment
 
@@ -287,7 +287,7 @@ This scale reflects:
 
 Despite the size, the monorepo structure and strong architectural guidelines ensure the codebase remains organized, maintainable, and contributor-friendly.
 
-## 🚀 Production Readiness
+## Production Readiness
 
 Movin' In is designed for real-world use in production environments. It includes:
 
