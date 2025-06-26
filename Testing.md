@@ -41,6 +41,6 @@ npm run test
 
 - Tests are run automatically on each push via GitHub Actions workflows.
 - The CI system runs tests for backend.
-- Failures block merging to protect the codebase integrity.
+<!-- - Failures block merging to protect the codebase integrity. -->
 
 For more detailed information and guidelines on writing tests, please refer to the [Movin' In Contribution Guide](https://github.com/aelassas/movinin/wiki/Contribution-Guide#testing).
