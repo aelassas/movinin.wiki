@@ -1,3 +1,10 @@
+## Table Of Contents
+   1. [Security Practices](https://github.com/aelassas/movinin/wiki/Advanced-Features#security-practices)
+   1. [Monitoring & Logging](https://github.com/aelassas/movinin/wiki/Advanced-Features#monitoring--logging)
+   1. [Deployment & Hosting](https://github.com/aelassas/movinin/wiki/Advanced-Features#deployment--hosting)
+   1. [Extensibility & Customization](https://github.com/aelassas/movinin/wiki/Advanced-Features#extensibility--customization)
+   1. [Analytics & Tracking](https://github.com/aelassas/movinin/wiki/Advanced-Features#analytics--tracking)
+
 ## Security Practices
 
 Movin' In prioritizes security across all layers of the platform:
