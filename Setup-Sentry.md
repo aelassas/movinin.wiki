@@ -40,7 +40,7 @@ To verify Sentry is working:
 1. Temporarily set `MI_ENABLE_SENTRY=true` and use a real DSN.
 2. Trigger an error in a controller:
 ```js
-   throw new Error('Test Sentry integration')
+throw new Error('Test Sentry integration')
 ```
 3. Check your Sentry dashboard under **Issues**.
 
