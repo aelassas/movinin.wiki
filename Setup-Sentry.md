@@ -1,13 +1,13 @@
 # Enabling Sentry Error Monitoring
 
-Movin' In supports error monitoring through Sentry (https://sentry.io), which captures runtime exceptions and performance metrics. This is useful for diagnosing backend issues in production or staging environments.
+wexCommerce supports error monitoring through Sentry (https://sentry.io), which captures runtime exceptions and performance metrics. This is useful for diagnosing backend issues in production or staging environments.
 
 
 
 ## Prerequisites
 
 1. Create a free account at https://sentry.io.
-2. Create a new **Node.js** project in Sentry for the Movin' In backend.
+2. Create a new **Node.js** project in Sentry for the wexCommerce backend.
 3. Copy the provided DSN URL.
 
 
@@ -51,7 +51,7 @@ To verify Sentry is working:
 - Sentry is only enabled if both:
   - `MI_ENABLE_SENTRY=true`
   - `MI_SENTRY_DSN_BACKEND` is set
-- You can safely use Movin' In without Sentry if you prefer other monitoring solutions.
+- You can safely use wexCommerce without Sentry if you prefer other monitoring solutions.
 
 
 
