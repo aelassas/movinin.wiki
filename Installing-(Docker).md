@@ -9,27 +9,41 @@ This section describes how to build Movin' In Docker image and run it in a Docke
 git clone https://github.com/aelassas/movinin.git
 ```
 2. Create `./backend/.env.docker` file with the following content:
-```
-NODE_ENV=production
+```env
+# General
+NODE_ENV=development
+
+# Backend server
 MI_PORT=4004
 MI_HTTPS=false
 MI_PRIVATE_KEY=/etc/ssl/movinin.key
-MI_CERTIFICATE=/etc/ssl/movinin.crt
-MI_DB_URI=mongodb://admin:admin@mongo:27017/movinin?authSource=admin&appName=movinin
+MI_CERTIFICATE=/etc/ssl/movinin.pem
+
+# MongoDB
+MI_DB_URI="mongodb://admin:admin@mongo:27017/movinin?authSource=admin&appName=movinin"
 MI_DB_SSL=false
-MI_DB_SSL_CERT=/etc/ssl/movinin.crt
-MI_DB_SSL_CA=/etc/ssl/movinin.ca.pem
-MI_DB_DEBUG=false
+MI_DB_SSL_CERT=/etc/ssl/movinin.pem
+MI_DB_SSL_CA=/etc/ssl/movinin.pem
+MI_DB_DEBUG=true
+MI_DB_SERVER_SIDE_JAVASCRIPT=false
+
+# Auth
 MI_COOKIE_SECRET=COOKIE_SECRET
 MI_AUTH_COOKIE_DOMAIN=localhost
+MI_ADMIN_HOST=http://localhost:3003/
+MI_FRONTEND_HOST=http://localhost:8081/
 MI_JWT_SECRET=JWT_SECRET
 MI_JWT_EXPIRE_AT=86400
 MI_TOKEN_EXPIRE_AT=86400
+
+# Email (SMTP)
 MI_SMTP_HOST=smtp.sendgrid.net
 MI_SMTP_PORT=587
 MI_SMTP_USER=apikey
-MI_SMTP_PASS=PASSWORD
-MI_SMTP_FROM=admin@movinin.ma
+MI_SMTP_PASS="PASSWORD"
+MI_SMTP_FROM=no-reply@movinin.io
+
+# CDN (File storage)
 MI_CDN_ROOT=/var/www/cdn
 MI_CDN_USERS=/var/www/cdn/movinin/users
 MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
@@ -37,25 +51,50 @@ MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
 MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
 MI_CDN_LOCATIONS=/var/www/cdn/movinin/locations
 MI_CDN_TEMP_LOCATIONS=/var/www/cdn/movinin/temp/locations
+
+# Localization
 MI_DEFAULT_LANGUAGE=en
-MI_ADMIN_HOST=http://localhost:3003/
-MI_FRONTEND_HOST=http://localhost:8081/
+
+# Business Rules
 MI_MINIMUM_AGE=21
+
+# Expo
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+
+# Stripe
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+MI_STRIPE_SESSION_EXPIRE_AT=82800
+
+# PayPal
 MI_PAYPAL_SANDBOX=true
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+
+# Admin
 MI_ADMIN_EMAIL=admin@movinin.io
+
+# Google reCAPTCHA
 MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+
+# Misc
 MI_WEBSITE_NAME="Movin' In"
-MI_TIMEZONE=UTC # TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-MI_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
-MI_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
+MI_TIMEZONE=UTC # Timezone for cenverting dates from UTC to local time (used in emails sent from backend). TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+
+# IPInfo (Geo lookup)
+MI_IPINFO_API_KEY=IPINFO_API_KEY # Required for more than 1000 requests/day
+MI_IPINFO_DEFAULT_COUNTRY=US
+
+# Language cleanup job
+MI_BATCH_SIZE=1000 # Number of documents to process per batch when deleting obsolete language values
+
+# Sentry (Error monitoring & performance tracing)
+MI_ENABLE_SENTRY=false # Set to true to enable Sentry
+MI_SENTRY_DSN_BACKEND=https://your_dsn@o0.ingest.sentry.io/your_project_id # Your backend DSN (keep it secret)
+MI_SENTRY_TRACES_SAMPLE_RATE=1.0 # Tracing sample rate: 1.0 = 100%, 0.1 = 10%, 0 = disabled
 ```
 
 Set the following options:
-```
+```env
 MI_DB_URI=mongodb://admin:PASSWORD@mongo:27017/movinin?authSource=admin&appName=movinin
 MI_COOKIE_SECRET=COOKIE_SECRET
 MI_AUTH_COOKIE_DOMAIN=localhost
@@ -79,7 +118,7 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 `MI_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
 The following settings are very important and if they are not set properly, authentication won't work:
-```
+```env
 MI_AUTH_COOKIE_DOMAIN=localhost
 MI_ADMIN_HOST=http://localhost:3001/
 MI_FRONTEND_HOST=http://localhost:8081/
@@ -90,12 +129,12 @@ Replace `localhost` with an IP or FQDN. That is if you access the backend from h
 Leave `localhost` if you want to test locally.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
-```
+```env
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
-```
+```env
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
@@ -111,23 +150,23 @@ In stripe, all accounts have a total of four API keys by default-two for test mo
 Use only your test API keys for testing. This ensures that you don't accidentally modify your live customers or charges.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
-```
+```env
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
 If you want to test PayPal in sandbox mode, leave:
-```
+```env
 MI_PAYPAL_SANDBOX=true
 ```
 
 If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
-```
+```env
 MI_PAYPAL_SANDBOX=false
 ```
 
 3. Create `./admin/.env.docker` file with the following content:
-```
+```env
 VITE_NODE_ENV=production
 VITE_MI_API_HOST=http://localhost:4004
 VITE_MI_DEFAULT_LANGUAGE=en
@@ -153,7 +192,7 @@ VITE_MI_WEBSITE_NAME="Movin' In"
 ```
 
 Set the following options:
-```
+```env
 VITE_MI_API_HOST=http://localhost:4004
 VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
 VITE_MI_CDN_TEMP_USERS=http://localhost:4004/cdn/movinin/temp/users
@@ -168,7 +207,7 @@ Leave `localhost` if you want to test locally or Replace it with an IP, hostname
 If you want to change pagination mode, change `VITE_MI_PAGINATION_MODE` option. You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pagination with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 4. Create `./frontend/.env.docker` file with the following content:
-```
+```env
 VITE_NODE_ENV=production
 VITE_MI_API_HOST=http://localhost:4004
 VITE_MI_RECAPTCHA_ENABLED=false
@@ -204,7 +243,7 @@ VITE_MI_MAP_ZOOM=5 # Default map zoom
 ```
 
 Set the following options:
-```
+```env
 VITE_MI_API_HOST=http://localhost:4004
 VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
 VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
@@ -230,7 +269,7 @@ If you want to change pagination mode, change `VITE_MI_PAGINATION_MODE` option.
 reCAPTCHA is by default disabled on the frontend. If you want to enable it, you have to set `VITE_MI_RECAPTCHA_ENABLED` to `true` and `VITE_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set this:
-```
+```env
 VITE_MI_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 VITE_MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
@@ -373,7 +412,7 @@ Copy your private key `movinin.key` and your certificate `movinin.crt` in `./` n
 
 ### Backend
 For the backend server, update `./backend/.env.docker` as follows to enable SSL:
-```
+```env
 MI_HTTPS=true
 MI_PRIVATE_KEY=/etc/ssl/movinin.key
 MI_CERTIFICATE=/etc/ssl/movinin.crt
@@ -385,7 +424,7 @@ Replace `http://localhost` with `https://<fqdn>`.
 
 ### Backend
 For the backend, update the following options in `./backend/.env.docker`:
-```
+```env
 VITE_MI_API_HOST=http://localhost:4004
 VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
 VITE_MI_CDN_TEMP_USERS=http://localhost:4004/cdn/movinin/temp/users
@@ -398,7 +437,7 @@ VITE_MI_CDN_TEMP_LOCATIONS=http://localhost:4004/cdn/movinin/temp/locations
 Replace `http://localhost:4004` with `https://<fqdn>:4004`.
 
 Then, update `./admin/nginx.conf` as follows to enable SSL:
-```
+```nginx
 server {
     listen 3003 ssl;
     root /usr/share/nginx/html;
@@ -422,7 +461,7 @@ server {
 
 ### Frontend
 For the frontend, update the following options in `./frontend/.env.docker`:
-```
+```env
 VITE_MI_API_HOST=http://localhost:4004
 VITE_MI_CDN_USERS=http://localhost:4004/cdn/movinin/users
 VITE_MI_CDN_PROPERTIES=http://localhost:4004/cdn/movinin/properties
@@ -432,7 +471,7 @@ VITE_MI_CDN_LOCATIONS=http://localhost:4004/cdn/movinin/locations
 Replace `http://localhost:4004` with `https://<fqdn>:4004`.
 
 Then, update `./frontend/nginx.conf` as follows to enable SSL:
-```
+```nginx
 server {
     listen 80;
     return 301 https://$host$request_uri;
