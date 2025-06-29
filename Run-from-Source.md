@@ -38,27 +38,41 @@ git clone https://github.com/aelassas/movinin.git
 
 2. Create `backend/.env` file with the following content:
 
-```
+```env
+# General
 NODE_ENV=development
+
+# Backend server
 MI_PORT=4004
 MI_HTTPS=false
 MI_PRIVATE_KEY=/etc/ssl/movinin.key
-MI_CERTIFICATE=/etc/ssl/movinin.crt
-MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
+MI_CERTIFICATE=/etc/ssl/movinin.pem
+
+# MongoDB
+MI_DB_URI="mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin"
 MI_DB_SSL=false
-MI_DB_SSL_CERT=/etc/ssl/movinin.crt
-MI_DB_SSL_CA=/etc/ssl/movinin.ca.pem
-MI_DB_DEBUG=false
+MI_DB_SSL_CERT=/etc/ssl/movinin.pem
+MI_DB_SSL_CA=/etc/ssl/movinin.pem
+MI_DB_DEBUG=true
+MI_DB_SERVER_SIDE_JAVASCRIPT=false
+
+# Auth
 MI_COOKIE_SECRET=COOKIE_SECRET
 MI_AUTH_COOKIE_DOMAIN=localhost
+MI_ADMIN_HOST=http://localhost:3003/
+MI_FRONTEND_HOST=http://localhost:3004/
 MI_JWT_SECRET=JWT_SECRET
 MI_JWT_EXPIRE_AT=86400
 MI_TOKEN_EXPIRE_AT=86400
+
+# Email (SMTP)
 MI_SMTP_HOST=smtp.sendgrid.net
 MI_SMTP_PORT=587
 MI_SMTP_USER=apikey
-MI_SMTP_PASS=PASSWORD
-MI_SMTP_FROM=admin@movinin.io
+MI_SMTP_PASS="PASSWORD"
+MI_SMTP_FROM=no-reply@movinin.io
+
+# CDN (File storage)
 MI_CDN_ROOT=/var/www/cdn
 MI_CDN_USERS=/var/www/cdn/movinin/users
 MI_CDN_TEMP_USERS=/var/www/cdn/movinin/temp/users
@@ -66,25 +80,50 @@ MI_CDN_PROPERTIES=/var/www/cdn/movinin/properties
 MI_CDN_TEMP_PROPERTIES=/var/www/cdn/movinin/temp/properties
 MI_CDN_LOCATIONS=/var/www/cdn/movinin/locations
 MI_CDN_TEMP_LOCATIONS=/var/www/cdn/movinin/temp/locations
+
+# Localization
 MI_DEFAULT_LANGUAGE=en
-MI_ADMIN_HOST=http://localhost:3003/
-MI_FRONTEND_HOST=http://localhost:3004/
+
+# Business Rules
 MI_MINIMUM_AGE=21
+
+# Expo
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+
+# Stripe
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
+MI_STRIPE_SESSION_EXPIRE_AT=82800
+
+# PayPal
 MI_PAYPAL_SANDBOX=true
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
+
+# Admin
 MI_ADMIN_EMAIL=admin@movinin.io
+
+# Google reCAPTCHA
 MI_RECAPTCHA_SECRET=RECAPTCHA_SECRET
+
+# Misc
 MI_WEBSITE_NAME="Movin' In"
-MI_TIMEZONE=UTC # TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-MI_IPINFO_API_KEY=IPINFO_API_KEY # required for more than 1000 requests/day
-MI_IPINFO_DEFAULT_COUNTRY=US # ISO 3166-1 alpha-2 (two-letter country code)
+MI_TIMEZONE=UTC # Timezone for cenverting dates from UTC to local time (used in emails sent from backend). TZ identifier https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+
+# IPInfo (Geo lookup)
+MI_IPINFO_API_KEY=IPINFO_API_KEY # Required for more than 1000 requests/day
+MI_IPINFO_DEFAULT_COUNTRY=US
+
+# Language cleanup job
+MI_BATCH_SIZE=1000 # Number of documents to process per batch when deleting obsolete language values
+
+# Sentry (Error monitoring & performance tracing)
+MI_ENABLE_SENTRY=false # Set to true to enable Sentry
+MI_SENTRY_DSN_BACKEND=https://your_dsn@o0.ingest.sentry.io/your_project_id # Your backend DSN (keep it secret)
+MI_SENTRY_TRACES_SAMPLE_RATE=1.0 # Tracing sample rate: 1.0 = 100%, 0.1 = 10%, 0 = disabled
 ```
 
 On Windows, create `C:\inetpub\wwwroot\cdn` folder and add full access right to current user then update the following settings with these values:
-```
+```env
 MI_CDN_ROOT=C:\inetpub\wwwroot\cdn
 MI_CDN_USERS=C:\inetpub\wwwroot\cdn\movinin\users
 MI_CDN_TEMP_USERS=C:\inetpub\wwwroot\cdn\movinin\temp\users
@@ -96,7 +135,7 @@ MI_TIMEZONE=UTC
 ```
 
 Then, set the following options:
-```
+```env
 MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
 MI_COOKIE_SECRET=COOKIE_SECRET
 MI_JWT_SECRET=JWT_SECRET
@@ -116,42 +155,42 @@ If you choose sendgrid, create an account on [sendgrid.com](https://sendgrid.com
 `MI_TIMEZONE` is used for cenverting dates from UTC to local time in emails. Must be a valid [TZ idenfidier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Default is UTC.
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
-```
+```env
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *api/.env*:
-```
+```env
 BC_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
 Don't expose stripe secret key on a website or embed it in a mobile application. It must be secret and stored securely in the server-side. Use stripe in test mode.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set:
-```
+```env
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
 ```
 
 If you want to test PayPal in sandbox mode, leave:
-```
+```env
 MI_PAYPAL_SANDBOX=true
 ```
 
 If you want to test PayPal in [production mode](https://developer.paypal.com/api/rest/production/), set:
-```
+```env
 MI_PAYPAL_SANDBOX=false
 ```
 
 Run the backend:
-```
+```bash
 cd ./backend
 npm install
 npm run dev
 ```
 
 3. Create `admin/.env` file with the following content:
-```
+```env
 VITE_NODE_ENV=development
 VITE_PORT=3003
 VITE_MI_API_HOST=http://localhost:4004
@@ -179,14 +218,14 @@ VITE_MI_WEBSITE_NAME="Movin' In"
 `VITE_MI_PAGINATION_MODE`: You can choose between `classic` or `infinite_scroll`. This option defaults to `classic`. If you choose `classic`, you will get a classic pager with next and previous buttons on desktop and infinite scroll on mobile. If you choose `infinite_scroll`, you will get infinite scroll on desktop and mobile.
 
 Run the backend:
-```
+```bash
 cd ./admin
 npm install --force
 npm run dev
 ```
 
 4. Create `frontend/.env` file with the following content:
-```
+```env
 VITE_NODE_ENV=development
 VITE_PORT=3004
 VITE_MI_API_HOST=http://localhost:4004
@@ -230,21 +269,21 @@ If you want to enable stripe payment gateway, set stripe publishable key in `VIT
 reCAPTCHA is by default disabled. If you want to enable it, you have to set `VITE_MI_RECAPTCHA_ENABLED` to `true` and `VITE_MI_RECAPTCHA_SITE_KEY` to Google reCAPTCHA site key.
 
 If you want to use PayPal payment gateway instead of Stripe, you need to set this:
-```
+```env
 VITE_MI_PAYMENT_GATEWAY=PayPal # Stripe or PayPal
 VITE_MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 ```
 You can find PayPal client id in [PayPal Developer Dashboard](https://developer.paypal.com/dashboard).
 
 Run the frontend:
-```
+```bash
 cd ./frontend
 npm install --force
 npm run dev
 ```
 
 5. If you want to run the mobile app, create `mobile/.env` file with the following content:
-```
+```env
 MI_API_HOST=https://movinin.io:4002
 MI_DEFAULT_LANGUAGE=en
 MI_PAGE_SIZE=20
@@ -264,7 +303,7 @@ MI_BASE_CURRENCY=USD
 ```
 
 Set the following options:
-```
+```env
 MI_API_HOST=https://movinin.io:4004
 MI_CDN_USERS=https://movinin.io:4004/cdn/movinin/users
 MI_CDN_PROPERTIES=https://movinin.io:4004/cdn/movinin/properties
@@ -287,7 +326,7 @@ If you want to enable stripe payment gateway, set stripe publishable key in `MI_
 
 8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
 
-```
+```bash
 npm install
 npm start
 ```
