@@ -162,15 +162,15 @@ Set the following options:
 ```env
 MI_DB_URI=mongodb://admin:PASSWORD@127.0.0.1:27017/movinin?authSource=admin&appName=movinin
 MI_COOKIE_SECRET=COOKIE_SECRET
-MI_AUTH_COOKIE_DOMAIN=localhost
 MI_JWT_SECRET=JWT_SECRET
+MI_AUTH_COOKIE_DOMAIN=localhost
+MI_ADMIN_HOST=http://localhost:3003/
+MI_FRONTEND_HOST=http://localhost/
 MI_SMTP_HOST=smtp.sendgrid.net
 MI_SMTP_PORT=587
 MI_SMTP_USER=apikey
 MI_SMTP_PASS=PASSWORD
 MI_SMTP_FROM=admin@movinin.io
-MI_ADMIN_HOST=http://localhost:3003/
-MI_FRONTEND_HOST=http://localhost/
 MI_TIMEZONE=UTC
 ```
 
