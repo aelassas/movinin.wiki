@@ -219,12 +219,12 @@ MI_AUTH_COOKIE_DOMAIN=domain.com
 - Use HTTPS in production environments (e.g., `https://admin.domain.com/`, `https://domain.com/`).
 
 If you want to enable push notifications in the mobile app, follow these [instructions](https://github.com/aelassas/movinin/wiki/Build-Mobile-App#configuration) and set the following option:
-```
+```env
 MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
 ```
 
 If you want to enable stripe payment gateway, sign up for a [stripe](https://stripe.com/) account, fill the forms and save the publishable key and the secret key from stripe dashboard. Then, set the secret key in the following option in *backend/.env*:
-```
+```env
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
 
