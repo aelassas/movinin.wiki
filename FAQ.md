@@ -26,6 +26,12 @@ Caveats:
 
 There are no other restrictions. It's a very permissive and business-friendly license.
 
+##  Is it normal that even when the property is booked for a certain period of time, another person can still reserve it?
+
+In some cases, some agencies have for example a property named "Appartment in City Center". So the same property may refers to many properties, it can be 2, 3 or even more. In such case, they don't mark the property as unavialble until the number of properties they have is reached.
+When the customer pays and books a property, the booking is automatically marked as Paid and the related agency and admin are notified. Once the booking is confirmed, the agency or admin has to mark it as Confirmed from the admin panel. Once confirmed, the customer will be notified.
+If the agency or admin wants to block a property after a successful payment, they must mark it as unavailable from the admin panel. Once the property is marked as unavailable, it will no longer be listed in search results. And thus, another person can no longer book it. Once the customer returns the keys back and the property is available for rent again, the agency or admin must mark it as available from the admin panel.
+
 ## Is there a link to make donations?
 
 Yes, of course. You can donate through [GitHub Sponsorship](https://github.com/sponsors/aelassas) (one-time or monthly), [PayPal](https://www.paypal.me/aelassaspp), or [Buy Me a Coffee](https://buymeacoffee.com/aelassas). Even a simple star on the [GitHub repository](https://github.com/aelassas/movinin) helps spread the word and is greatly appreciated.
