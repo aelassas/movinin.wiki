@@ -1,5 +1,7 @@
 Movin' In is an open-source and cross-platform Rental Property Management Platform with an admin panel for managing properties, customers and bookings, a frontend and a mobile app for renting properties.
 
+Movin' In is designed for startups looking to launch a single-agency property rental business, companies that need a multi-agency rental solution, developers who want to study a full-stack codebase for learning, and anyone looking for a solid foundation to build a custom property rental platform.
+
 This project emerged from a desire to build without boundaries – a fully customizable and operational property rental platform where every aspect is within your control:
 
 - **Own the UI/UX**: Design unique customer experiences without fighting against template limitations
@@ -7,7 +9,7 @@ This project emerged from a desire to build without boundaries – a fully custo
 - **Master DevOps**: Deploy, scale, and monitor the application with preferred tools and workflows
 - **Extend Freely**: Add new features and integrations without platform constraints or additional fees
 
-With this Movin' In, you can deploy your own customizable property rental marketplace at minimal cost using the [Docker-based setup](https://github.com/aelassas/movinin/wiki/Installing-(Docker)). The platform integrates Stripe for secure payments and can be efficiently hosted on a 1GB RAM droplet, making it an ideal choice for single/multi-agency operations looking for a scalable and cost-effective solution. You can deploy this solution for under $5/month using cloud providers like [Hetzner](https://www.hetzner.com/cloud/) or [DigitalOcean](https://www.digitalocean.com/pricing/droplets).
+You can deploy Movin' In with minimal effort and cost using the [Docker-based setup](https://github.com/aelassas/movinin/wiki/Installing-(Docker)). The platform runs efficiently on a 1GB RAM droplet, making it a great choice for both single-agency and multi-agency operations. Hosting can cost around $5/month on cloud providers like [Hetzner](https://www.hetzner.com/cloud/) or [DigitalOcean](https://www.digitalocean.com/pricing/droplets).
 
 Movin' In is designed to work with multiple agencies. Agencies can manage their properties and bookings from the backend. Movin' In can also work with only one agency and can be used as a property rental aggregator as well.
 
