@@ -1,20 +1,20 @@
-Below are the instructions to run unit tests and build coverage report.
+Below are the instructions to run integration tests and build coverage report.
 
-## Unit Tests
+## Integration Tests
 
 * Follow the steps regarding the backend server in [Run from Source](https://github.com/aelassas/movinin/wiki/Run-from-Source) documentation
-* To run the unit tests, run the following commands:
+* To run the integration tests, run the following commands:
 ```
 cd ./backend
 npm install
 npm test
 ```
 
-Unit tests are written in `./backend/__tests__/` folder.
+Integration tests are written in `./backend/__tests__/` folder.
 
 ## Coverage
 
-Once you run unit tests, a coverage report is automatically built in:
+Once you run integration tests, a coverage report is automatically built in:
 ```
 ./backend/coverage
 ```
