@@ -403,7 +403,7 @@ This workflow helps maintain consistency and guarantees that the entire project 
 ### Test Workflow
 
 - **File:** [.github/workflows/test.yml](https://github.com/aelassas/movinin/blob/main/.github/workflows/test.yml)
-- **Purpose:** Runs all unit tests using Jest.
+- **Purpose:** Runs all integration tests using Jest.
 
 **What it does:**
 - Installs dependencies
