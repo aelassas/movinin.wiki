@@ -31,7 +31,7 @@ This section provides a detailed overview of the overall architecture of the Mov
 - **Admin Panel** – A management dashboard for administrators and agencies to control properties, monitor bookings, manage users, and oversee platform operations.
 - **Mobile App** – A native-like cross-platform app built with React Native and Expo, offering a seamless rental experience on both iOS and Android devices.
 
-Movin' In is a **full-stack property rental platform** designed for performance, scalability, and maintainability. It follows modern software engineering principles, including:
+Movin' In follows modern software engineering principles, including:
 
 - **Monorepo architecture**: All apps (backend, frontend, admin panel, and mobile) are organized within a single repository. This allows shared code, configuration, and dependencies to be managed centrally.
 - **TypeScript-first development**: All components are written in TypeScript to ensure type safety, improved tooling, and better collaboration across teams.
