@@ -37,7 +37,7 @@ If the agency or admin wants to block a property after a successful payment, the
 
 ## How to automatically prevent a property from being booked multiple times when it's already booked?
 
-To prevent a property from being booked multiple times when it's already booked, you need to toggle **Block Property On Successful Payment** option on the property. When enabled (default), the property will not appear in search results if the requested booking times overlap with an existing booking. When disabled, the property can still appear in search results even if it's already booked during that time. In this case, you can manually hide the property by setting it as unavailable or fully booked from the admin panel.
+To prevent a property from being booked multiple times when it's already booked, you need to toggle **Block Property On Successful Payment** option on the property. When enabled (default), the property will not appear in search results if the requested booking times overlap with an existing booking. When disabled, the property can still appear in search results even if it's already booked during that time. In this case, you can manually hide the property by setting it as unavailable from the admin panel.
 
 This option helps manage car availability more easily based on rental policy.
 
