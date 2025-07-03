@@ -129,7 +129,7 @@ The backend also includes setup scripts for data seeding, environment configurat
 │   ├── app.ts            # App instance
 │   └── index.ts          # API bootstrap
 │   └── instrument.ts     # Sentry integration and initialization
-├── __tests__/            # Jest unit tests
+├── __tests__/            # Jest integration tests
 ```
 
 ## Frontend
