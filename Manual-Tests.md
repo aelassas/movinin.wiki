@@ -8,5 +8,5 @@ Manual tests after deployment are crucial for several reasons:
 4. Quick Issue Identification: Human testers can quickly identify obvious problems, such as broken visuals, links, or misaligned elements, that might not trigger automated test failures.
 5. Confidence Boost: Performing manual tests adds an extra layer of confidence that the deployment is functioning as intended before it is fully utilized by users.
 
-Additionaly, you can run the unit tests as described [here](https://github.com/aelassas/movinin/wiki/Unit-Tests-and-Coverage).
+Additionaly, you can run the integration tests as described [here](https://github.com/aelassas/movinin/wiki/Integration-Tests-and-Coverage).
 
