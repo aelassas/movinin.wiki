@@ -25,7 +25,7 @@ Caveats:
 * There is no warranty—you use it at your own risk (this clause protects open-source maintainers from liability while allowing users full freedom to use the software)
 
 There are no other restrictions. It's a very permissive and business-friendly license.
-
+<!--
 ##  Is it normal that even when the property is booked for a certain period of time, another person can still reserve it?
 
 In some cases, some agencies have for example a property named "Appartment in City Center". So the same property may refers to many properties, it can be 2, 3 or even more. In such case, they don't mark the property as unavialble until the number of properties they have is reached.
@@ -33,6 +33,13 @@ In some cases, some agencies have for example a property named "Appartment in Ci
 When the customer pays and books a property, the booking is automatically marked as paid and the related agency and admin are notified. Once the booking is confirmed, the agency or admin must mark it as confirmed from the admin panel. Once confirmed, the customer will be notified.
 
 If the agency or admin wants to block a property after a successful payment, they must mark it as unavailable from the admin panel. Once the property is marked as unavailable, it will no longer be listed in search results. And thus, another person can no longer book it. Once the customer returns the keys back and the property is available for rent again, the agency or admin must mark it as available from the admin panel.
+-->
+
+## How to automatically prevent a property from being booked multiple times when it's already booked?
+
+To prevent a property from being booked multiple times when it's already booked, you need to toggle **Block Property On Successful Payment** option on the property. When enabled (default), the property will not appear in search results if the requested booking times overlap with an existing booking. When disabled, the property can still appear in search results even if it's already booked during that time. In this case, you can manually hide the property by setting it as unavailable or fully booked from the admin panel.
+
+This option helps manage car availability more easily based on rental policy.
 
 ## Is there a link to make donations?
 
