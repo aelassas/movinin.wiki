@@ -112,7 +112,7 @@ For now, there are only integration tests. Once the refactor starts, the tests w
 
 - `src/app.ts`: Express app creation, middleware registration
 - `src/index.ts`: Entry point and server bootstrap
-- `src/instrument.ts`: Sentry integration and initialization
+- `src/monitoring/instrument.ts`: Sentry integration and initialization
 - `src/payment/stripe.ts`: Stripe integration (checkout, webhooks)
 - `src/payment/paypal.ts`: PayPal integration
 
@@ -126,13 +126,13 @@ For now, there are only integration tests. Once the refactor starts, the tests w
 │   ├── lang/             # i18n translations
 │   ├── middlewares/      # Auth, error handling, etc.
 │   ├── models/           # Mongoose models
+│   ├── monitoring/       # Sentry setup
 │   ├── payment/          # Stripe, PayPal, and payment integration handlers
 │   ├── routes/           # Express route handlers
 │   ├── setup/            # Setup and reset scripts
 │   ├── utils/            # Common utilities
 │   ├── app.ts            # App instance
 │   └── index.ts          # API bootstrap
-│   └── instrument.ts     # Sentry integration and initialization
 ├── __tests__/            # Jest integration tests
 ```
 
