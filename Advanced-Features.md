@@ -34,6 +34,9 @@ MI_DB_DEBUG=true
 
 You can find more details about logging [here](https://github.com/aelassas/movinin/wiki/Logs).
 
+Movin' In supports error monitoring through Sentry (https://sentry.io), which captures runtime exceptions and performance metrics. This is useful for diagnosing backend issues in production or staging environments. You can find more details [here](https://github.com/aelassas/movinin/wiki/Setup-Sentry).
+
+
 ## Deployment & Hosting
 
 Movin' In supports multiple deployment strategies:
