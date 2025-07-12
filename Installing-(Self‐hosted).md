@@ -551,10 +551,10 @@ mi-deploy all
 ```
 
 Movin' In admin panel is accessible on port 3003 and the frontend is accessible on port 80.
+<!--
+If you want to install Movin' In on a VPS with small amount of RAM, you may encounter memory issues while running `mi-deploy all`. In that case, you need to proceed as follow:
 
-If you want to install BookCars on a VPS with small amount of RAM, you may encounter memory issues while running `bc-deploy all`. In that case, you need to proceed as follow:
-
-* Run `bc-deploy backend` to install and run the API.
+* Run `mi-deploy backend` to install and run the API.
 * On your desktop PC, set up `frontend/.env` as described previously, then run the following commands from `frontend` folder:
 ```shell
 npm install --force
@@ -573,7 +573,7 @@ sudo rm -rf /var/cache/nginx
 sudo systemctl restart nginx
 sudo systemctl status nginx
 ```
-
+-->
 13. If you don't want to use the demo database, create an admin user by running the following command from `backend` to create admin user:
 ```
 npm run setup
