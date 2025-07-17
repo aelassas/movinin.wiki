@@ -25,6 +25,7 @@
    1. [Instructions](https://github.com/aelassas/movinin/wiki/Run-Mobile-App#instructions)  
    1. [Push Notifications](https://github.com/aelassas/movinin/wiki/Run-Mobile-App#push-notifications)  
    1. [Run iOS App](https://github.com/aelassas/movinin/wiki/Run-Mobile-App#run-ios-app)  
+1. [Fork, Customize, and Sync](https://github.com/aelassas/movinin/wiki/Fork,-Customize,-and-Sync)
 1. [Locations](https://github.com/aelassas/movinin/wiki/Locations)  
 1. [Auto‐Notification System](https://github.com/aelassas/movinin/wiki/Auto%E2%80%90Notification-System)  
 1. [Add New Language](https://github.com/aelassas/movinin/wiki/Add-New-Language)  
