@@ -104,7 +104,7 @@ To delete the admin user with the email provided in `MI_ADMIN_EMAIL`, run the fo
 npm run reset
 ```
 
-## I want to make changes to Movin' In but still get updates from the main project. How can I do that?
+## I want to make changes to Movin' In but still get updates from the main repository. How can I do that?
 
-You can [fork the repository](https://github.com/aelassas/movinin), make your changes, and keep your version in sync with the main project by following the [Fork, Customize, and Sync](https://github.com/aelassas/movinin/wiki/Fork,-Customize,-and-Sync) guide.
+You can [fork the repository](https://github.com/aelassas/movinin), make your changes, and keep your version in sync with the main repository by following the [Fork, Customize, and Sync](https://github.com/aelassas/movinin/wiki/Fork,-Customize,-and-Sync) guide.
 
