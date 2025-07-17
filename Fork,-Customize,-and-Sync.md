@@ -6,22 +6,22 @@ This guide shows you how to fork the Movin' In repository, make your own changes
 
 ## Table of Contents
 
-1. [Fork the Repository](#fork-the-repository)  
-2. [Clone Your Fork](#clone-your-fork)  
-3. [Add Upstream Remote](#add-upstream-remote)  
-4. [Sync Your Main Branch](#sync-your-main-branch)  
-5. [Create a Feature Branch](#create-a-feature-branch)  
-6. [Keep Your Feature Branch in Sync](#keep-your-feature-branch-in-sync)  
-7. [Creating a Pull Request](#creating-a-pull-request)
+1. [Fork the Repository](#1-fork-the-repository)  
+2. [Clone Your Fork](#2-clone-your-fork)  
+3. [Add Upstream Remote](#3-add-upstream-remote)  
+4. [Sync Your Main Branch](#4-sync-your-main-branch)  
+5. [Create a Feature Branch](#5-create-a-feature-branch)  
+6. [Keep Your Feature Branch in Sync](#6-keep-your-feature-branch-in-sync)  
+7. [Creating a Pull Request](#7-creating-a-pull-request)
 
 
 
-## Fork the Repository
+## 1. Fork the Repository
 
 **Fork** the repository on GitHub:  
 [https://github.com/aelassas/movinin](https://github.com/aelassas/movinin)
 
-## Clone Your Fork
+## 2. Clone Your Fork
 
 **Clone** your fork:
 ```bash
@@ -29,14 +29,14 @@ git clone https://github.com/your-username/movinin.git
 cd movinin
 ```
 
-## Add Upstream Remote
+## 3. Add Upstream Remote
 
 **Add the original repository as an upstream remote**:
 ```bash
 git remote add upstream https://github.com/aelassas/movinin.git
 ```
 
-## Sync Your Main Branch
+## 4. Sync Your Main Branch
 
 **Fetch the latest changes** from the original repo and **merge** them into your `main` branch:
 ```bash
@@ -45,7 +45,7 @@ git checkout main
 git merge upstream/main
 ```
 
-## Create a Feature Branch
+## 5. Create a Feature Branch
 
 Create a new branch for your custom changes:
 ```bash
@@ -54,7 +54,7 @@ git checkout -b my-custom-feature
 
 If you're just making small quick changes, working directly on `main` might be simpler initially. But for ongoing customization or multiple features, branching is the safer, cleaner approach.
 
-## Keep Your Feature Branch in Sync
+## 6. Keep Your Feature Branch in Sync
 
 To keep your custom branch in sync with the latest upstream `main`, do this regularly:
 ```bash
@@ -74,7 +74,7 @@ git merge main
 
 This way, your feature branch stays up to date with the official project without losing your changes.
 
-## Creating a Pull Request
+## 7. Creating a Pull Request
 
 If you've made changes to your fork and want to contribute them back to the main project:
 
