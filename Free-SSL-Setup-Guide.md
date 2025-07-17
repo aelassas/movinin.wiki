@@ -36,7 +36,7 @@ sudo certbot --nginx -d domain.com -d www.domain.com -d admin.domain.com --redir
 
 Your frontend will be accessible at https://domain.com
 
-The admin panel will be accessible at https://admin.domain.com
+Your admin panel will be accessible at https://admin.domain.com
 
 To ensure HTTP requests are redirected to HTTPS and to allow Let's Encrypt challenges, add the following NGINX configuration:
 ```nginx
