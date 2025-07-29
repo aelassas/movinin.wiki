@@ -7,8 +7,8 @@ Movin' In supports Stripe and PayPal payment gateways. You can choose either to 
 If your country is not supported by Stripe, you can check if it is supported by PayPal. And if so, you can use PayPal payment gateway instead of Stripe.
 
 ## Stripe Configuration
-### API
-To use Stripe, you need to set the following settings in api/.env:
+### Backend
+To use Stripe, you need to set the following settings in `backend/.env`:
 ```
 MI_STRIPE_SECRET_KEY=STRIPE_SECRET_KEY
 ```
@@ -36,8 +36,8 @@ BC_STRIPE_COUNTRY_CODE=US
 ```
 
 ## Paypal Configuration
-### API
-To use PayPal, you need to set the following settings in api/.env:
+### Backend
+To use PayPal, you need to set the following settings in `backend/.env`:
 ```
 MI_PAYPAL_CLIENT_ID=PAYPAL_CLIENT_ID
 MI_PAYPAL_CLIENT_SECRET=PAYPAL_CLIENT_SECRET
