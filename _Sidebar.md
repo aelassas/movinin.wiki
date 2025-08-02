@@ -4,9 +4,9 @@
    1. [Admin Panel](https://github.com/aelassas/movinin/wiki/Overview#admin-panel)  
    1. [Mobile App](https://github.com/aelassas/movinin/wiki/Overview#mobile-app)  
 1. [Why Use Movin' In](https://github.com/aelassas/movinin/wiki/Why-Use-Movin'-In)  
-1. [Software Architecture](https://github.com/aelassas/movinin/wiki/Architecture)  
 1. [Advanced Features](https://github.com/aelassas/movinin/wiki/Advanced-Features)  
 -->
+1. [Software Architecture](https://github.com/aelassas/movinin/wiki/Software-Architecture)  
 1. [Install Guide (Self-hosted)](https://github.com/aelassas/movinin/wiki/Installing-(Self%E2%80%90hosted))  
 1. [Install Guide (Docker)](https://github.com/aelassas/movinin/wiki/Installing-(Docker))  
    1. [Docker Image](https://github.com/aelassas/movinin/wiki/Installing-(Docker)#docker-image)  
