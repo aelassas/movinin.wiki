@@ -37,8 +37,7 @@
    1. [Integration Tests and Coverage](https://github.com/aelassas/movinin/wiki/Integration-Tests-and-Coverage)  
    1. [Manual Tests](https://github.com/aelassas/movinin/wiki/Manual-Tests)  
 1. [FAQ](https://github.com/aelassas/movinin/wiki/FAQ)  
-<!--
 1. [Release Notes](https://github.com/aelassas/movinin/blob/main/.github/RELEASES.md)  
 1. [Contribution Guide](https://github.com/aelassas/movinin/blob/main/.github/CONTRIBUTING.md)  
 1. [Code of Conduct](https://github.com/aelassas/movinin/blob/main/.github/CODE_OF_CONDUCT.md)
--->
+
