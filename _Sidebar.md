@@ -15,7 +15,7 @@
 1. [Setup Sentry](https://github.com/aelassas/movinin/wiki/Setup-Sentry)  
 1. [Payment Gateways](https://github.com/aelassas/movinin/wiki/Payment-Gateways)  
 1. [Setup Stripe](https://github.com/aelassas/movinin/wiki/Setup-Stripe)  
-1. [Social Login Setup](https://github.com/aelassas/movinin/wiki/Social-Login-Setup)  
+1. [Social Login Setup Guide](https://github.com/aelassas/movinin/wiki/Social-Login-Setup)  
 1. [Build Mobile App](https://github.com/aelassas/movinin/wiki/Build-Mobile-App)  
 1. [Demo Database](https://github.com/aelassas/movinin/wiki/Demo-Database)  
    1. [Windows, Linux and macOS](https://github.com/aelassas/movinin/wiki/Demo-Database#windows-linux-and-macos)  
