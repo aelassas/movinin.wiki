@@ -2,7 +2,7 @@ Below are the instructions to run Movin' In from source code.
 
 # Prerequisites
 
-1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [NGINX](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview) or [IIS](https://www.iis.net/), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/). If you want to use [MongoDB Atlas](https://www.mongodb.com/atlas/database), you can skip installing and configuring MongoDB.
+1. Install [git](https://github.com/git-guides/install-git), [Node.js](https://github.com/nodesource/distributions/blob/master/README.md#debinstall), [MongoDB](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/) and [mongosh](https://www.mongodb.com/docs/mongodb-shell/install/). If you want to use [MongoDB Atlas](https://www.mongodb.com/atlas/database), you can skip installing and configuring MongoDB.
 
 
 2. Configure MongoDB:
@@ -320,12 +320,12 @@ If you want to enable stripe payment gateway, set stripe publishable key in `MI_
 
 6. Configure http://localhost:4004/cdn
 
-* On Windows, create`C:\inetpub\wwwroot\cdn\bookcars` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
+* On Windows, create`C:\inetpub\wwwroot\cdn\movinin` folder and add full access permissions to the user who is running BookCars API on `C:\inetpub\wwwroot\cdn`.
 * On Linux, create `/var/www/cdn` folder and add full access permissions to the user who is running BookCars API on `/var/www/cdn`.
-
+<!--
 7. Create an admin user from http://localhost:3003/sign-up
-
-8. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
+-->
+7. To run the mobile app simply download Expo app on your device and run the following commands from ./mobile folder:
 
 ```bash
 npm install
