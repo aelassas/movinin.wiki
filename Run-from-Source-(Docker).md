@@ -21,6 +21,8 @@ An admin user is automatically created with the email provided in `MI_ADMIN_EMAI
 
 **Important:**
 
+For Docker-based development, Hot Module Replacement (HMR) needs explicit port and host configuration so the Vite dev server can communicate correctly between the container and the browser.
+
 For `admin/.env.docker`, make sure to include these configs:
 ```yaml
 # for development inside docker
