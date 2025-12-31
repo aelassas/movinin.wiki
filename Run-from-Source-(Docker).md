@@ -40,3 +40,5 @@ VITE_HMR_HOST=localhost
 VITE_HMR_PORT=8081
 VITE_HMR_CLIENT_PORT=8081
 ```
+
+These settings ensure that HMR works reliably for both the frontend and the admin dashboard when running inside Docker, enabling live reloads without requiring a full page refresh.
