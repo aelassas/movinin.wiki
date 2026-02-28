@@ -54,12 +54,12 @@ MI_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
 
 | Variable | Description |
 | --- | --- |
-| **MI_API_HOST** | The API endpoint. Replace `https://movinin.io` with your specific IP, hostname, or FQDN. |
-| **MI_STRIPE_PUBLISHABLE_KEY** | Your Stripe publishable key from the Stripe dashboard. Use test mode for development. |
-| **MI_STRIPE_MERCHANT_IDENTIFIER** | The merchant identifier registered with Apple for Apple Pay integration. |
-| **MI_STRIPE_COUNTRY_CODE** | Two-letter ISO 3166 code (e.g., "US"). Required for Stripe payments. |
-| **MI_BASE_CURRENCY** | Three-letter ISO 4217 alphabetic currency code (e.g., "USD" or "EUR"). |
-| **MI_GOOGLE_WEB_CLIENT_ID** | Required for Google Sign-In. Refer to the [Social Login Documentation](https://github.com/aelassas/movinin/wiki/Social-Login-Setup#mobile-app). |
+| `MI_API_HOST` | The API endpoint. Replace `https://movinin.io` with your specific IP, hostname, or FQDN. |
+| `MI_STRIPE_PUBLISHABLE_KEY` | Your Stripe publishable key from the Stripe dashboard. Use test mode for development. |
+| `MI_STRIPE_MERCHANT_IDENTIFIER` | The merchant identifier registered with Apple for Apple Pay integration. |
+| `MI_STRIPE_COUNTRY_CODE` | Two-letter ISO 3166 code (e.g., "US"). Required for Stripe payments. |
+| `MI_BASE_CURRENCY` | Three-letter ISO 4217 alphabetic currency code (e.g., "USD" or "EUR"). |
+| `MI_GOOGLE_WEB_CLIENT_ID` | Required for Google Sign-In. Refer to the [Social Login Documentation](https://github.com/aelassas/movinin/wiki/Social-Login-Setup#mobile-app). |
 
 
 ## Backend and Database Setup
