@@ -28,6 +28,7 @@ MI_FRONTEND_HOST=https://domain.com/
 
 #### 1. Google Authentication
 
+##### Frontend
 To enable Google Sign-In:
 
 1. Go to the [Google Cloud Console](https://console.cloud.google.com/apis/credentials).
@@ -44,6 +45,7 @@ To enable Google Sign-In:
    ```
 7. Make sure the OAuth consent screen is properly configured and published for external use.
 
+##### Mobile App
 For the mobile app, configure Google Authentication as follows:
 
 1. Create a new project in the [Firebase Console](https://console.firebase.google.com/) and open **Project Settings*1. (gear icon in the left sidebar).
