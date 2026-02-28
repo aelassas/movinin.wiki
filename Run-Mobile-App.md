@@ -32,6 +32,7 @@ MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
 MI_BASE_CURRENCY=USD
 MI_WEBSITE_NAME="Movin' In"
+MI_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
 ```
 
 Set the following options:
@@ -43,6 +44,7 @@ MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
 MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
 MI_STRIPE_COUNTRY_CODE=US
 MI_BASE_CURRENCY=USD
+MI_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
 ```
 
 Replace `https://movinin.io` with an IP, hostname or FQDN.
@@ -87,14 +89,43 @@ cd ./backend
 npm run dev
 ```
 
+<!--
 Run the mobile app by simply installing Expo app on your device from App Store/Play Store and running the following commands from `./mobile` folder:
 ```
 cd ./mobile
 npm install
 npm start
 ```
-
 Open Expo app on your device and scan the QR code to run Movin' In mobile app.
+-->
+
+### Android
+
+```bash
+cd ./mobile
+npm install
+npm run android
+```
+
+### iOS
+
+```bash
+cd ./mobile
+npm install
+npm run ios
+```
+
+## Important
+
+The mobile app **cannot run using Expo Go** because it depends on native libraries (e.g., Google Sign-In and other native modules) that are not included in the standard Expo Go client.
+
+You must run the app using a:
+
+* Custom development build (Expo Dev Client), or
+* Native build via Android Studio (Android) or Xcode (iOS)
+
+In short:
+Do **not** use Expo Go. Use `npm run android` or `npm run ios` instead.
 
 # Push Notifications
 
