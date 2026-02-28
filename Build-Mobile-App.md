@@ -1,38 +1,55 @@
-# Prerequisites
+## Prerequisites
 
-To build Movin' In mobile app, you need to have the following tools installed on your machine:
+To build the Movin' In mobile application, ensure the following tools are installed on your machine:
 
-* [Node.js LTS release](https://nodejs.org/en/)
-* [Git](https://git-scm.com/)
-* [eas-cli](https://expo.dev/eas)
-
-Install eas-cli with the following command:
-```
+* **Node.js LTS release**
+* **Git**
+* **eas-cli**: Install this globally using the following command:
+```bash
 npm i -g eas-cli
 ```
 
-# Configuration
 
-* You need to download the [google-services.json](https://docs.expo.dev/push-notifications/push-notifications-setup/#android) file and place it in *./mobile* root directory for push notifications. Otherwise, the mobile app won't build. Don't forget to set Firebase Server key in [expo.dev](https://expo.dev) > Credentials >  Service Credentials > Google Cloud Messaging Token as stated in the documentation.
 
-* If you don't have an Expo [account](https://expo.dev), you'll need to create one to build Movin' In mobile app.
 
-* Go to [expo.dev](https://expo.dev), Click on *Pojects* then *Create a Project*. Set *Movin' In* as project name and click on *Create*.
+## Configuration
 
-* Go to *Movin' In* project and copy the **project ID**. Open *./mobile/app.json* and paste the **project ID** in **extra.eas.projectId**. Change **owner** field as well (use your expo.dev login).
+### Firebase and Expo Setup
 
-* Go to *./mobile* folder and run the following command to login to expo:
-```
+1. **Google Services**: Download the `google-services.json` file from your Firebase project and place it in the `./mobile` root directory. The application will not build without this file.
+2. **Firebase Server Key**: In the [Expo dashboard](https://expo.dev), navigate to **Credentials > Service Credentials > Google Cloud Messaging Token** and set your Firebase Server key as required.
+3. **Expo Account**: Create an account at [expo.dev](https://expo.dev) if you do not have one.
+4. **Project Creation**:
+* Log in to the Expo dashboard.
+* Click **Projects**, then **Create a Project**.
+* Set the project name to **Movin' In** and click **Create**.
+
+
+5. **Project Identification**:
+* Copy the **Project ID** from the Movin' In project dashboard.
+* Open `./mobile/app.json` and paste the ID into the `extra.eas.projectId` field.
+* Update the `owner` field with your Expo username.
+
+
+6. **Authentication**: Log in to the Expo CLI by running:
+```bash
 npx expo login
+
 ```
 
-* Create an Expo Access Token from [expo.dev](https://expo.dev) (Account Settings > Access Tokens) and set api/.env MI_EXPO_ACCESS_TOKEN setting:
-```
-MI_EXPO_ACCESS_TOKEN=EXPO_ACCESS_TOKEN
+
+7. **Access Token**: Generate an Expo Access Token in **Account Settings > Access Tokens**. Add this to your `api/.env` file:
+```text
+MI_EXPO_ACCESS_TOKEN=YOUR_EXPO_ACCESS_TOKEN
 ```
 
-* Create `mobile/.env` file with the following content:
-```
+
+
+### Environment Variables
+
+Create a file named `.env` in the `./mobile` directory. Use the following configuration and replace placeholder values with your specific data:
+
+```text
 MI_API_HOST=https://movinin.io:4004
 MI_DEFAULT_LANGUAGE=en
 MI_PAGE_SIZE=20
@@ -53,125 +70,73 @@ MI_WEBSITE_NAME="Movin' In"
 MI_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
 ```
 
-Set the following options:
-```
-MI_API_HOST=https://movinin.io:4004
-MI_CDN_USERS=https://movinin.io/cdn/movinin/users
-MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
-MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
-MI_STRIPE_COUNTRY_CODE=US
-MI_STRIPE_CURRENCY_CODE=USD
-MI_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
-```
+| Variable | Description |
+| --- | --- |
+| `MI_API_HOST` | The API endpoint. Replace `https://movinin.io` with your specific IP or FQDN. |
+| `MI_STRIPE_PUBLISHABLE_KEY` | Your Stripe publishable key from the Stripe dashboard. Use test mode for development. |
+| `MI_STRIPE_MERCHANT_IDENTIFIER` | The merchant identifier registered with Apple for Apple Pay integration. |
+| `MI_STRIPE_COUNTRY_CODE` | Two-letter ISO 3166 code (e.g., "US"). Required for Stripe payments. |
+| `MI_BASE_CURRENCY` | Three-letter ISO 4217 alphabetic currency code (e.g., "USD" or "EUR"). |
+| `MI_GOOGLE_WEB_CLIENT_ID` | Required for Google Sign-In. Refer to the [Social Login Documentation](https://github.com/aelassas/movinin/wiki/Social-Login-Setup#mobile-app). |
 
-Replace `https://movinin.io` with an IP, hostname or FQDN.
 
-If you want to enable stripe payment gateway, set stripe publishable key in `MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard.
+## Production Build
 
-`MI_STRIPE_MERCHANT_IDENTIFIER` is the merchant identifier you registered with Apple for use with Apple Pay.
+To prepare the application for a production environment:
 
-`MI_STRIPE_COUNTRY_CODE` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
+1. **Security**: Use HTTPS for the Movin' In API.
+2. **Network Configuration**: Open `./mobile/app.json` and remove the line `"./plugins/usesCleartextTraffic"` from the `plugins` section to disable cleartext traffic.
 
-`MI_STRIPE_CURRENCY_CODE` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
 
-# Production Build
+## Build Instructions
 
-If you want to use Movin' In mobile app on production, you should use HTTPS in Movin' In API and disable `usesCleartextTraffic` expo plugin in `./mobile/app.json` by removing the line `"./plugins/usesCleartextTraffic"` in `plugins` section.
+### Initialization
 
-# Instructions
-
-* Clone the source down to your machine:
-```
+1. Clone the repository:
+```bash
 git clone https://github.com/aelassas/movinin.git
 ```
 
-* Go to mobile folder:
-```
-cd ./mobile
-```
 
-* Run the following command
-```
+2. Navigate to the mobile directory and install dependencies:
+```bash
+cd ./mobile
 npm install
 ```
 
-## Android
 
-### EAS Build
-To build Movin' In Android app with EAS Build hosted service, run the following command:
-```
+
+### Android Build
+
+* **EAS Build (Cloud)**: To build the Android app using the EAS hosted service, run:
+```bash
 npm run build:android
 ```
 
-### Local Build
 
-macOS or Linux are required for local build. For Windows, you should use EAS Build.
-
-You need to install Android Studio, openjdk-17, and set `ANDROID_HOME` and `JAVA_HOME` environment variables. Then, run the following command:
-```
+* **Local Build**: Requires macOS or Linux. You must install Android Studio and openjdk-17, then set the `ANDROID_HOME` and `JAVA_HOME` environment variables. Run:
+```bash
 npm run build:android:local
 ```
 
-On macOS, if you face some issues regrading local build, try to set `ANDROID_HOME` and `JAVA_HOME` environment variables in ./mobile/eas.json as follow:
 
-```js
-{
-  "cli": {
-    "version": ">= 0.53.0"
-  },
-  "build": {
-    "development": {
-      "developmentClient": true,
-      "distribution": "internal",
-      "android": {
-        "image": "latest",
-        "gradleCommand": ":app:assembleDebug"
-      },
-      "ios": {
-        "image": "latest",
-        "buildConfiguration": "Debug"
-      }
-    },
-    "preview": {
-      "distribution": "internal"
-    },
-    "production": {
-      "env": {
-        "ANDROID_HOME": "/path/to/android/sdk",
-        "JAVA_HOME": "/path/to/java/home"
-      },
-      "android": {
-        "image": "latest",
-        "buildType": "apk"
-      },
-      "ios": {
-        "image": "latest"
-      }
-    }
-  },
-  "submit": {
-    "production": {}
-  }
-}
-```
 
-## iOS
+If you encounter issues on macOS during a local build, verify that your environment variables are correctly defined in `./mobile/eas.json`.
 
-You need a paid Apple Developer account to build the iOS app for both EAS builds and local builds.
+### iOS Build
 
-### EAS Build
+A **paid Apple Developer account** is required for both EAS and local iOS builds.
 
-To build Movin' In iOS app, run the following command:
-```
+* **EAS Build (Cloud)**: To build the iOS app using the EAS hosted service, run:
+```bash
 npm run build:ios
 ```
 
-### Local Build
 
-You need to install fastlane and CocoaPods on macOS.
-
-To build Movin' In iOS app locally, run the following command:
-```
+* **Local Build**: Requires macOS with fastlane and CocoaPods installed. Run:
+```bash
 npm run build:ios:local
 ```
+
+
+
