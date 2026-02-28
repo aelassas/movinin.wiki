@@ -78,9 +78,8 @@ npm run dev
 
 ## Running the Application
 
-### Important Usage Note
-
-The mobile application **cannot run using Expo Go**. It relies on native libraries and modules (such as Google Sign-In) that are not supported by the standard Expo Go client. You must use a custom development build (Expo Dev Client) or a native build via Android Studio or Xcode.
+> [!IMPORTANT]
+> The mobile application cannot run using the standard Expo Go client because it relies on native modules (including Google Sign-In). You must use a custom development build or a native build via Android Studio or Xcode.
 
 ### Android
 
