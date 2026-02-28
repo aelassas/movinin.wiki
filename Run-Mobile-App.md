@@ -1,20 +1,34 @@
-# Prerequisites
 
-* If you don't have an Expo [account](https://expo.dev), you'll need to create one.
+## Prerequisites
 
-* Go to ./mobile folder and run the following command to login to expo:
-```
+Before beginning the installation, ensure you have completed the following steps:
+
+* **Expo Account**: Create an account at [expo.dev](https://expo.dev) if you do not have one.
+* **Authentication**: Navigate to the `./mobile` folder and run the following command to log in to your Expo account:
+```bash
 npx expo login
+
 ```
 
-* Go to [expo.dev](https://expo.dev), Click on *Pojects* then *Create a Project*. Set *Movin' In* as project name and click on *Create*.
 
-* Go to *Movin' In* project and copy the **project ID**. Open *./mobile/app.json* and paste the **project ID** in **extra.eas.projectId**.
+* **Project Setup**:
+1. Log in to [expo.dev](https://expo.dev).
+2. Navigate to **Projects** and select **Create a Project**.
+3. Name the project **Movin' In** and click **Create**.
 
-# Instructions
 
-To run the mobile app, create `./mobile/.env` file with the following content:
-```
+* **Project ID**:
+1. Copy the **project ID** from the Movin' In project dashboard.
+2. Open `./mobile/app.json` and paste the ID into the `extra.eas.projectId` field.
+
+
+
+
+## Configuration
+
+To run the mobile application, create a file named `.env` in the `./mobile` directory with the following content:
+
+```text
 MI_API_HOST=https://movinin.io:4002
 MI_DEFAULT_LANGUAGE=en
 MI_PAGE_SIZE=20
@@ -33,73 +47,40 @@ MI_STRIPE_COUNTRY_CODE=US
 MI_BASE_CURRENCY=USD
 MI_WEBSITE_NAME="Movin' In"
 MI_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
+
 ```
 
-Set the following options:
-```
-MI_API_HOST=https://movinin.io:4004
-MI_CDN_USERS=https://movinin.io/cdn/movinin/users
-MI_CDN_PROPERTIES=https://movinin.io/cdn/movinin/properties
-MI_STRIPE_PUBLISHABLE_KEY=STRIPE_PUBLISHABLE_KEY
-MI_STRIPE_MERCHANT_IDENTIFIER=MERCHANT_IDENTIFIER
-MI_STRIPE_COUNTRY_CODE=US
-MI_BASE_CURRENCY=USD
-MI_GOOGLE_WEB_CLIENT_ID=GOOGLE_WEB_CLIENT_ID
-```
+### Parameter Details
 
-Replace `https://movinin.io` with an IP, hostname or FQDN.
+| Variable | Description |
+| --- | --- |
+| **MI_API_HOST** | The API endpoint. Replace `https://movinin.io` with your specific IP, hostname, or FQDN. |
+| **MI_STRIPE_PUBLISHABLE_KEY** | Your Stripe publishable key from the Stripe dashboard. Use test mode for development. |
+| **MI_STRIPE_MERCHANT_IDENTIFIER** | The merchant identifier registered with Apple for Apple Pay integration. |
+| **MI_STRIPE_COUNTRY_CODE** | Two-letter ISO 3166 code (e.g., "US"). Required for Stripe payments. |
+| **MI_BASE_CURRENCY** | Three-letter ISO 4217 alphabetic currency code (e.g., "USD" or "EUR"). |
+| **MI_GOOGLE_WEB_CLIENT_ID** | Required for Google Sign-In. Refer to the [Social Login Documentation](https://github.com/aelassas/movinin/wiki/Social-Login-Setup#mobile-app). |
 
-If you want to enable stripe payment gateway, set stripe publishable key in `MI_STRIPE_PUBLISHABLE_KEY`. You can retrieve it from stripe dashboard. Use stripe in test mode.
 
-`MI_STRIPE_MERCHANT_IDENTIFIER` is the merchant identifier you registered with Apple for use with Apple Pay.
+## Backend and Database Setup
 
-`MI_STRIPE_COUNTRY_CODE` is the two-letter ISO 3166 code of the country of your business, e.g. "US". Required for Stripe payments.
-
-`MI_BASE_CURRENCY` is the three-letter ISO 4217 alphabetic currency code, e.g. "USD" or "EUR". Required for Stripe payments. Must be a supported currency: https://docs.stripe.com/currencies
-
-For `MI_GOOGLE_WEB_CLIENT_ID`, check the following [doc](https://github.com/aelassas/movinin/wiki/Social-Login-Setup#mobile-app).
-
-Install the demo database by following these [instructions](https://github.com/aelassas/movinin/wiki/Demo-Database).
-
-<!--
-Configure http://localhost/cdn
-
-On Windows, install IIS and add full access permissions to the user who is running Movin' In API on `C:\inetpub\wwwroot\cdn\movinin`.
-
-On Linux, install NGINX and update `/etc/nginx/sites-enabled/default` as follows:
-```
-server {
-    listen 80 default_server;
-    server_name _;
-    
-    ...
-
-    location /cdn {
-      alias /var/www/cdn;
-    }
-}
-```
-
-Create `/var/www/cdn/movinin` folder add full access permissions to the user who is running Movin' In API on `/var/www/cdn/movinin`.
--->
-
-Configure `./backend` by following these [instructions](https://github.com/aelassas/movinin/wiki/Run-from-Code).
-
-Run `./backend` with the following command:
-```
+1. **Database**: Install the demo database by following the [Demo Database Instructions](https://github.com/aelassas/movinin/wiki/Demo-Database).
+2. **Backend Configuration**: Configure the `./backend` directory by following the [Run from Code](https://github.com/aelassas/movinin/wiki/Run-from-Code) guide.
+3. **Start Backend**:
+```bash
 cd ./backend
 npm run dev
+
 ```
 
-<!--
-Run the mobile app by simply installing Expo app on your device from App Store/Play Store and running the following commands from `./mobile` folder:
-```
-cd ./mobile
-npm install
-npm start
-```
-Open Expo app on your device and scan the QR code to run Movin' In mobile app.
--->
+
+
+
+## Running the Application
+
+### Important Usage Note
+
+The mobile application **cannot run using Expo Go**. It relies on native libraries and modules (such as Google Sign-In) that are not supported by the standard Expo Go client. You must use a custom development build (Expo Dev Client) or a native build via Android Studio or Xcode.
 
 ### Android
 
@@ -107,6 +88,7 @@ Open Expo app on your device and scan the QR code to run Movin' In mobile app.
 cd ./mobile
 npm install
 npm run android
+
 ```
 
 ### iOS
@@ -115,24 +97,21 @@ npm run android
 cd ./mobile
 npm install
 npm run ios
+
 ```
 
-## Important
 
-The mobile app **cannot run using Expo Go** because it depends on native libraries (e.g., Google Sign-In and other native modules) that are not included in the standard Expo Go client.
+## Push Notifications
 
-You must run the app using a:
+To enable push notifications for Movin' In:
 
-* Custom development build (Expo Dev Client), or
-* Native build via Android Studio (Android) or Xcode (iOS)
+1. Download the `google-services.json` file from the [Firebase Console](https://console.firebase.google.com/).
+2. Place the file in the `./mobile` root directory.
+3. Configure the file path in `./mobile/app.json` via the `googleServicesFile` setting.
+4. Generate a new [private key](https://docs.expo.dev/push-notifications/fcm-credentials/) in Firebase and upload the resulting JSON file to your [Expo dashboard](https://expo.dev/).
 
-In short:
-Do **not** use Expo Go. Use `npm run android` or `npm run ios` instead.
 
-# Push Notifications
+## macOS iOS Support
 
-If you want to enable Movin' In push notifications, Download [google-services.json](https://docs.expo.dev/push-notifications/push-notifications-setup/#android) file and place it in `./mobile` root directory for push notifications. Its path can be configured from `./mobile/app.json` configuration file through `googleServicesFile` setting option. Don't forget to generate a new [private key](https://docs.expo.dev/push-notifications/fcm-credentials/) in the [Firebase Console](https://console.firebase.google.com/) and upload the JSON file to [Expo dashboard](https://expo.dev/).
+For additional details on running the iOS application specifically on macOS, refer to the [ios.sh](https://github.com/aelassas/movinin/blob/main/mobile/ios.sh) script and instructions.
 
-# Run iOS App
-
-To run iOS App on macOS, follow the steps in https://github.com/aelassas/movinin/blob/main/mobile/ios.sh
