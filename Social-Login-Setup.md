@@ -74,9 +74,10 @@ To enable Apple Sign-In:
    - Add a return URL (e.g., `https://yourdomain.com/apple/callback`).
 4. Generate a **key** for the service:
    - Save your **Client ID**, **Team ID**, **Key ID**, and **Private Key (.p8 file)**.
-5. Set the Apple Service ID in your `backend/.env` file:
+5. Set the Apple Service ID in your `backend/.env` file (web and mobile if you want to use apple login in iOS app):
    ```env
-   MI_APPLE_CLIENT_ID=your-apple-service-id
+   MI_APPLE_CLIENT_ID_WEB=your-apple-service-id
+   MI_APPLE_CLIENT_ID_MOBILE=your-apple-service-id-mobile
    ```
 6. Set the Apple Service ID in your `frontend/.env` file:
    ```env
