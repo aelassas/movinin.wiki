@@ -1,6 +1,17 @@
 ### Social Login Setup (Google, Apple, Facebook)
 
-Movin' In supports social login integration through **Google**, **Apple**, and **Facebook**. To enable these authentication providers, you need to create developer credentials for each provider and configure your `frontend/.env` file accordingly.
+Movin' In supports social login integration through **Google**, **Apple**, and **Facebook**. To enable these authentication providers, you need to create developer credentials for each provider and configure your `frontend/.env`, `backend/.env` and `mobile/.env` files accordingly.
+
+#### Table of Contents
+* [Prerequisites](#prerequisites)
+* [1. Google Authentication](#1-google-authentication)
+  * [Frontend](#frontend)
+  * [Mobile App](#mobile-app)
+* [2. Apple Authentication](#2-apple-authentication)
+* [3. Facebook Authentication](#3-facebook-authentication)
+  * [Frontend](#frontend-1)
+  * [Mobile App](#mobile-app-1)
+* [Notes](#notes)
 
 #### Prerequisites
 
