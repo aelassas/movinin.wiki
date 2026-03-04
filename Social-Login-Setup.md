@@ -101,6 +101,8 @@ const SocialLogin = ({
 
 #### 3. Facebook Authentication
 
+##### Frontend
+
 To enable Facebook Login:
 
 1. Go to the [Facebook Developers Console](https://developers.facebook.com/apps/).
@@ -133,6 +135,8 @@ const SocialLogin = ({
   onSignInError,
   onBlackListed }: SocialLoginProps) => {
 ```
+
+##### Mobile App
 
 For the mobile app, configure Facebook authentication by opening `./mobile/app.json` and setting the following for `react-native-fbsdk-next`:
 
