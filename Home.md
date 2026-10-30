@@ -17,7 +17,8 @@ The admin panel allows admins to manage agencies, properties, countries, locatio
 
 Customers can sign up via the frontend or mobile app, browse available properties based on location and date, and complete the booking and payment process seamlessly.
 
-Use the sidebar to browse installation guides, configuration options, and more.
+> [!TIP]
+> Use the sidebar to browse installation guides, configuration options, and more.
 
 ## Features
 
