@@ -44,7 +44,7 @@ Customers can sign up via the frontend or mobile app, browse available propertie
 ### User Experience
 * Customer management
 * [Multiple login options](https://github.com/aelassas/movinin/wiki/Social-Login-Setup): Google, Facebook, Apple, Email
-* Multiple language support: English, French
+* Multiple language support: English, French, German
 * [Multiple currencies support](https://github.com/aelassas/movinin/wiki/Add-New-Currency)
 * Multiple pagination styles: classic (next/previous), infinite scroll
 * Push notifications
