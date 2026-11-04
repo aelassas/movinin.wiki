@@ -6,6 +6,7 @@
 1. [Why Use Movin' In](https://github.com/aelassas/movinin/wiki/Why-Use-Movin'-In)  
 1. [Advanced Features](https://github.com/aelassas/movinin/wiki/Advanced-Features)  
 -->
+1. [Home](https://github.com/aelassas/movinin/wiki)
 1. [Overview](https://github.com/aelassas/movinin/wiki/Overview)  
 1. [Software Architecture](https://github.com/aelassas/movinin/wiki/Software-Architecture)  
 1. [Install Guide (Self-hosted)](https://github.com/aelassas/movinin/wiki/Installing-(Self%E2%80%90hosted))  
