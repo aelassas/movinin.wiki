@@ -11,9 +11,12 @@ Movin' In comes with built-in support for the following languages:
 |----------|------|-------|
 | English  | `en` | English  |
 | French   | `fr` | Français |
-| German   | `de` | Deutsch  |
 | Spanish  | `es` | Español  |
-| Portuguese (european) | `pt` | Português |
+| German   | `de` | Deutsch  |
+| Portuguese (European) | `pt` | Português |
+| Italian  | `it` | Italiano |
+| Chinese (Simplified) | `zh` | 中文 |
+| Japanese | `ja` | 日本語 |
 
 English is the default language (`DEFAULT_LANGUAGE`, configurable with `VITE_MI_DEFAULT_LANGUAGE` in the Admin Panel and Frontend). The Mobile App uses the device language when it is supported, otherwise the default language.
 
