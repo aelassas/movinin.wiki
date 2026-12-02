@@ -197,9 +197,9 @@ Finally, set the SMTP options. SMTP options are necessary for sign up. You can u
 ```env
 MI_SMTP_HOST=smtp-relay.brevo.com
 MI_SMTP_PORT=587
-MI_SMTP_USER=admin@bookcars.com
+MI_SMTP_USER=admin@movinin.io
 MI_SMTP_PASS=PASSWORD
-MI_SMTP_FROM=admin@bookcars.com
+MI_SMTP_FROM=admin@movinin.io
 ```
 
 <!--
